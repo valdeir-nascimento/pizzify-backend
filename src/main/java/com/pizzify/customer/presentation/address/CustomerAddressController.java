@@ -8,7 +8,7 @@ import com.pizzify.customer.application.address.remove.RemoveAddressCommand;
 import com.pizzify.customer.application.address.setdefault.SetDefaultAddressCommand;
 import com.pizzify.customer.application.address.update.UpdateAddressCommand;
 import com.pizzify.customer.presentation.customer.request.AddressRequest;
-import com.pizzify.customer.presentation.handler.ResultToResponse;
+import com.pizzify.shared.presentation.ResultToResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

@@ -2,7 +2,7 @@ package com.pizzify.customer.presentation.address;
 
 import com.pizzify.customer.application.address.facade.CustomerAddressFacade;
 import com.pizzify.customer.application.address.lookup.LookupAddressByCepQuery;
-import com.pizzify.customer.presentation.handler.ResultToResponse;
+import com.pizzify.shared.presentation.ResultToResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

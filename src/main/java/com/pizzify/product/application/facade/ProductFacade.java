@@ -1,0 +1,29 @@
+package com.pizzify.product.application.facade;
+
+import com.pizzify.product.application.common.ProductResponse;
+import com.pizzify.product.application.create.CreateProductCommand;
+import com.pizzify.product.application.deactivate.DeactivateProductCommand;
+import com.pizzify.product.application.get.GetProductByIdQuery;
+import com.pizzify.product.application.list.ListProductsQuery;
+import com.pizzify.product.application.reactivate.ReactivateProductCommand;
+import com.pizzify.product.application.update.UpdateProductCommand;
+import com.pizzify.shared.application.PageResult;
+import com.pizzify.shared.application.Result;
+
+/**
+ * Porta única do contexto Catálogo para produtos.
+ */
+public interface ProductFacade {
+
+    Result<ProductResponse> create(CreateProductCommand command);
+
+    Result<ProductResponse> getById(GetProductByIdQuery query);
+
+    Result<PageResult<ProductResponse>> list(ListProductsQuery query);
+
+    Result<ProductResponse> update(UpdateProductCommand command);
+
+    Result<ProductResponse> deactivate(DeactivateProductCommand command);
+
+    Result<ProductResponse> reactivate(ReactivateProductCommand command);
+}

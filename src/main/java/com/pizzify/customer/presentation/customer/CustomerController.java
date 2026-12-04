@@ -6,7 +6,7 @@ import com.pizzify.customer.application.get.GetCustomerByIdQuery;
 import com.pizzify.customer.application.list.ListCustomersQuery;
 import com.pizzify.customer.presentation.customer.request.CreateCustomerRequest;
 import com.pizzify.customer.presentation.customer.request.UpdateCustomerRequest;
-import com.pizzify.customer.presentation.handler.ResultToResponse;
+import com.pizzify.shared.presentation.ResultToResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
