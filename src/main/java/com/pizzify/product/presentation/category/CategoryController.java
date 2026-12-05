@@ -8,13 +8,13 @@ import com.pizzify.product.application.facade.CategoryFacade;
 import com.pizzify.product.domain.enums.CategoryStatus;
 import com.pizzify.product.presentation.category.request.CreateCategoryRequest;
 import com.pizzify.product.presentation.category.request.UpdateCategoryRequest;
-import com.pizzify.shared.presentation.ResultToResponse;
+import com.pizzify.shared.presentation.ResponseFactory;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+
 
 @RestController
 @RequestMapping("/api/v1/categories")
@@ -25,12 +25,12 @@ public class CategoryController {
 
     @PostMapping
     public ResponseEntity<Object> create(@RequestBody CreateCategoryRequest request) {
-        return ResultToResponse.toResponse(categoryFacade.create(request.from()), HttpStatus.CREATED);
+        return ResponseFactory.created(categoryFacade.create(request.from()));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Object> getById(@PathVariable UUID id) {
-        return ResultToResponse.toResponse(categoryFacade.getById(new GetCategoryByIdQuery(id)), HttpStatus.OK);
+        return ResponseFactory.ok(categoryFacade.getById(new GetCategoryByIdQuery(id)));
     }
 
     @GetMapping
@@ -38,24 +38,21 @@ public class CategoryController {
         @RequestParam(defaultValue = "0") int page,
         @RequestParam(defaultValue = "20") int size,
         @RequestParam(required = false) CategoryStatus status) {
-        return ResultToResponse.toResponse(
-            categoryFacade.list(new ListCategoriesQuery(page, size, status)), HttpStatus.OK);
+        return ResponseFactory.ok(categoryFacade.list(new ListCategoriesQuery(page, size, status)));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody UpdateCategoryRequest request) {
-        return ResultToResponse.toResponse(categoryFacade.update(request.from(id)), HttpStatus.OK);
+        return ResponseFactory.ok(categoryFacade.update(request.from(id)));
     }
 
     @PostMapping("/{id}/deactivate")
     public ResponseEntity<Object> deactivate(@PathVariable UUID id) {
-        return ResultToResponse.toResponse(
-            categoryFacade.deactivate(new DeactivateCategoryCommand(id)), HttpStatus.OK);
+        return ResponseFactory.ok(categoryFacade.deactivate(new DeactivateCategoryCommand(id)));
     }
 
     @PostMapping("/{id}/reactivate")
     public ResponseEntity<Object> reactivate(@PathVariable UUID id) {
-        return ResultToResponse.toResponse(
-            categoryFacade.reactivate(new ReactivateCategoryCommand(id)), HttpStatus.OK);
+        return ResponseFactory.ok(categoryFacade.reactivate(new ReactivateCategoryCommand(id)));
     }
 }

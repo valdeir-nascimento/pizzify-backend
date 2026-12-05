@@ -6,19 +6,24 @@ import com.pizzify.shared.application.Result;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-/**
- * Traduz um {@link Result} da camada de aplicação em {@link ResponseEntity} HTTP.
- *
- * <p>Utilitário genérico, compartilhado por todos os contextos (Clientes, Produtos, ...): opera
- * apenas sobre os tipos de {@code shared.application} ({@code Result}/{@code ApplicationError}/
- * {@code ErrorType}), sem conhecer nenhum domínio específico. Por isso vive em {@code shared}.
- */
-public final class ResultToResponse {
+public final class ResponseFactory {
 
-    private ResultToResponse() {
+    private ResponseFactory() {
     }
 
-    public static <T> ResponseEntity<Object> toResponse(Result<T> result, HttpStatus successStatus) {
+    public static <T> ResponseEntity<Object> ok(Result<T> result) {
+        return respond(result, HttpStatus.OK);
+    }
+
+    public static <T> ResponseEntity<Object> created(Result<T> result) {
+        return respond(result, HttpStatus.CREATED);
+    }
+
+    public static <T> ResponseEntity<Object> noContent(Result<T> result) {
+        return respond(result, HttpStatus.NO_CONTENT);
+    }
+
+    private static <T> ResponseEntity<Object> respond(Result<T> result, HttpStatus successStatus) {
         if (result.isSuccess()) {
             T value = result.value();
             if (value == null) {
