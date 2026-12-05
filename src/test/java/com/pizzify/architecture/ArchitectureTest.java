@@ -1,0 +1,129 @@
+package com.pizzify.architecture;
+
+import com.tngtech.archunit.core.importer.ImportOption;
+import com.tngtech.archunit.junit.AnalyzeClasses;
+import com.tngtech.archunit.junit.ArchTest;
+import com.tngtech.archunit.lang.ArchRule;
+
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
+
+/**
+ * Barreiras de arquitetura (ArchUnit) do backend. Protegem, de forma automatizada:
+ *
+ * <ol>
+ *   <li><b>Clean Architecture</b> dentro de cada módulo: o sentido das dependências entre
+ *       {@code domain} → {@code application} → {@code infrastructure}/{@code presentation}.</li>
+ *   <li><b>Isolamento dos bounded contexts</b> ({@code customer}, {@code product}, {@code order}):
+ *       um contexto só alcança outro pela sua <b>porta pública</b> (o {@code Facade} em
+ *       {@code application}), e <b>somente</b> a partir da sua própria camada anticorrupção
+ *       ({@code infrastructure.acl}). O núcleo ({@code domain}/{@code application}) de cada contexto
+ *       nunca conhece outro contexto.</li>
+ * </ol>
+ *
+ * <p>Convenção do projeto: a porta única de cada contexto é o {@code <Contexto>Facade} em
+ * {@code application.facade} (ver {@code CustomerFacade}/{@code ProductFacade}). Por isso a ACL do
+ * {@code order} depende de {@code customer.application}/{@code product.application} — e só ela.
+ */
+@AnalyzeClasses(packages = "com.pizzify", importOptions = ImportOption.DoNotIncludeTests.class)
+class ArchitectureTest {
+
+    // ---------------------------------------------------------------------------------------------
+    // Camadas (Clean Architecture) — válidas para todos os contextos e para o shared
+    // ---------------------------------------------------------------------------------------------
+
+    @ArchTest
+    static final ArchRule dominio_e_livre_de_framework =
+        noClasses().that().resideInAPackage("..domain..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                "org.springframework..", "jakarta.persistence..", "lombok..")
+            .because("o domínio é POJO puro: sem Spring, JPA ou Lombok");
+
+    @ArchTest
+    static final ArchRule dominio_nao_depende_de_camadas_externas =
+        noClasses().that().resideInAPackage("..domain..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                "..application..", "..infrastructure..", "..presentation..")
+            .because("o domínio é a camada mais interna e não conhece as de fora");
+
+    @ArchTest
+    static final ArchRule application_nao_depende_de_infra_nem_presentation =
+        noClasses().that().resideInAPackage("..application..")
+            .should().dependOnClassesThat().resideInAnyPackage("..infrastructure..", "..presentation..")
+            .because("a aplicação depende só do domínio (portas), nunca dos adaptadores");
+
+    @ArchTest
+    static final ArchRule presentation_nao_depende_de_infra =
+        noClasses().that().resideInAPackage("..presentation..")
+            .should().dependOnClassesThat().resideInAPackage("..infrastructure..")
+            .because("a apresentação fala com a aplicação (Facade), nunca direto com a infraestrutura");
+
+    // A infraestrutura de um contexto não conhece a application DO PRÓPRIO contexto: os adaptadores
+    // implementam portas do domínio. (Falar com OUTRO contexto, pela ACL, é tratado mais abaixo.)
+    @ArchTest
+    static final ArchRule infra_do_customer_nao_depende_da_sua_application =
+        noClasses().that().resideInAPackage("..customer.infrastructure..")
+            .should().dependOnClassesThat().resideInAPackage("..customer.application..")
+            .because("a infraestrutura do customer implementa portas do seu domínio, não da sua aplicação");
+
+    @ArchTest
+    static final ArchRule infra_do_product_nao_depende_da_sua_application =
+        noClasses().that().resideInAPackage("..product.infrastructure..")
+            .should().dependOnClassesThat().resideInAPackage("..product.application..")
+            .because("a infraestrutura do product implementa portas do seu domínio, não da sua aplicação");
+
+    @ArchTest
+    static final ArchRule infra_do_order_nao_depende_da_sua_application =
+        noClasses().that().resideInAPackage("..order.infrastructure..")
+            .should().dependOnClassesThat().resideInAPackage("..order.application..")
+            .because("a infraestrutura do order implementa portas do seu domínio, não da sua aplicação");
+
+    // ---------------------------------------------------------------------------------------------
+    // Isolamento dos bounded contexts
+    // ---------------------------------------------------------------------------------------------
+
+    @ArchTest
+    static final ArchRule customer_nao_conhece_outros_contextos =
+        noClasses().that().resideInAPackage("..customer..")
+            .should().dependOnClassesThat().resideInAnyPackage("..product..", "..order..")
+            .because("o contexto customer é independente de product e order");
+
+    @ArchTest
+    static final ArchRule product_nao_conhece_outros_contextos =
+        noClasses().that().resideInAPackage("..product..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..order..")
+            .because("o contexto product é independente de customer e order");
+
+    // O núcleo do order (domínio + aplicação + apresentação) não conhece outros contextos:
+    // a integração é confinada à ACL (infrastructure.acl).
+    @ArchTest
+    static final ArchRule nucleo_do_order_nao_conhece_outros_contextos =
+        noClasses().that().resideInAnyPackage(
+                "..order.domain..", "..order.application..", "..order.presentation..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..")
+            .because("domain/application/presentation do order ficam livres de customer/product (INTEG-001)");
+
+    @ArchTest
+    static final ArchRule so_a_acl_do_order_alcanca_outros_contextos =
+        noClasses().that().resideInAPackage("..order.infrastructure..")
+            .and().resideOutsideOfPackage("..order.infrastructure.acl..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..")
+            .because("apenas a camada anticorrupção (infrastructure.acl) integra com outros contextos");
+
+    @ArchTest
+    static final ArchRule acl_do_order_so_toca_a_porta_publica_dos_outros =
+        noClasses().that().resideInAPackage("..order.infrastructure.acl..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                "..customer.domain..", "..customer.infrastructure..", "..customer.presentation..",
+                "..product.domain..", "..product.infrastructure..", "..product.presentation..")
+            .because("a ACL conversa só com a porta pública (Facade/DTOs em application) dos outros contextos, nunca com seus internos");
+
+    // ---------------------------------------------------------------------------------------------
+    // Sem ciclos entre os contextos
+    // ---------------------------------------------------------------------------------------------
+
+    @ArchTest
+    static final ArchRule contextos_sem_ciclos =
+        slices().matching("com.pizzify.(*)..").should().beFreeOfCycles()
+            .because("as dependências entre contextos são acíclicas (order → customer/product → shared)");
+}

@@ -1,0 +1,52 @@
+package com.pizzify.order.presentation.order;
+
+import com.pizzify.order.application.advance.AdvanceOrderStatusCommand;
+import com.pizzify.order.application.cancel.CancelOrderCommand;
+import com.pizzify.order.application.facade.OrderFacade;
+import com.pizzify.order.application.get.GetOrderByIdQuery;
+import com.pizzify.order.application.list.ListOrdersQuery;
+import com.pizzify.order.domain.enums.OrderStatus;
+import com.pizzify.order.presentation.order.request.PlaceOrderRequest;
+import com.pizzify.shared.presentation.ResponseFactory;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/v1/orders")
+@RequiredArgsConstructor
+public class OrderController {
+
+    private final OrderFacade orderFacade;
+
+    @PostMapping
+    public ResponseEntity<Object> place(@RequestBody PlaceOrderRequest request) {
+        return ResponseFactory.created(orderFacade.place(request.from()));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Object> getById(@PathVariable UUID id) {
+        return ResponseFactory.ok(orderFacade.getById(new GetOrderByIdQuery(id)));
+    }
+
+    @GetMapping
+    public ResponseEntity<Object> list(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "20") int size,
+        @RequestParam(required = false) UUID customerId,
+        @RequestParam(required = false) OrderStatus status) {
+        return ResponseFactory.ok(orderFacade.list(new ListOrdersQuery(page, size, customerId, status)));
+    }
+
+    @PostMapping("/{id}/advance")
+    public ResponseEntity<Object> advance(@PathVariable UUID id) {
+        return ResponseFactory.ok(orderFacade.advance(new AdvanceOrderStatusCommand(id)));
+    }
+
+    @PostMapping("/{id}/cancel")
+    public ResponseEntity<Object> cancel(@PathVariable UUID id) {
+        return ResponseFactory.ok(orderFacade.cancel(new CancelOrderCommand(id)));
+    }
+}
