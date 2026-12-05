@@ -17,9 +17,9 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Test Data Builder do agregado {@link Order}: monta um pedido já existente (reconstituído,
- * {@code isNew=false}) com valores padrão válidos, sobrescritos de forma fluente só onde o teste se
- * importa (ex.: {@code aDeliveryOrder().withStatus(PREPARING).build()}).
+ * Test Data Builder do agregado {@link Order}: monta um pedido já existente (reconstituído)
+ * com valores padrão válidos, sobrescritos de forma fluente só onde o teste se importa
+ * (ex.: {@code aDeliveryOrder().withStatus(PREPARING).build()}).
  */
 public final class OrderTestDataBuilder {
 

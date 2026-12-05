@@ -29,11 +29,6 @@ public final class Order extends AggregateRoot<OrderId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    /**
-     * Indica que o agregado nasceu nesta operação e ainda não foi persistido (não é dado de negócio).
-     */
-    private final boolean isNew;
-
     private Order(
         final OrderId id,
         final UUID customerId,
@@ -45,8 +40,7 @@ public final class Order extends AggregateRoot<OrderId> {
         final Money total,
         final OrderStatus status,
         final Instant createdAt,
-        final Instant updatedAt,
-        final boolean isNew
+        final Instant updatedAt
     ) {
         super(id);
         this.customerId = customerId;
@@ -59,7 +53,6 @@ public final class Order extends AggregateRoot<OrderId> {
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.isNew = isNew;
     }
 
     /**
@@ -93,8 +86,7 @@ public final class Order extends AggregateRoot<OrderId> {
             total,
             OrderStatus.RECEIVED,
             now,
-            now,
-            true
+            now
         );
 
         final Notification notification = Notification.create();
@@ -120,7 +112,7 @@ public final class Order extends AggregateRoot<OrderId> {
     ) {
         return new Order(
             id, customerId, customerName, customerPhone, deliveryType, deliveryAddress,
-            Collections.unmodifiableList(new ArrayList<>(items)), total, status, createdAt, updatedAt, false);
+            Collections.unmodifiableList(new ArrayList<>(items)), total, status, createdAt, updatedAt);
     }
 
     /**
@@ -217,10 +209,6 @@ public final class Order extends AggregateRoot<OrderId> {
 
     public Instant getUpdatedAt() {
         return updatedAt;
-    }
-
-    public boolean isNew() {
-        return isNew;
     }
 
     @Override

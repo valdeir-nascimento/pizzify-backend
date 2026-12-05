@@ -11,9 +11,8 @@ import java.math.BigDecimal;
 import java.time.Instant;
 
 /**
- * Test Data Builder do agregado {@link Product}: monta um produto já existente (reconstituído,
- * {@code isNew=false}) com valores padrão válidos, sobrescritos de forma fluente só onde o teste
- * se importa.
+ * Test Data Builder do agregado {@link Product}: monta um produto já existente (reconstituído)
+ * com valores padrão válidos, sobrescritos de forma fluente só onde o teste se importa.
  */
 public final class ProductTestDataBuilder {
 

@@ -30,13 +30,10 @@ public class ProductRepositoryAdapter
 
     @Override
     public Product save(Product product) {
-        final ProductJpaEntity entity;
-        if (product.isNew()) {
-            entity = new ProductJpaEntity();
-        } else {
-            entity = productJpaRepository.findById(product.getId().getValue())
-                .orElseGet(ProductJpaEntity::new);
-        }
+        // Carrega a entidade gerenciada quando já existe (preservando a @Version para o lock otimista)
+        // e cria uma nova quando não existe — o JPA decide insert/update sozinho, sem flag no domínio.
+        final ProductJpaEntity entity = productJpaRepository.findById(product.getId().getValue())
+            .orElseGet(ProductJpaEntity::new);
         mapper.apply(product, entity);
         productJpaRepository.save(entity);
         return product;

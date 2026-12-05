@@ -41,7 +41,6 @@ class OrderTest {
             List.of(draft(UUID.randomUUID(), 2)));
 
         assertThat(order.getStatus()).isEqualTo(OrderStatus.RECEIVED);
-        assertThat(order.isNew()).isTrue();
         assertThat(order.getItems()).hasSize(1);
         assertThat(order.getTotal().amount()).isEqualByComparingTo("79.80");
     }

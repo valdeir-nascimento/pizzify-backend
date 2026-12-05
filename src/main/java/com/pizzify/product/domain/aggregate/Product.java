@@ -29,9 +29,6 @@ public final class Product extends AggregateRoot<ProductId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    /** Indica que o agregado nasceu nesta operação e ainda não foi persistido (não é dado de negócio). */
-    private final boolean isNew;
-
     private Product(
         final ProductId id,
         final String name,
@@ -40,8 +37,7 @@ public final class Product extends AggregateRoot<ProductId> {
         final Price price,
         final ProductAvailability availability,
         final Instant createdAt,
-        final Instant updatedAt,
-        final boolean isNew
+        final Instant updatedAt
     ) {
         super(id);
         this.name = name;
@@ -51,7 +47,6 @@ public final class Product extends AggregateRoot<ProductId> {
         this.availability = availability;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.isNew = isNew;
     }
 
     /**
@@ -78,8 +73,7 @@ public final class Product extends AggregateRoot<ProductId> {
             price,
             ProductAvailability.AVAILABLE,
             now,
-            now,
-            true
+            now
         );
 
         product.validate(notification);
@@ -97,7 +91,7 @@ public final class Product extends AggregateRoot<ProductId> {
         final Instant createdAt,
         final Instant updatedAt
     ) {
-        return new Product(id, name, description, categoryId, price, availability, createdAt, updatedAt, false);
+        return new Product(id, name, description, categoryId, price, availability, createdAt, updatedAt);
     }
 
     /**
@@ -202,10 +196,6 @@ public final class Product extends AggregateRoot<ProductId> {
 
     public Instant getUpdatedAt() {
         return updatedAt;
-    }
-
-    public boolean isNew() {
-        return isNew;
     }
 
     @Override

@@ -30,7 +30,6 @@ class ProductTest {
 
         assertThat(product.getAvailability()).isEqualTo(ProductAvailability.AVAILABLE);
         assertThat(product.getName()).isEqualTo("Marguerita");
-        assertThat(product.isNew()).isTrue();
     }
 
     @Test

@@ -24,25 +24,18 @@ public final class Category extends AggregateRoot<CategoryId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    /**
-     * Indica que o agregado nasceu nesta operação e ainda não foi persistido (não é dado de negócio).
-     */
-    private final boolean isNew;
-
     private Category(
         final CategoryId id,
         final String name,
         final CategoryStatus status,
         final Instant createdAt,
-        final Instant updatedAt,
-        final boolean isNew
+        final Instant updatedAt
     ) {
         super(id);
         this.name = name;
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.isNew = isNew;
     }
 
     /**
@@ -53,7 +46,7 @@ public final class Category extends AggregateRoot<CategoryId> {
     public static Category create(final String name) {
         final Notification notification = Notification.create();
         final Instant now = Instant.now();
-        final Category category = new Category(CategoryId.newId(), trimmed(name), CategoryStatus.ACTIVE, now, now, true);
+        final Category category = new Category(CategoryId.newId(), trimmed(name), CategoryStatus.ACTIVE, now, now);
         category.validate(notification);
         throwIfInvalid(notification);
         return category;
@@ -66,7 +59,7 @@ public final class Category extends AggregateRoot<CategoryId> {
         final Instant createdAt,
         final Instant updatedAt
     ) {
-        return new Category(id, name, status, createdAt, updatedAt, false);
+        return new Category(id, name, status, createdAt, updatedAt);
     }
 
     /**
@@ -138,10 +131,6 @@ public final class Category extends AggregateRoot<CategoryId> {
 
     public Instant getUpdatedAt() {
         return updatedAt;
-    }
-
-    public boolean isNew() {
-        return isNew;
     }
 
     @Override

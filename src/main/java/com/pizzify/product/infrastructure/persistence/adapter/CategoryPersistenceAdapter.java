@@ -20,13 +20,10 @@ public class CategoryPersistenceAdapter implements CategoryPersistenceGateway {
 
     @Override
     public Category save(Category category) {
-        final CategoryJpaEntity entity;
-        if (category.isNew()) {
-            entity = new CategoryJpaEntity();
-        } else {
-            entity = categoryJpaRepository.findById(category.getId().getValue())
-                .orElseGet(CategoryJpaEntity::new);
-        }
+        // Carrega a entidade gerenciada quando já existe (preservando a @Version para o lock otimista)
+        // e cria uma nova quando não existe — o JPA decide insert/update sozinho, sem flag no domínio.
+        final CategoryJpaEntity entity = categoryJpaRepository.findById(category.getId().getValue())
+            .orElseGet(CategoryJpaEntity::new);
         mapper.apply(category, entity);
         categoryJpaRepository.save(entity);
         return category;

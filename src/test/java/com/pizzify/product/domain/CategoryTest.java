@@ -24,7 +24,6 @@ class CategoryTest {
         assertThat(category).isNotNull();
         assertThat(category.getStatus()).isEqualTo(CategoryStatus.ACTIVE);
         assertThat(category.getName()).isEqualTo("Pizzas");
-        assertThat(category.isNew()).isTrue();
     }
 
     @Test

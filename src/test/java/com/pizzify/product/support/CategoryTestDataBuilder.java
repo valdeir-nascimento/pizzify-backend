@@ -8,9 +8,9 @@ import com.pizzify.product.domain.enums.CategoryStatus;
 import java.time.Instant;
 
 /**
- * Test Data Builder do agregado {@link Category}: monta uma categoria já existente (reconstituída,
- * {@code isNew=false}) com valores padrão válidos, sobrescritos de forma fluente só onde o teste
- * se importa. Mantém os testes focados no comportamento, não na montagem do dado.
+ * Test Data Builder do agregado {@link Category}: monta uma categoria já existente (reconstituída)
+ * com valores padrão válidos, sobrescritos de forma fluente só onde o teste se importa.
+ * Mantém os testes focados no comportamento, não na montagem do dado.
  */
 public final class CategoryTestDataBuilder {
 
