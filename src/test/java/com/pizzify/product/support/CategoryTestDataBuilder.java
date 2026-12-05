@@ -60,12 +60,16 @@ public final class CategoryTestDataBuilder {
         return this;
     }
 
-    /** Reconstitui um agregado existente, como viria do repositório. */
+    /**
+     * Reconstitui um agregado existente, como viria do repositório.
+     */
     public Category build() {
         return Category.reconstitute(id, name, status, createdAt, updatedAt);
     }
 
-    /** Projeção de apresentação correspondente ao agregado montado. */
+    /**
+     * Projeção de apresentação correspondente ao agregado montado.
+     */
     public CategoryResponse buildResponse() {
         return CategoryResponse.from(build());
     }

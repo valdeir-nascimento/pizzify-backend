@@ -3,6 +3,7 @@ package com.pizzify.kitchen.infrastructure;
 import com.pizzify.kitchen.infrastructure.acl.OrderAdvanceTransaction;
 import com.pizzify.order.application.advance.AdvanceOrderStatusCommand;
 import com.pizzify.order.application.common.OrderResponse;
+import com.pizzify.order.application.facade.OrderProgressionFacade;
 import com.pizzify.shared.application.ApplicationError;
 import com.pizzify.shared.application.ErrorType;
 import com.pizzify.shared.application.Result;
@@ -34,7 +35,7 @@ import static org.mockito.Mockito.when;
 class OrderAdvanceTransactionTest {
 
     @Mock
-    com.pizzify.order.application.facade.OrderProgressionFacade orderFacade;
+    OrderProgressionFacade orderFacade;
 
     OrderAdvanceTransaction advancer;
 

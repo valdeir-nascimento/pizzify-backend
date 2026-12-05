@@ -75,22 +75,22 @@ public abstract class AbstractIntegrationTest {
      */
     protected String customerPayload(String name, String email) {
         return """
+            {
+              "name": "%s",
+              "email": "%s",
+              "phone": "+55 11 98888-7777",
+              "addresses": [
                 {
-                  "name": "%s",
-                  "email": "%s",
-                  "phone": "+55 11 98888-7777",
-                  "addresses": [
-                    {
-                      "street": "Rua das Flores",
-                      "number": "123",
-                      "district": "Centro",
-                      "city": "Sao Paulo",
-                      "state": "SP",
-                      "zipCode": "01001-000"
-                    }
-                  ]
+                  "street": "Rua das Flores",
+                  "number": "123",
+                  "district": "Centro",
+                  "city": "Sao Paulo",
+                  "state": "SP",
+                  "zipCode": "01001-000"
                 }
-                """.formatted(name, email);
+              ]
+            }
+            """.formatted(name, email);
     }
 
     /**
@@ -99,12 +99,12 @@ public abstract class AbstractIntegrationTest {
      */
     protected String customerUpdatePayload(String name, String email) {
         return """
-                {
-                  "name": "%s",
-                  "email": "%s",
-                  "phone": "+55 11 97777-6666"
-                }
-                """.formatted(name, email);
+            {
+              "name": "%s",
+              "email": "%s",
+              "phone": "+55 11 97777-6666"
+            }
+            """.formatted(name, email);
     }
 
     /**
@@ -112,12 +112,12 @@ public abstract class AbstractIntegrationTest {
      */
     protected String createCustomerAndGetId(String name, String email) throws Exception {
         String response = mockMvc.perform(post("/api/v1/customers")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(customerPayload(name, email)))
-                .andExpect(status().isCreated())
-                .andReturn()
-                .getResponse()
-                .getContentAsString(StandardCharsets.UTF_8);
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(customerPayload(name, email)))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString(StandardCharsets.UTF_8);
         return objectMapper.readTree(response).get("id").asText();
     }
 }

@@ -34,7 +34,7 @@ class CreateCustomerUseCaseTest {
 
     private CreateCustomerCommand validCommand() {
         return new CreateCustomerCommand("Maria Silva", "maria@exemplo.com", "+55 11 98888-7777",
-                List.of(new AddressInput("Rua das Flores", "123", null, "Centro", "São Paulo", "SP", "01001-000")));
+            List.of(new AddressInput("Rua das Flores", "123", null, "Centro", "São Paulo", "SP", "01001-000")));
     }
 
     @Test
