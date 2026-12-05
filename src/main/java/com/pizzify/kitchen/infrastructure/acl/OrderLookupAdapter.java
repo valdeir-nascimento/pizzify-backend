@@ -14,11 +14,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * ACL de entrada: resolve o pedido pela porta pública do contexto {@code order} ({@code OrderFacade})
- * e o traduz para a {@link OrderView} do domínio da cozinha (KIT-INTEG-001). Nunca expõe o agregado
- * de {@code order} ao domínio da cozinha.
- */
 @Component
 @RequiredArgsConstructor
 public class OrderLookupAdapter implements OrderLookupGateway {

@@ -5,7 +5,6 @@ import com.pizzify.kitchen.application.common.KitchenTicketResponse;
 import com.pizzify.kitchen.application.facade.KitchenFacade;
 import com.pizzify.kitchen.domain.enums.KitchenErrorCodes;
 import com.pizzify.kitchen.domain.enums.ProductionStatus;
-import com.pizzify.kitchen.presentation.kitchen.KitchenController;
 import com.pizzify.shared.application.PageResult;
 import com.pizzify.shared.application.Result;
 import com.pizzify.shared.domain.validation.ErrorMessage;

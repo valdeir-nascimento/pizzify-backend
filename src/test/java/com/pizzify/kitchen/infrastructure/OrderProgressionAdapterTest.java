@@ -1,11 +1,7 @@
 package com.pizzify.kitchen.infrastructure;
 
+import com.pizzify.kitchen.infrastructure.acl.OrderAdvanceTransaction;
 import com.pizzify.kitchen.infrastructure.acl.OrderProgressionAdapter;
-import com.pizzify.order.application.common.OrderResponse;
-import com.pizzify.order.application.facade.OrderFacade;
-import com.pizzify.shared.application.ApplicationError;
-import com.pizzify.shared.application.ErrorType;
-import com.pizzify.shared.application.Result;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -16,46 +12,45 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
-import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 /**
- * Prova a semântica best-effort da ACL de saída (FR-015 / KIT-SIG-001): nem uma recusa de negócio
- * devolvida como {@code Result}, nem uma exceção técnica da chamada externa, escapam do adapter — o
- * estado {@code READY} da comanda nunca é posto em risco pelo contexto {@code order}.
+ * Prova a semântica best-effort da ACL de saída (FR-015 / KIT-SIG-001): uma exceção técnica ao avançar
+ * o pedido (em transação própria, {@link OrderAdvanceTransaction}) é absorvida pelo adapter — o estado
+ * {@code READY} da comanda nunca é posto em risco pelo contexto {@code order}. As recusas de negócio
+ * (valor, não exceção) são tratadas dentro de {@link OrderAdvanceTransaction}.
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("OrderProgressionAdapter (best-effort)")
 class OrderProgressionAdapterTest {
 
     @Mock
-    OrderFacade orderFacade;
+    OrderAdvanceTransaction orderAdvanceTransaction;
 
     OrderProgressionAdapter adapter;
 
     @BeforeEach
     void setUp() {
-        adapter = new OrderProgressionAdapter(orderFacade);
+        adapter = new OrderProgressionAdapter(orderAdvanceTransaction);
     }
 
     @Test
-    @DisplayName("Does not throw when the order advance is refused (business failure as a value)")
-    void givenAdvanceRefused_whenSignalling_thenSwallow() {
-        when(orderFacade.advance(any())).thenReturn(
-            Result.<OrderResponse>failure(ApplicationError.of(
-                ErrorType.CONFLICT, "order.transition.invalid", "Pedido em estado terminal.")));
+    @DisplayName("Delegates the advance to its own (REQUIRES_NEW) transaction")
+    void givenOrderId_whenSignalling_thenDelegatesToNewTransaction() {
+        UUID orderId = UUID.randomUUID();
 
-        assertThatCode(() -> adapter.advanceAfterReady(UUID.randomUUID())).doesNotThrowAnyException();
-        verify(orderFacade).advance(any());
+        adapter.advanceAfterReady(orderId);
+
+        verify(orderAdvanceTransaction).advance(orderId);
     }
 
     @Test
-    @DisplayName("Does not propagate a technical exception thrown by the facade")
+    @DisplayName("Does not propagate a technical failure from the advance transaction")
     void givenAdvanceThrows_whenSignalling_thenSwallow() {
-        when(orderFacade.advance(any())).thenThrow(new RuntimeException("order service down"));
+        UUID orderId = UUID.randomUUID();
+        doThrow(new RuntimeException("order service down")).when(orderAdvanceTransaction).advance(orderId);
 
-        assertThatCode(() -> adapter.advanceAfterReady(UUID.randomUUID())).doesNotThrowAnyException();
-        verify(orderFacade).advance(any());
+        assertThatCode(() -> adapter.advanceAfterReady(orderId)).doesNotThrowAnyException();
     }
 }
