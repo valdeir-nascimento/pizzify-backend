@@ -148,7 +148,7 @@ class ArchitectureTest {
                 "..customer..",
                 "..product..",
                 "..order.domain..", "..order.infrastructure..", "..order.presentation..")
-            .because("a ACL do kitchen conversa só com a porta pública (OrderFacade/DTOs em order.application), nunca com os internos do order nem com customer/product");
+            .because("a ACL do kitchen conversa só com as portas públicas (OrderProgressionFacade/OrderLookupFacade/DTOs em order.application), nunca com os internos do order nem com customer/product");
 
     // ---------------------------------------------------------------------------------------------
     // Sem ciclos entre os contextos

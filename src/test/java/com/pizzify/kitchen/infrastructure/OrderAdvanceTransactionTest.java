@@ -34,7 +34,7 @@ import static org.mockito.Mockito.when;
 class OrderAdvanceTransactionTest {
 
     @Mock
-    com.pizzify.order.application.facade.OrderFacade orderFacade;
+    com.pizzify.order.application.facade.OrderProgressionFacade orderFacade;
 
     OrderAdvanceTransaction advancer;
 

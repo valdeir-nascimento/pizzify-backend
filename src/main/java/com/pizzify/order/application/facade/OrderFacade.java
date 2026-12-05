@@ -1,22 +1,24 @@
 package com.pizzify.order.application.facade;
 
-import com.pizzify.order.application.advance.AdvanceOrderStatusCommand;
 import com.pizzify.order.application.cancel.CancelOrderCommand;
 import com.pizzify.order.application.common.OrderResponse;
-import com.pizzify.order.application.get.GetOrderByIdQuery;
 import com.pizzify.order.application.list.ListOrdersQuery;
 import com.pizzify.order.application.place.PlaceOrderCommand;
 import com.pizzify.shared.application.PageResult;
 import com.pizzify.shared.application.Result;
 
-public interface OrderFacade {
+/**
+ * Porta pública completa do contexto {@code order}, usada pela própria apresentação do order.
+ *
+ * <p>Compõe (ISP) as portas estreitas publicadas para outros contextos — {@link OrderProgressionFacade}
+ * ({@code advance}) e {@link OrderLookupFacade} ({@code getById}) — e acrescenta as operações restritas
+ * ao próprio order ({@code place}, {@code list}, {@code cancel}). Consumidores externos dependem apenas
+ * das portas estreitas, nunca desta.
+ */
+public interface OrderFacade extends OrderProgressionFacade, OrderLookupFacade {
     Result<OrderResponse> place(PlaceOrderCommand command);
 
-    Result<OrderResponse> getById(GetOrderByIdQuery query);
-
     Result<PageResult<OrderResponse>> list(ListOrdersQuery query);
-
-    Result<OrderResponse> advance(AdvanceOrderStatusCommand command);
 
     Result<OrderResponse> cancel(CancelOrderCommand command);
 }
