@@ -181,7 +181,7 @@ public final class Customer extends AggregateRoot<CustomerId> {
         }
         final DeliveryAddress removed = this.addresses.remove(index);
         if (removed.isDefault()) {
-            this.addresses.get(0).markAsDefault();
+            this.addresses.getFirst().markAsDefault();
         }
         this.updatedAt = Instant.now();
     }
@@ -247,7 +247,7 @@ public final class Customer extends AggregateRoot<CustomerId> {
 
     private static void markFirstAsDefault(final List<DeliveryAddress> addresses) {
         if (!addresses.isEmpty()) {
-            addresses.get(0).markAsDefault();
+            addresses.getFirst().markAsDefault();
         }
     }
 

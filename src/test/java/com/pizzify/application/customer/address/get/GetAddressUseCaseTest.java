@@ -40,7 +40,7 @@ class GetAddressUseCaseTest {
         // given
         GetAddressUseCaseImpl useCase = new GetAddressUseCaseImpl(persistence);
         Customer customer = customerWithOneAddress();
-        UUID addressId = customer.getAddresses().get(0).getId().getValue();
+        UUID addressId = customer.getAddresses().getFirst().getId().getValue();
         when(persistence.findById(any())).thenReturn(Optional.of(customer));
 
         // when

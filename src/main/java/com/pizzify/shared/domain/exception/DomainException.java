@@ -32,6 +32,6 @@ public class DomainException extends NoStacktraceException {
     }
 
     private static String messageOf(final List<ErrorMessage> errors) {
-        return errors.isEmpty() ? "" : errors.get(0).message();
+        return errors.isEmpty() ? "" : errors.getFirst().message();
     }
 }

@@ -21,7 +21,7 @@ public interface ValidationHandler {
     }
 
     default ErrorMessage firstError() {
-        return hasErrors() ? getErrors().get(0) : null;
+        return hasErrors() ? getErrors().getFirst() : null;
     }
 
     /**

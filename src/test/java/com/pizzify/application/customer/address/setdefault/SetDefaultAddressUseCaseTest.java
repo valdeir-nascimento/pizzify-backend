@@ -65,7 +65,7 @@ class SetDefaultAddressUseCaseTest {
         SetDefaultAddressUseCaseImpl useCase = new SetDefaultAddressUseCaseImpl(persistence);
         Customer customer = customerWithOneAddress();
         customer.addAddress(addressData("Rua Outra"));
-        UUID defaultId = customer.getAddresses().get(0).getId().getValue();
+        UUID defaultId = customer.getAddresses().getFirst().getId().getValue();
         when(persistence.findById(any())).thenReturn(Optional.of(customer));
 
         // when
@@ -100,7 +100,7 @@ class SetDefaultAddressUseCaseTest {
         // given
         SetDefaultAddressUseCaseImpl useCase = new SetDefaultAddressUseCaseImpl(persistence);
         Customer customer = customerWithOneAddress();
-        UUID addressId = customer.getAddresses().get(0).getId().getValue();
+        UUID addressId = customer.getAddresses().getFirst().getId().getValue();
         customer.deactivate();
         when(persistence.findById(any())).thenReturn(Optional.of(customer));
 
