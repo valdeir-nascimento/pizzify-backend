@@ -1,7 +1,7 @@
 package com.pizzify.application.product.category.list;
 
-import com.pizzify.product.application.category.list.ListCategoriesQuery;
-import com.pizzify.product.application.category.list.ListCategoriesUseCaseImpl;
+import com.pizzify.product.application.category.retrieve.list.ListCategoriesQuery;
+import com.pizzify.product.application.category.retrieve.list.ListCategoriesUseCaseImpl;
 import com.pizzify.product.application.common.CategoryResponse;
 import com.pizzify.product.domain.aggregate.Category;
 import com.pizzify.product.domain.enums.CategoryStatus;

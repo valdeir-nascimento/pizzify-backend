@@ -1,4 +1,4 @@
-package com.pizzify.product.application.category.get;
+package com.pizzify.product.application.category.retrieve.get;
 
 import com.pizzify.product.application.common.CatalogRefusals;
 import com.pizzify.product.application.common.CategoryResponse;

@@ -2,8 +2,8 @@ package com.pizzify.product.application.facade;
 
 import com.pizzify.product.application.category.create.CreateCategoryCommand;
 import com.pizzify.product.application.category.deactivate.DeactivateCategoryCommand;
-import com.pizzify.product.application.category.get.GetCategoryByIdQuery;
-import com.pizzify.product.application.category.list.ListCategoriesQuery;
+import com.pizzify.product.application.category.retrieve.get.GetCategoryByIdQuery;
+import com.pizzify.product.application.category.retrieve.list.ListCategoriesQuery;
 import com.pizzify.product.application.category.reactivate.ReactivateCategoryCommand;
 import com.pizzify.product.application.category.update.UpdateCategoryCommand;
 import com.pizzify.product.application.common.CategoryResponse;

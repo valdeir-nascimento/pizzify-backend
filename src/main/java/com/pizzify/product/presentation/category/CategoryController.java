@@ -1,8 +1,8 @@
 package com.pizzify.product.presentation.category;
 
 import com.pizzify.product.application.category.deactivate.DeactivateCategoryCommand;
-import com.pizzify.product.application.category.get.GetCategoryByIdQuery;
-import com.pizzify.product.application.category.list.ListCategoriesQuery;
+import com.pizzify.product.application.category.retrieve.get.GetCategoryByIdQuery;
+import com.pizzify.product.application.category.retrieve.list.ListCategoriesQuery;
 import com.pizzify.product.application.category.reactivate.ReactivateCategoryCommand;
 import com.pizzify.product.application.facade.CategoryFacade;
 import com.pizzify.product.domain.enums.CategoryStatus;

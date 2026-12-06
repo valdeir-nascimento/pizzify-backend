@@ -1,7 +1,7 @@
 package com.pizzify.application.product.category.get;
 
-import com.pizzify.product.application.category.get.GetCategoryByIdQuery;
-import com.pizzify.product.application.category.get.GetCategoryByIdUseCaseImpl;
+import com.pizzify.product.application.category.retrieve.get.GetCategoryByIdQuery;
+import com.pizzify.product.application.category.retrieve.get.GetCategoryByIdUseCaseImpl;
 import com.pizzify.product.application.common.CategoryResponse;
 import com.pizzify.product.domain.aggregate.Category;
 import com.pizzify.product.domain.enums.CatalogErrorCodes;

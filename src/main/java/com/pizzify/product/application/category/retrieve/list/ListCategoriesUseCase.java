@@ -1,4 +1,4 @@
-package com.pizzify.product.application.category.list;
+package com.pizzify.product.application.category.retrieve.list;
 
 import com.pizzify.product.application.common.CategoryResponse;
 import com.pizzify.shared.application.PageResult;
