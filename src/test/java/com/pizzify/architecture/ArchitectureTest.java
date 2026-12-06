@@ -15,7 +15,7 @@ import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.sli
  *   <li><b>Clean Architecture</b> dentro de cada módulo: o sentido das dependências entre
  *       {@code domain} → {@code application} → {@code infrastructure}/{@code presentation}.</li>
  *   <li><b>Isolamento dos bounded contexts</b> ({@code customer}, {@code product}, {@code order},
- *       {@code kitchen}, {@code promotion}, {@code reporting}):
+ *       {@code kitchen}, {@code promotion}, {@code reporting}, {@code delivery}):
  *       um contexto só alcança outro pela sua <b>porta pública</b> (o {@code Facade} em
  *       {@code application}), e <b>somente</b> a partir da sua própria camada anticorrupção
  *       ({@code infrastructure.acl}). O núcleo ({@code domain}/{@code application}) de cada contexto
@@ -91,6 +91,12 @@ class ArchitectureTest {
             .should().dependOnClassesThat().resideInAPackage("..promotion.application..")
             .because("a infraestrutura do promotion implementa portas do seu domínio, não da sua aplicação");
 
+    @ArchTest
+    static final ArchRule infra_do_delivery_nao_depende_da_sua_application =
+        noClasses().that().resideInAPackage("..delivery.infrastructure..")
+            .should().dependOnClassesThat().resideInAPackage("..delivery.application..")
+            .because("a infraestrutura do delivery implementa portas do seu domínio, não da sua aplicação");
+
     // ---------------------------------------------------------------------------------------------
     // Isolamento dos bounded contexts
     // ---------------------------------------------------------------------------------------------
@@ -98,14 +104,14 @@ class ArchitectureTest {
     @ArchTest
     static final ArchRule customer_nao_conhece_outros_contextos =
         noClasses().that().resideInAPackage("..customer..")
-            .should().dependOnClassesThat().resideInAnyPackage("..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..")
-            .because("o contexto customer é independente de product, order, kitchen, promotion e reporting");
+            .should().dependOnClassesThat().resideInAnyPackage("..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..")
+            .because("o contexto customer é independente de product, order, kitchen, promotion, reporting e delivery");
 
     @ArchTest
     static final ArchRule product_nao_conhece_outros_contextos =
         noClasses().that().resideInAPackage("..product..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..order..", "..kitchen..", "..promotion..", "..reporting..")
-            .because("o contexto product é independente de customer, order, kitchen, promotion e reporting");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..")
+            .because("o contexto product é independente de customer, order, kitchen, promotion, reporting e delivery");
 
     // O núcleo do order (domínio + aplicação + apresentação) não conhece outros contextos:
     // a integração é confinada à ACL (infrastructure.acl). O order não conhece o kitchen (é o kitchen
@@ -114,8 +120,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_order_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..order.domain..", "..order.application..", "..order.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..kitchen..", "..promotion..", "..reporting..")
-            .because("domain/application/presentation do order ficam livres de customer/product/kitchen/promotion/reporting (INTEG-001); é o reporting que lê o order pela sua ACL, nunca o contrário");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..")
+            .because("domain/application/presentation do order ficam livres de customer/product/kitchen/promotion/reporting/delivery (INTEG-001); são o reporting e o delivery que leem/acionam o order pela sua ACL, nunca o contrário");
 
     @ArchTest
     static final ArchRule so_a_acl_do_order_alcanca_outros_contextos =
@@ -138,8 +144,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_kitchen_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..kitchen.domain..", "..kitchen.application..", "..kitchen.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..promotion..", "..reporting..")
-            .because("domain/application/presentation do kitchen ficam livres de customer/product/order/promotion/reporting (KIT-INTEG-001); é o reporting que lê o kitchen pela sua ACL, nunca o contrário");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..promotion..", "..reporting..", "..delivery..")
+            .because("domain/application/presentation do kitchen ficam livres de customer/product/order/promotion/reporting/delivery (KIT-INTEG-001); são o reporting e o delivery que leem o kitchen/order pela sua ACL, nunca o contrário");
 
     @ArchTest
     static final ArchRule so_a_acl_do_kitchen_alcanca_outros_contextos =
@@ -164,8 +170,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_promotion_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..promotion.domain..", "..promotion.application..", "..promotion.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..reporting..")
-            .because("domain/application/presentation do promotion ficam livres de customer/product/order/kitchen/reporting (PROMO-INTEG-001); é o reporting que lê o promotion pela sua ACL, nunca o contrário");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..reporting..", "..delivery..")
+            .because("domain/application/presentation do promotion ficam livres de customer/product/order/kitchen/reporting/delivery (PROMO-INTEG-001); é o reporting que lê o promotion pela sua ACL, nunca o contrário");
 
     @ArchTest
     static final ArchRule so_a_acl_do_promotion_alcanca_outros_contextos =
@@ -192,8 +198,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_reporting_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..reporting.domain..", "..reporting.application..", "..reporting.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..")
-            .because("domain/application/presentation do reporting ficam livres de customer/product/order/kitchen/promotion (REPORT-INTEG-001)");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..delivery..")
+            .because("domain/application/presentation do reporting ficam livres de customer/product/order/kitchen/promotion/delivery (REPORT-INTEG-001)");
 
     @ArchTest
     static final ArchRule so_a_acl_do_reporting_alcanca_outros_contextos =
@@ -213,6 +219,36 @@ class ArchitectureTest {
                 "..promotion.domain..", "..promotion.infrastructure..", "..promotion.presentation..")
             .allowEmptyShould(true)
             .because("a ACL do reporting conversa só com as portas públicas (OrderReportingFacade/PromotionReportingFacade/KitchenReportingFacade e DTOs em <fonte>.application), nunca com os internos das fontes nem com customer/product");
+
+    // O núcleo do delivery (domínio + aplicação + apresentação) não conhece outros contextos: a leitura
+    // do pedido (snapshot/estado) e o sinal de avanço após a entrega são confinados à ACL
+    // (infrastructure.acl → order.application). Espelha o elo cozinha↔order (DEL-INTEG-001).
+    @ArchTest
+    static final ArchRule nucleo_do_delivery_nao_conhece_outros_contextos =
+        noClasses().that().resideInAnyPackage(
+                "..delivery.domain..", "..delivery.application..", "..delivery.presentation..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..")
+            .because("domain/application/presentation do delivery ficam livres de customer/product/order/kitchen/promotion/reporting (DEL-INTEG-001); a integração com o order fica confinada à ACL");
+
+    @ArchTest
+    static final ArchRule so_a_acl_do_delivery_alcanca_outros_contextos =
+        noClasses().that().resideInAPackage("..delivery.infrastructure..")
+            .and().resideOutsideOfPackage("..delivery.infrastructure.acl..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..")
+            .because("apenas a camada anticorrupção (infrastructure.acl) integra com outros contextos");
+
+    @ArchTest
+    static final ArchRule acl_do_delivery_so_toca_a_porta_publica_dos_outros =
+        noClasses().that().resideInAPackage("..delivery.infrastructure.acl..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                "..customer..",
+                "..product..",
+                "..kitchen..",
+                "..promotion..",
+                "..reporting..",
+                "..order.domain..", "..order.infrastructure..", "..order.presentation..")
+            .allowEmptyShould(true)
+            .because("a ACL do delivery conversa só com as portas públicas (OrderLookupFacade/OrderProgressionFacade/DTOs em order.application), nunca com os internos do order nem com os demais contextos");
 
     // ---------------------------------------------------------------------------------------------
     // Sem ciclos entre os contextos

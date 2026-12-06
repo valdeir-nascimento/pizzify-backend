@@ -1,0 +1,7 @@
+package com.pizzify.delivery.application.courier.register;
+
+import com.pizzify.delivery.application.common.CourierResponse;
+import com.pizzify.shared.application.CommandUseCase;
+
+public interface RegisterCourierUseCase extends CommandUseCase<RegisterCourierCommand, CourierResponse> {
+}
