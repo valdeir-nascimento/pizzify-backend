@@ -14,6 +14,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -54,5 +55,12 @@ public class OrderRepositoryAdapter implements OrderPersistenceGateway, OrderQue
     @Override
     public long count(final UUID customerId, final OrderStatus status) {
         return orderJpaRepository.countSearch(customerId, status);
+    }
+
+    @Override
+    public List<Order> findCreatedBetween(final Instant from, final Instant to) {
+        return orderJpaRepository.findCreatedBetween(from, to).stream()
+            .map(mapper::from)
+            .toList();
     }
 }

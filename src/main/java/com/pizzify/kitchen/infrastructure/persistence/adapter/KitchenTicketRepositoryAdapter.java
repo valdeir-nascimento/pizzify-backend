@@ -5,6 +5,7 @@ import com.pizzify.kitchen.domain.aggregate.KitchenTicketId;
 import com.pizzify.kitchen.domain.enums.ProductionStatus;
 import com.pizzify.kitchen.domain.gateway.KitchenTicketPersistenceGateway;
 import com.pizzify.kitchen.domain.gateway.KitchenTicketQueryGateway;
+import com.pizzify.kitchen.domain.gateway.view.KitchenProductionRow;
 import com.pizzify.kitchen.infrastructure.persistence.entity.KitchenTicketJpaEntity;
 import com.pizzify.kitchen.infrastructure.persistence.mapper.KitchenTicketPersistenceMapper;
 import com.pizzify.kitchen.infrastructure.persistence.repository.KitchenTicketJpaRepository;
@@ -14,6 +15,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -62,5 +64,10 @@ public class KitchenTicketRepositoryAdapter implements KitchenTicketPersistenceG
     @Override
     public long count(final ProductionStatus status) {
         return kitchenTicketJpaRepository.countQueue(status);
+    }
+
+    @Override
+    public List<KitchenProductionRow> findOpenedBetween(final Instant from, final Instant to) {
+        return kitchenTicketJpaRepository.findOpenedBetween(from, to);
     }
 }

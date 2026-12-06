@@ -2,6 +2,7 @@ package com.pizzify.kitchen.application.facade;
 
 import com.pizzify.kitchen.application.cancel.CancelKitchenTicketCommand;
 import com.pizzify.kitchen.application.cancel.CancelKitchenTicketUseCase;
+import com.pizzify.kitchen.application.common.KitchenProductionView;
 import com.pizzify.kitchen.application.common.KitchenTicketResponse;
 import com.pizzify.kitchen.application.retrieve.get.GetKitchenTicketByIdQuery;
 import com.pizzify.kitchen.application.retrieve.get.GetKitchenTicketByIdUseCase;
@@ -15,10 +16,15 @@ import com.pizzify.kitchen.application.ready.MarkTicketReadyCommand;
 import com.pizzify.kitchen.application.ready.MarkTicketReadyUseCase;
 import com.pizzify.kitchen.application.start.StartPreparationCommand;
 import com.pizzify.kitchen.application.start.StartPreparationUseCase;
+import com.pizzify.kitchen.domain.gateway.KitchenTicketQueryGateway;
 import com.pizzify.shared.application.PageResult;
 import com.pizzify.shared.application.Result;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +37,7 @@ public class KitchenFacadeApplicationService implements KitchenFacade {
     private final StartPreparationUseCase startPreparationUseCase;
     private final MarkTicketReadyUseCase markTicketReadyUseCase;
     private final CancelKitchenTicketUseCase cancelKitchenTicketUseCase;
+    private final KitchenTicketQueryGateway kitchenTicketQueryGateway;
 
     @Override
     public Result<KitchenTicketResponse> open(final OpenKitchenTicketCommand command) {
@@ -65,5 +72,18 @@ public class KitchenFacadeApplicationService implements KitchenFacade {
     @Override
     public Result<KitchenTicketResponse> cancel(final CancelKitchenTicketCommand command) {
         return cancelKitchenTicketUseCase.execute(command);
+    }
+
+    /**
+     * Porta de leitura publicada ao contexto {@code reporting} (008). Lê as comandas abertas no período
+     * como projeções escalares (sem os itens) sob transação somente-leitura e traduz para a view
+     * estreita {@link KitchenProductionView}.
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public List<KitchenProductionView> findProduction(final Instant from, final Instant to) {
+        return kitchenTicketQueryGateway.findOpenedBetween(from, to).stream()
+            .map(KitchenProductionView::from)
+            .toList();
     }
 }

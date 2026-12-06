@@ -16,8 +16,12 @@ import com.pizzify.shared.application.Result;
  * Porta pública do contexto Promoções. Convenção do projeto: a porta única de cada contexto é o
  * {@code <Contexto>Facade} em {@code application.facade}. Começa com o cadastro (US1) e é estendida
  * pelas demais histórias (aplicar/consultar/listar/atualizar/desativar).
+ *
+ * <p>Compõe (ISP) a porta estreita {@link PromotionReportingFacade} ({@code findApplications}),
+ * publicada ao contexto {@code reporting} (008); consumidores externos dependem apenas da porta
+ * estreita, nunca desta.
  */
-public interface PromotionFacade {
+public interface PromotionFacade extends PromotionReportingFacade {
 
     Result<CouponResponse> create(CreateCouponCommand command);
 

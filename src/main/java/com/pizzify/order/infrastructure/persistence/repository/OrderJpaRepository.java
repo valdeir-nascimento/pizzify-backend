@@ -9,6 +9,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,6 +19,18 @@ public interface OrderJpaRepository extends JpaRepository<OrderJpaEntity, UUID> 
     @Override
     @EntityGraph(attributePaths = "items")
     Optional<OrderJpaEntity> findById(UUID id);
+
+    /**
+     * Pedidos criados no intervalo [from, to] (inclusivo), ordenados por data de criação. Os itens são
+     * carregados sob a transação do chamador (igual ao {@code search}); usado pelo relatório de vendas.
+     */
+    @Query("""
+        SELECT o
+        FROM OrderJpaEntity o
+        WHERE o.createdAt >= :from AND o.createdAt <= :to
+        ORDER BY o.createdAt ASC
+        """)
+    List<OrderJpaEntity> findCreatedBetween(@Param("from") Instant from, @Param("to") Instant to);
 
     @Query("""
         SELECT o

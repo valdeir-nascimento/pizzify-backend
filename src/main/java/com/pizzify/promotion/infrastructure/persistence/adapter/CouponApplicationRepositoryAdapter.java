@@ -2,6 +2,8 @@ package com.pizzify.promotion.infrastructure.persistence.adapter;
 
 import com.pizzify.promotion.domain.aggregate.CouponApplication;
 import com.pizzify.promotion.domain.gateway.CouponApplicationGateway;
+import com.pizzify.promotion.domain.gateway.CouponApplicationQueryGateway;
+import com.pizzify.promotion.domain.gateway.view.CouponUsageRow;
 import com.pizzify.promotion.infrastructure.persistence.entity.CouponApplicationJpaEntity;
 import com.pizzify.promotion.infrastructure.persistence.mapper.CouponApplicationPersistenceMapper;
 import com.pizzify.promotion.infrastructure.persistence.repository.CouponApplicationJpaRepository;
@@ -10,11 +12,13 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 @Repository
 @RequiredArgsConstructor
-public class CouponApplicationRepositoryAdapter implements CouponApplicationGateway {
+public class CouponApplicationRepositoryAdapter implements CouponApplicationGateway, CouponApplicationQueryGateway {
 
     private final CouponApplicationJpaRepository couponApplicationJpaRepository;
     private final CouponApplicationPersistenceMapper mapper;
@@ -37,5 +41,10 @@ public class CouponApplicationRepositoryAdapter implements CouponApplicationGate
     @Override
     public boolean existsByOrderId(final UUID orderId) {
         return couponApplicationJpaRepository.existsByOrderId(orderId);
+    }
+
+    @Override
+    public List<CouponUsageRow> findAppliedBetween(final Instant from, final Instant to) {
+        return couponApplicationJpaRepository.findAppliedBetween(from, to);
     }
 }

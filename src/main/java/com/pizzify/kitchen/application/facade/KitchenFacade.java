@@ -14,8 +14,11 @@ import com.pizzify.shared.application.Result;
 /**
  * Porta pública do bounded context {@code kitchen} (KIT-INTEG-001): o único ponto por onde outro
  * contexto o alcança, pela sua ACL.
+ *
+ * <p>Compõe (ISP) a porta estreita {@link KitchenReportingFacade} ({@code findProduction}), publicada
+ * ao contexto {@code reporting} (008); consumidores externos dependem apenas da porta estreita.
  */
-public interface KitchenFacade {
+public interface KitchenFacade extends KitchenReportingFacade {
 
     Result<KitchenTicketResponse> open(OpenKitchenTicketCommand command);
 
