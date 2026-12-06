@@ -2,10 +2,10 @@ package com.pizzify.kitchen.application.facade;
 
 import com.pizzify.kitchen.application.cancel.CancelKitchenTicketCommand;
 import com.pizzify.kitchen.application.common.KitchenTicketResponse;
-import com.pizzify.kitchen.application.get.GetKitchenTicketByIdQuery;
-import com.pizzify.kitchen.application.getbyorder.GetKitchenTicketByOrderQuery;
+import com.pizzify.kitchen.application.retrieve.get.GetKitchenTicketByIdQuery;
+import com.pizzify.kitchen.application.retrieve.get.GetKitchenTicketByOrderQuery;
 import com.pizzify.kitchen.application.open.OpenKitchenTicketCommand;
-import com.pizzify.kitchen.application.queue.ListProductionQueueQuery;
+import com.pizzify.kitchen.application.retrieve.queue.ListProductionQueueQuery;
 import com.pizzify.kitchen.application.ready.MarkTicketReadyCommand;
 import com.pizzify.kitchen.application.start.StartPreparationCommand;
 import com.pizzify.shared.application.PageResult;

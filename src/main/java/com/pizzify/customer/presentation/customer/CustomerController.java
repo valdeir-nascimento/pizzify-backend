@@ -2,8 +2,8 @@ package com.pizzify.customer.presentation.customer;
 
 import com.pizzify.customer.application.deactivate.DeactivateCustomerCommand;
 import com.pizzify.customer.application.facade.CustomerFacade;
-import com.pizzify.customer.application.get.GetCustomerByIdQuery;
-import com.pizzify.customer.application.list.ListCustomersQuery;
+import com.pizzify.customer.application.retrieve.get.GetCustomerByIdQuery;
+import com.pizzify.customer.application.retrieve.list.ListCustomersQuery;
 import com.pizzify.customer.presentation.customer.request.CreateCustomerRequest;
 import com.pizzify.customer.presentation.customer.request.UpdateCustomerRequest;
 import lombok.RequiredArgsConstructor;

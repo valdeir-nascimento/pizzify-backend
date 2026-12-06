@@ -1,8 +1,8 @@
 package com.pizzify.application.order.get;
 
 import com.pizzify.order.application.common.OrderResponse;
-import com.pizzify.order.application.get.GetOrderByIdQuery;
-import com.pizzify.order.application.get.GetOrderByIdUseCaseImpl;
+import com.pizzify.order.application.retrieve.get.GetOrderByIdQuery;
+import com.pizzify.order.application.retrieve.get.GetOrderByIdUseCaseImpl;
 import com.pizzify.order.domain.aggregate.Order;
 import com.pizzify.order.domain.enums.OrderErrorCodes;
 import com.pizzify.order.domain.gateway.OrderPersistenceGateway;

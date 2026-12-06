@@ -4,7 +4,7 @@ import com.pizzify.order.domain.gateway.ProductLookupGateway;
 import com.pizzify.order.domain.gateway.view.ProductView;
 import com.pizzify.product.application.common.ProductResponse;
 import com.pizzify.product.application.facade.ProductFacade;
-import com.pizzify.product.application.get.GetProductByIdQuery;
+import com.pizzify.product.application.retrieve.get.GetProductByIdQuery;
 import com.pizzify.shared.application.Result;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

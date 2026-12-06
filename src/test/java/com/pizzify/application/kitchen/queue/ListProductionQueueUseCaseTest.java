@@ -1,8 +1,8 @@
 package com.pizzify.application.kitchen.queue;
 
 import com.pizzify.kitchen.application.common.KitchenTicketResponse;
-import com.pizzify.kitchen.application.queue.ListProductionQueueQuery;
-import com.pizzify.kitchen.application.queue.ListProductionQueueUseCaseImpl;
+import com.pizzify.kitchen.application.retrieve.queue.ListProductionQueueQuery;
+import com.pizzify.kitchen.application.retrieve.queue.ListProductionQueueUseCaseImpl;
 import com.pizzify.kitchen.domain.enums.ProductionStatus;
 import com.pizzify.kitchen.domain.gateway.KitchenTicketQueryGateway;
 import com.pizzify.shared.application.PageResult;

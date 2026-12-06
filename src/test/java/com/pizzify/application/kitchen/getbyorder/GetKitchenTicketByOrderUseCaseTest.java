@@ -1,8 +1,8 @@
 package com.pizzify.application.kitchen.getbyorder;
 
 import com.pizzify.kitchen.application.common.KitchenTicketResponse;
-import com.pizzify.kitchen.application.getbyorder.GetKitchenTicketByOrderQuery;
-import com.pizzify.kitchen.application.getbyorder.GetKitchenTicketByOrderUseCaseImpl;
+import com.pizzify.kitchen.application.retrieve.get.GetKitchenTicketByOrderQuery;
+import com.pizzify.kitchen.application.retrieve.get.GetKitchenTicketByOrderUseCaseImpl;
 import com.pizzify.kitchen.domain.aggregate.KitchenTicket;
 import com.pizzify.kitchen.domain.enums.KitchenErrorCodes;
 import com.pizzify.kitchen.domain.gateway.KitchenTicketPersistenceGateway;

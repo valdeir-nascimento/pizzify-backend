@@ -5,7 +5,7 @@ import com.pizzify.kitchen.domain.gateway.view.OrderLineView;
 import com.pizzify.kitchen.domain.gateway.view.OrderView;
 import com.pizzify.order.application.common.OrderResponse;
 import com.pizzify.order.application.facade.OrderLookupFacade;
-import com.pizzify.order.application.get.GetOrderByIdQuery;
+import com.pizzify.order.application.retrieve.get.GetOrderByIdQuery;
 import com.pizzify.shared.application.Result;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

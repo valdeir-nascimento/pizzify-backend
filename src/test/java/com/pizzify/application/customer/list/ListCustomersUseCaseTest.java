@@ -1,8 +1,8 @@
 package com.pizzify.application.customer.list;
 
 import com.pizzify.customer.application.common.CustomerResponse;
-import com.pizzify.customer.application.list.ListCustomersQuery;
-import com.pizzify.customer.application.list.ListCustomersUseCaseImpl;
+import com.pizzify.customer.application.retrieve.list.ListCustomersQuery;
+import com.pizzify.customer.application.retrieve.list.ListCustomersUseCaseImpl;
 import com.pizzify.customer.domain.aggregate.Customer;
 import com.pizzify.customer.domain.gateway.CustomerQueryGateway;
 import com.pizzify.customer.domain.valueobject.DeliveryAddressData;

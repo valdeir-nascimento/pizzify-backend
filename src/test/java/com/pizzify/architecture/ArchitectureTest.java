@@ -84,6 +84,12 @@ class ArchitectureTest {
             .should().dependOnClassesThat().resideInAPackage("..kitchen.application..")
             .because("a infraestrutura do kitchen implementa portas do seu domínio, não da sua aplicação");
 
+    @ArchTest
+    static final ArchRule infra_do_promotion_nao_depende_da_sua_application =
+        noClasses().that().resideInAPackage("..promotion.infrastructure..")
+            .should().dependOnClassesThat().resideInAPackage("..promotion.application..")
+            .because("a infraestrutura do promotion implementa portas do seu domínio, não da sua aplicação");
+
     // ---------------------------------------------------------------------------------------------
     // Isolamento dos bounded contexts
     // ---------------------------------------------------------------------------------------------
@@ -91,14 +97,14 @@ class ArchitectureTest {
     @ArchTest
     static final ArchRule customer_nao_conhece_outros_contextos =
         noClasses().that().resideInAPackage("..customer..")
-            .should().dependOnClassesThat().resideInAnyPackage("..product..", "..order..", "..kitchen..")
-            .because("o contexto customer é independente de product, order e kitchen");
+            .should().dependOnClassesThat().resideInAnyPackage("..product..", "..order..", "..kitchen..", "..promotion..")
+            .because("o contexto customer é independente de product, order, kitchen e promotion");
 
     @ArchTest
     static final ArchRule product_nao_conhece_outros_contextos =
         noClasses().that().resideInAPackage("..product..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..order..", "..kitchen..")
-            .because("o contexto product é independente de customer, order e kitchen");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..order..", "..kitchen..", "..promotion..")
+            .because("o contexto product é independente de customer, order, kitchen e promotion");
 
     // O núcleo do order (domínio + aplicação + apresentação) não conhece outros contextos:
     // a integração é confinada à ACL (infrastructure.acl). O order não conhece o kitchen (é o kitchen
@@ -107,8 +113,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_order_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..order.domain..", "..order.application..", "..order.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..kitchen..")
-            .because("domain/application/presentation do order ficam livres de customer/product/kitchen (INTEG-001)");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..kitchen..", "..promotion..")
+            .because("domain/application/presentation do order ficam livres de customer/product/kitchen/promotion (INTEG-001)");
 
     @ArchTest
     static final ArchRule so_a_acl_do_order_alcanca_outros_contextos =
@@ -131,8 +137,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_kitchen_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..kitchen.domain..", "..kitchen.application..", "..kitchen.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..")
-            .because("domain/application/presentation do kitchen ficam livres de customer/product/order (KIT-INTEG-001)");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..promotion..")
+            .because("domain/application/presentation do kitchen ficam livres de customer/product/order/promotion (KIT-INTEG-001)");
 
     @ArchTest
     static final ArchRule so_a_acl_do_kitchen_alcanca_outros_contextos =
@@ -149,6 +155,34 @@ class ArchitectureTest {
                 "..product..",
                 "..order.domain..", "..order.infrastructure..", "..order.presentation..")
             .because("a ACL do kitchen conversa só com as portas públicas (OrderProgressionFacade/OrderLookupFacade/DTOs em order.application), nunca com os internos do order nem com customer/product");
+
+    // O núcleo do promotion (domínio + aplicação + apresentação) não conhece outros contextos: a
+    // leitura do pedido (total/status) é confinada à ACL (infrastructure.acl → order.application). O
+    // promotion só lê o pedido; nunca o muta (FR-016), logo não há porta de saída (diferente do kitchen).
+    @ArchTest
+    static final ArchRule nucleo_do_promotion_nao_conhece_outros_contextos =
+        noClasses().that().resideInAnyPackage(
+                "..promotion.domain..", "..promotion.application..", "..promotion.presentation..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..")
+            .because("domain/application/presentation do promotion ficam livres de customer/product/order/kitchen (PROMO-INTEG-001)");
+
+    @ArchTest
+    static final ArchRule so_a_acl_do_promotion_alcanca_outros_contextos =
+        noClasses().that().resideInAPackage("..promotion.infrastructure..")
+            .and().resideOutsideOfPackage("..promotion.infrastructure.acl..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..")
+            .because("apenas a camada anticorrupção (infrastructure.acl) integra com outros contextos");
+
+    @ArchTest
+    static final ArchRule acl_do_promotion_so_toca_a_porta_publica_dos_outros =
+        noClasses().that().resideInAPackage("..promotion.infrastructure.acl..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                "..customer..",
+                "..product..",
+                "..kitchen..",
+                "..order.domain..", "..order.infrastructure..", "..order.presentation..")
+            .allowEmptyShould(true)
+            .because("a ACL do promotion conversa só com a porta pública (OrderLookupFacade/DTOs em order.application), nunca com os internos do order nem com customer/product/kitchen");
 
     // ---------------------------------------------------------------------------------------------
     // Sem ciclos entre os contextos

@@ -1,7 +1,7 @@
 package com.pizzify.order.application.facade;
 
 import com.pizzify.order.application.common.OrderResponse;
-import com.pizzify.order.application.get.GetOrderByIdQuery;
+import com.pizzify.order.application.retrieve.get.GetOrderByIdQuery;
 import com.pizzify.shared.application.Result;
 
 /**

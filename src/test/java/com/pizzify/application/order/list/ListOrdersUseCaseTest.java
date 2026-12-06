@@ -1,8 +1,8 @@
 package com.pizzify.application.order.list;
 
 import com.pizzify.order.application.common.OrderResponse;
-import com.pizzify.order.application.list.ListOrdersQuery;
-import com.pizzify.order.application.list.ListOrdersUseCaseImpl;
+import com.pizzify.order.application.retrieve.list.ListOrdersQuery;
+import com.pizzify.order.application.retrieve.list.ListOrdersUseCaseImpl;
 import com.pizzify.order.domain.enums.OrderStatus;
 import com.pizzify.order.domain.gateway.OrderQueryGateway;
 import com.pizzify.shared.application.PageResult;

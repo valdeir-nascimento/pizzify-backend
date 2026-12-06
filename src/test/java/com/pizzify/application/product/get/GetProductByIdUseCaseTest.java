@@ -1,8 +1,8 @@
 package com.pizzify.application.product.get;
 
 import com.pizzify.product.application.common.ProductResponse;
-import com.pizzify.product.application.get.GetProductByIdQuery;
-import com.pizzify.product.application.get.GetProductByIdUseCaseImpl;
+import com.pizzify.product.application.retrieve.get.GetProductByIdQuery;
+import com.pizzify.product.application.retrieve.get.GetProductByIdUseCaseImpl;
 import com.pizzify.product.domain.aggregate.Product;
 import com.pizzify.product.domain.enums.CatalogErrorCodes;
 import com.pizzify.product.domain.gateway.ProductPersistenceGateway;

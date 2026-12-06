@@ -1,8 +1,8 @@
 package com.pizzify.application.product.list;
 
 import com.pizzify.product.application.common.ProductResponse;
-import com.pizzify.product.application.list.ListProductsQuery;
-import com.pizzify.product.application.list.ListProductsUseCaseImpl;
+import com.pizzify.product.application.retrieve.list.ListProductsQuery;
+import com.pizzify.product.application.retrieve.list.ListProductsUseCaseImpl;
 import com.pizzify.product.domain.aggregate.CategoryId;
 import com.pizzify.product.domain.enums.ProductAvailability;
 import com.pizzify.product.domain.gateway.ProductQueryGateway;

@@ -2,8 +2,8 @@ package com.pizzify.product.presentation.product;
 
 import com.pizzify.product.application.deactivate.DeactivateProductCommand;
 import com.pizzify.product.application.facade.ProductFacade;
-import com.pizzify.product.application.get.GetProductByIdQuery;
-import com.pizzify.product.application.list.ListProductsQuery;
+import com.pizzify.product.application.retrieve.get.GetProductByIdQuery;
+import com.pizzify.product.application.retrieve.list.ListProductsQuery;
 import com.pizzify.product.application.reactivate.ReactivateProductCommand;
 import com.pizzify.product.domain.enums.ProductAvailability;
 import com.pizzify.product.presentation.product.request.CreateProductRequest;

@@ -2,7 +2,7 @@ package com.pizzify.order.infrastructure.acl;
 
 import com.pizzify.customer.application.common.CustomerResponse;
 import com.pizzify.customer.application.facade.CustomerFacade;
-import com.pizzify.customer.application.get.GetCustomerByIdQuery;
+import com.pizzify.customer.application.retrieve.get.GetCustomerByIdQuery;
 import com.pizzify.order.domain.gateway.CustomerLookupGateway;
 import com.pizzify.order.domain.gateway.view.AddressView;
 import com.pizzify.order.domain.gateway.view.CustomerView;
