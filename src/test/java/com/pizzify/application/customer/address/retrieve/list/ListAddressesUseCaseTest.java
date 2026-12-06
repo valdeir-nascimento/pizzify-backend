@@ -1,7 +1,7 @@
-package com.pizzify.application.customer.address.list;
+package com.pizzify.application.customer.address.retrieve.list;
 
-import com.pizzify.customer.application.address.list.ListAddressesQuery;
-import com.pizzify.customer.application.address.list.ListAddressesUseCaseImpl;
+import com.pizzify.customer.application.address.retrieve.list.ListAddressesQuery;
+import com.pizzify.customer.application.address.retrieve.list.ListAddressesUseCaseImpl;
 import com.pizzify.customer.application.common.AddressResponse;
 import com.pizzify.customer.domain.aggregate.Customer;
 import com.pizzify.customer.domain.enums.CustomerErrorCodes;

@@ -2,8 +2,8 @@ package com.pizzify.customer.presentation.address;
 
 import com.pizzify.customer.application.address.add.AddAddressCommand;
 import com.pizzify.customer.application.address.facade.CustomerAddressFacade;
-import com.pizzify.customer.application.address.get.GetAddressQuery;
-import com.pizzify.customer.application.address.list.ListAddressesQuery;
+import com.pizzify.customer.application.address.retrieve.get.GetAddressQuery;
+import com.pizzify.customer.application.address.retrieve.list.ListAddressesQuery;
 import com.pizzify.customer.application.address.remove.RemoveAddressCommand;
 import com.pizzify.customer.application.address.setdefault.SetDefaultAddressCommand;
 import com.pizzify.customer.application.address.update.UpdateAddressCommand;

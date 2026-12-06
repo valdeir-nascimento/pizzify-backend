@@ -1,4 +1,4 @@
-package com.pizzify.customer.application.address.get;
+package com.pizzify.customer.application.address.retrieve.get;
 
 import com.pizzify.customer.application.common.AddressResponse;
 import com.pizzify.shared.application.QueryUseCase;
