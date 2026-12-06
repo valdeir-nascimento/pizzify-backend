@@ -12,11 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Traduz as recusas acumuladas no {@code Notification} para o {@link ApplicationError} da aplicação,
- * espelhando {@code OrderRefusals}: uma única recusa com código de NOT_FOUND/CONFLICT vira esse tipo;
- * o restante vira VALIDATION (422) com código de topo {@code kitchen.validation_failed} e detalhe por campo.
- */
 public final class KitchenRefusals {
 
     private static final String VALIDATION_MESSAGE = "Dados inválidos.";

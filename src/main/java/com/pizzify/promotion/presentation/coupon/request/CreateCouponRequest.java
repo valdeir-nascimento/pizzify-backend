@@ -19,6 +19,14 @@ public record CreateCouponRequest(
 
     public CreateCouponCommand from() {
         return new CreateCouponCommand(
-            code, description, discountType, discountValue, validFrom, validUntil, minimumOrderTotal, usageLimit);
+            code,
+            description,
+            discountType,
+            discountValue,
+            validFrom,
+            validUntil,
+            minimumOrderTotal,
+            usageLimit
+        );
     }
 }

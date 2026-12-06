@@ -6,10 +6,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Resultado de uma aplicação de cupom a um pedido (contrato {@code ApplyCouponResponse}). O
- * {@code couponCode} vem do cupom aplicado; os valores são o snapshot registrado.
- */
 public record ApplyCouponResponse(
     UUID applicationId,
     String couponCode,

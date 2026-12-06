@@ -19,6 +19,14 @@ public record UpdateCouponRequest(
 
     public UpdateCouponCommand from(final UUID id) {
         return new UpdateCouponCommand(
-            id, description, discountType, discountValue, validFrom, validUntil, minimumOrderTotal, usageLimit);
+            id,
+            description,
+            discountType,
+            discountValue,
+            validFrom,
+            validUntil,
+            minimumOrderTotal,
+            usageLimit
+        );
     }
 }

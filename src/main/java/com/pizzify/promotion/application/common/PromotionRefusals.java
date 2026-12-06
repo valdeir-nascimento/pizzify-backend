@@ -12,15 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Traduz as recusas do domínio Promoções em {@link ApplicationError}, no limite da aplicação —
- * espelhando {@code OrderRefusals}/{@code CatalogRefusals}.
- *
- * <p>Não-encontrado (pedido/cupom) vira NOT_FOUND; conflitos de estado (código já existe, já inativo,
- * aplicação duplicada, pedido fora de {@code RECEIVED}) viram CONFLICT; os demais (campos +
- * elegibilidade acumulada) viram VALIDATION com o código de topo {@code promotion.validation_failed}
- * e o detalhe por campo.
- */
 public final class PromotionRefusals {
 
     private static final String VALIDATION_MESSAGE = "Dados inválidos.";

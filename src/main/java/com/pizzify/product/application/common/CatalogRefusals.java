@@ -12,13 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Traduz as recusas do domínio Catálogo em {@link ApplicationError}, no limite da aplicação —
- * espelhando {@code CustomerRefusals}.
- *
- * <p>Conflito/não-encontrado (erro único) preservam o código específico; validações (um ou mais
- * erros de campo) viram o código de topo {@code catalog.validation_failed} com o detalhe por campo.
- */
 public final class CatalogRefusals {
 
     private static final String VALIDATION_MESSAGE = "Dados inválidos.";

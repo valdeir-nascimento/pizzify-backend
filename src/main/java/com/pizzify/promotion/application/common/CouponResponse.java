@@ -6,9 +6,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * Projeção de leitura de um {@link Coupon} para a apresentação (contrato {@code CouponResponse}).
- */
 public record CouponResponse(
     UUID id,
     String code,
