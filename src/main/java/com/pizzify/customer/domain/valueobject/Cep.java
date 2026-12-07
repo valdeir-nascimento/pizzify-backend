@@ -7,12 +7,6 @@ import com.pizzify.shared.domain.validation.ErrorMessage;
 
 import java.util.Objects;
 
-/**
- * CEP (código postal) válido e normalizado: exatamente 8 dígitos, sem máscara.
- *
- * <p>Usado como entrada da consulta de endereço (feature 003). Reutiliza os códigos de validação de
- * CEP já definidos para o endereço de entrega, mantendo um vocabulário de erro único.
- */
 public final class Cep extends ValueObject {
 
     private static final String FIELD = "zipCode";
@@ -27,18 +21,15 @@ public final class Cep extends ValueObject {
     /**
      * Cria um CEP válido a partir de um valor bruto (com ou sem máscara), normalizando para 8 dígitos.
      *
-     * @throws DomainException quando o CEP falta ou não tem 8 dígitos (recusa antes de acionar a fonte
-     *                         externa — FR-002)
+     * @throws DomainException quando o CEP falta ou não tem 8 dígitos (recusa antes de acionar a fonte externa)
      */
     public static Cep of(final String raw) {
         if (raw == null || raw.isBlank()) {
-            throw DomainException.with(
-                ErrorMessage.of(CustomerErrorCodes.ADDR_ZIP_REQUIRED, "CEP é obrigatório.", FIELD));
+            throw DomainException.with(ErrorMessage.of(CustomerErrorCodes.ADDR_ZIP_REQUIRED, "CEP é obrigatório.", FIELD));
         }
         final String normalized = raw.replaceAll("\\D", "");
         if (normalized.length() != DIGITS) {
-            throw DomainException.with(
-                ErrorMessage.of(CustomerErrorCodes.ADDR_ZIP_INVALID, "CEP inválido.", FIELD));
+            throw DomainException.with(ErrorMessage.of(CustomerErrorCodes.ADDR_ZIP_INVALID, "CEP inválido.", FIELD));
         }
         return new Cep(normalized);
     }

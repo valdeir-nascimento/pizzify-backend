@@ -28,7 +28,7 @@ class CustomerAddressTest {
     }
 
     private AddressId firstAddressId(Customer customer) {
-        return customer.getAddresses().get(0).getId();
+        return customer.getAddresses().getFirst().getId();
     }
 
     @Test
@@ -39,7 +39,7 @@ class CustomerAddressTest {
 
         // then
         assertThat(customer.getAddresses()).hasSize(1);
-        assertThat(customer.getAddresses().get(0).isDefault()).isTrue();
+        assertThat(customer.getAddresses().getFirst().isDefault()).isTrue();
     }
 
     @Test
@@ -151,8 +151,8 @@ class CustomerAddressTest {
 
         // then
         assertThat(customer.getAddresses()).hasSize(1);
-        assertThat(customer.getAddresses().get(0).getId()).isEqualTo(other.getId());
-        assertThat(customer.getAddresses().get(0).isDefault()).isTrue();
+        assertThat(customer.getAddresses().getFirst().getId()).isEqualTo(other.getId());
+        assertThat(customer.getAddresses().getFirst().isDefault()).isTrue();
     }
 
     @Test
@@ -189,7 +189,7 @@ class CustomerAddressTest {
 
         // then
         assertThat(customer.getAddresses()).filteredOn(DeliveryAddress::isDefault).hasSize(1);
-        assertThat(customer.getAddresses().get(0).getId()).isEqualTo(defaultId);
+        assertThat(customer.getAddresses().getFirst().getId()).isEqualTo(defaultId);
     }
 
     @Test

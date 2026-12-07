@@ -2,17 +2,19 @@ package com.pizzify.customer.presentation.customer;
 
 import com.pizzify.customer.application.deactivate.DeactivateCustomerCommand;
 import com.pizzify.customer.application.facade.CustomerFacade;
-import com.pizzify.customer.application.get.GetCustomerByIdQuery;
-import com.pizzify.customer.application.list.ListCustomersQuery;
+import com.pizzify.customer.application.retrieve.get.GetCustomerByIdQuery;
+import com.pizzify.customer.application.retrieve.list.ListCustomersQuery;
 import com.pizzify.customer.presentation.customer.request.CreateCustomerRequest;
 import com.pizzify.customer.presentation.customer.request.UpdateCustomerRequest;
-import com.pizzify.customer.presentation.handler.ResultToResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+
+import static com.pizzify.shared.presentation.ResponseFactory.created;
+import static com.pizzify.shared.presentation.ResponseFactory.noContent;
+import static com.pizzify.shared.presentation.ResponseFactory.ok;
 
 @RestController
 @RequestMapping("/api/v1/customers")
@@ -23,32 +25,28 @@ public class CustomerController {
 
     @PostMapping
     public ResponseEntity<Object> create(@RequestBody CreateCustomerRequest request) {
-        return ResultToResponse.toResponse(
-            customerFacade.create(request.from()), HttpStatus.CREATED);
+        return created(customerFacade.create(request.from()));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Object> getById(@PathVariable UUID id) {
-        return ResultToResponse.toResponse(
-            customerFacade.getById(new GetCustomerByIdQuery(id)), HttpStatus.OK);
+        return ok(customerFacade.getById(new GetCustomerByIdQuery(id)));
     }
 
     @GetMapping
     public ResponseEntity<Object> list(
         @RequestParam(defaultValue = "0") int page,
         @RequestParam(defaultValue = "20") int size) {
-        return ResultToResponse.toResponse(customerFacade.list(new ListCustomersQuery(page, size)), HttpStatus.OK);
+        return ok(customerFacade.list(new ListCustomersQuery(page, size)));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody UpdateCustomerRequest request) {
-        return ResultToResponse.toResponse(
-            customerFacade.update(request.from(id)), HttpStatus.OK);
+        return ok(customerFacade.update(request.from(id)));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> deactivate(@PathVariable UUID id) {
-        return ResultToResponse.toResponse(
-            customerFacade.deactivate(new DeactivateCustomerCommand(id)), HttpStatus.NO_CONTENT);
+        return noContent(customerFacade.deactivate(new DeactivateCustomerCommand(id)));
     }
 }

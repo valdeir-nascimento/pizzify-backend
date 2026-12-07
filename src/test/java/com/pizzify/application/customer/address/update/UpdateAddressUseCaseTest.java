@@ -33,7 +33,7 @@ class UpdateAddressUseCaseTest {
 
     private Customer activeCustomer() {
         return Customer.create("Maria Silva", "maria@exemplo.com", "+55 11 98888-7777",
-                List.of(new DeliveryAddressData("Rua das Flores", "123", null, "Centro", "São Paulo", "SP", "01001-000")));
+            List.of(new DeliveryAddressData("Rua das Flores", "123", null, "Centro", "São Paulo", "SP", "01001-000")));
     }
 
     private AddressInput validInput() {
@@ -46,7 +46,7 @@ class UpdateAddressUseCaseTest {
         // given
         UpdateAddressUseCaseImpl useCase = new UpdateAddressUseCaseImpl(persistence);
         Customer customer = activeCustomer();
-        UUID addressId = customer.getAddresses().get(0).getId().getValue();
+        UUID addressId = customer.getAddresses().getFirst().getId().getValue();
         when(persistence.findById(any())).thenReturn(Optional.of(customer));
 
         // when
@@ -54,8 +54,8 @@ class UpdateAddressUseCaseTest {
 
         // then
         assertThat(result.isSuccess()).isTrue();
-        assertThat(customer.getAddresses().get(0).getId().getValue()).isEqualTo(addressId);
-        assertThat(customer.getAddresses().get(0).getStreet()).isEqualTo("Rua Editada");
+        assertThat(customer.getAddresses().getFirst().getId().getValue()).isEqualTo(addressId);
+        assertThat(customer.getAddresses().getFirst().getStreet()).isEqualTo("Rua Editada");
         verify(persistence).save(customer);
     }
 
@@ -98,7 +98,7 @@ class UpdateAddressUseCaseTest {
         // given
         UpdateAddressUseCaseImpl useCase = new UpdateAddressUseCaseImpl(persistence);
         Customer customer = activeCustomer();
-        UUID addressId = customer.getAddresses().get(0).getId().getValue();
+        UUID addressId = customer.getAddresses().getFirst().getId().getValue();
         customer.deactivate();
         when(persistence.findById(any())).thenReturn(Optional.of(customer));
 
@@ -117,7 +117,7 @@ class UpdateAddressUseCaseTest {
         // given
         UpdateAddressUseCaseImpl useCase = new UpdateAddressUseCaseImpl(persistence);
         Customer customer = activeCustomer();
-        UUID addressId = customer.getAddresses().get(0).getId().getValue();
+        UUID addressId = customer.getAddresses().getFirst().getId().getValue();
         when(persistence.findById(any())).thenReturn(Optional.of(customer));
         AddressInput invalid = new AddressInput("", "", null, "", "", "SPX", "");
 

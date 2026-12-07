@@ -1,7 +1,7 @@
 package com.pizzify.application.customer.get;
 
-import com.pizzify.customer.application.get.GetCustomerByIdQuery;
-import com.pizzify.customer.application.get.GetCustomerByIdUseCaseImpl;
+import com.pizzify.customer.application.retrieve.get.GetCustomerByIdQuery;
+import com.pizzify.customer.application.retrieve.get.GetCustomerByIdUseCaseImpl;
 import com.pizzify.customer.domain.aggregate.Customer;
 import com.pizzify.customer.domain.enums.CustomerErrorCodes;
 import com.pizzify.customer.domain.gateway.CustomerPersistenceGateway;

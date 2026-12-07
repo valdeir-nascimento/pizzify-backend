@@ -55,13 +55,13 @@ public final class CustomerRefusals {
                 ErrorType.VALIDATION, CustomerErrorCodes.VALIDATION_FAILED.code(), VALIDATION_MESSAGE, details(errors));
         }
 
-        final ErrorMessage first = errors.get(0);
+        final ErrorMessage first = errors.getFirst();
         return ApplicationError.of(type, first.code().code(), first.message());
     }
 
     private static ErrorType typeOf(final List<ErrorMessage> errors) {
-        if (errors.size() == 1 && errors.get(0).code() != null) {
-            final ErrorCode code = errors.get(0).code();
+        if (errors.size() == 1 && errors.getFirst().code() != null) {
+            final ErrorCode code = errors.getFirst().code();
             if (CustomerErrorCodes.NOT_FOUND.equals(code) || CustomerErrorCodes.ADDRESS_NOT_FOUND.equals(code)) {
                 return ErrorType.NOT_FOUND;
             }

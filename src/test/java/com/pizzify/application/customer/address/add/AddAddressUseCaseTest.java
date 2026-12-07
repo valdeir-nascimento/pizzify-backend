@@ -33,7 +33,7 @@ class AddAddressUseCaseTest {
 
     private Customer activeCustomer() {
         return Customer.create("Maria Silva", "maria@exemplo.com", "+55 11 98888-7777",
-                List.of(new DeliveryAddressData("Rua das Flores", "123", null, "Centro", "São Paulo", "SP", "01001-000")));
+            List.of(new DeliveryAddressData("Rua das Flores", "123", null, "Centro", "São Paulo", "SP", "01001-000")));
     }
 
     private AddressInput validInput() {

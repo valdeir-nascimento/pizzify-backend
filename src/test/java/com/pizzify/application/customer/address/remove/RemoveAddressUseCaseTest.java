@@ -62,7 +62,7 @@ class RemoveAddressUseCaseTest {
         // given
         RemoveAddressUseCaseImpl useCase = new RemoveAddressUseCaseImpl(persistence);
         Customer customer = customerWithOneAddress();
-        UUID onlyId = customer.getAddresses().get(0).getId().getValue();
+        UUID onlyId = customer.getAddresses().getFirst().getId().getValue();
         when(persistence.findById(any())).thenReturn(Optional.of(customer));
 
         // when

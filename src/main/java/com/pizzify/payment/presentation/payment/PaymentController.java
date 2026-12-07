@@ -1,0 +1,77 @@
+package com.pizzify.payment.presentation.payment;
+
+import com.pizzify.payment.application.confirm.ConfirmPaymentCommand;
+import com.pizzify.payment.application.facade.PaymentFacade;
+import com.pizzify.payment.application.retrieve.get.GetPaymentByIdQuery;
+import com.pizzify.payment.application.retrieve.getbyorder.GetPaymentByOrderQuery;
+import com.pizzify.payment.application.retrieve.list.ListPaymentsQuery;
+import com.pizzify.payment.application.retry.RetryPaymentCommand;
+import com.pizzify.payment.domain.enums.PaymentMethod;
+import com.pizzify.payment.domain.enums.PaymentStatus;
+import com.pizzify.payment.presentation.payment.request.FailPaymentRequest;
+import com.pizzify.payment.presentation.payment.request.RefundPaymentRequest;
+import com.pizzify.payment.presentation.payment.request.RegisterPaymentRequest;
+import com.pizzify.shared.presentation.ResponseFactory;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/v1/payments")
+@RequiredArgsConstructor
+public class PaymentController {
+
+    private final PaymentFacade paymentFacade;
+
+    @PostMapping
+    public ResponseEntity<Object> register(@RequestBody final RegisterPaymentRequest request) {
+        return ResponseFactory.created(paymentFacade.register(request.from()));
+    }
+
+    @GetMapping
+    public ResponseEntity<Object> list(
+        @RequestParam(defaultValue = "0") final int page,
+        @RequestParam(defaultValue = "20") final int size,
+        @RequestParam(required = false) final PaymentStatus status,
+        @RequestParam(required = false) final PaymentMethod method) {
+        return ResponseFactory.ok(paymentFacade.list(new ListPaymentsQuery(page, size, status, method)));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Object> getById(@PathVariable final UUID id) {
+        return ResponseFactory.ok(paymentFacade.getById(new GetPaymentByIdQuery(id)));
+    }
+
+    @GetMapping("/by-order/{orderId}")
+    public ResponseEntity<Object> getByOrder(@PathVariable final UUID orderId) {
+        return ResponseFactory.ok(paymentFacade.getByOrder(new GetPaymentByOrderQuery(orderId)));
+    }
+
+    @PostMapping("/{id}/confirm")
+    public ResponseEntity<Object> confirm(@PathVariable final UUID id) {
+        return ResponseFactory.ok(paymentFacade.confirm(new ConfirmPaymentCommand(id)));
+    }
+
+    @PostMapping("/{id}/fail")
+    public ResponseEntity<Object> fail(@PathVariable final UUID id, @RequestBody final FailPaymentRequest request) {
+        return ResponseFactory.ok(paymentFacade.fail(request.from(id)));
+    }
+
+    @PostMapping("/{id}/retry")
+    public ResponseEntity<Object> retry(@PathVariable final UUID id) {
+        return ResponseFactory.ok(paymentFacade.retry(new RetryPaymentCommand(id)));
+    }
+
+    @PostMapping("/{id}/refund")
+    public ResponseEntity<Object> refund(@PathVariable final UUID id, @RequestBody final RefundPaymentRequest request) {
+        return ResponseFactory.ok(paymentFacade.refund(request.from(id)));
+    }
+}

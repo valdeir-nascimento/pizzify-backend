@@ -29,12 +29,6 @@ public final class Customer extends AggregateRoot<CustomerId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    /**
-     * Indica se o agregado acabou de ser criado nesta operação e ainda não foi persistido. Permite ao
-     * repositório inserir sem um SELECT prévio; não é um dado de negócio e não é persistido.
-     */
-    private final boolean isNew;
-
     private Customer(
         final CustomerId id,
         final String name,
@@ -43,8 +37,7 @@ public final class Customer extends AggregateRoot<CustomerId> {
         final CustomerStatus status,
         final List<DeliveryAddress> addresses,
         final Instant createdAt,
-        final Instant updatedAt,
-        final boolean isNew
+        final Instant updatedAt
     ) {
         super(id);
         this.name = name;
@@ -54,7 +47,6 @@ public final class Customer extends AggregateRoot<CustomerId> {
         this.addresses = addresses;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.isNew = isNew;
     }
 
     /**
@@ -85,8 +77,7 @@ public final class Customer extends AggregateRoot<CustomerId> {
             CustomerStatus.ACTIVE,
             addresses,
             now,
-            now,
-            true
+            now
         );
 
         customer.validate(notification);
@@ -104,7 +95,7 @@ public final class Customer extends AggregateRoot<CustomerId> {
         final Instant createdAt,
         final Instant updatedAt
     ) {
-        return new Customer(id, name, email, phone, status, new ArrayList<>(addresses), createdAt, updatedAt, false);
+        return new Customer(id, name, email, phone, status, new ArrayList<>(addresses), createdAt, updatedAt);
     }
 
     /**
@@ -190,7 +181,7 @@ public final class Customer extends AggregateRoot<CustomerId> {
         }
         final DeliveryAddress removed = this.addresses.remove(index);
         if (removed.isDefault()) {
-            this.addresses.get(0).markAsDefault();
+            this.addresses.getFirst().markAsDefault();
         }
         this.updatedAt = Instant.now();
     }
@@ -256,7 +247,7 @@ public final class Customer extends AggregateRoot<CustomerId> {
 
     private static void markFirstAsDefault(final List<DeliveryAddress> addresses) {
         if (!addresses.isEmpty()) {
-            addresses.get(0).markAsDefault();
+            addresses.getFirst().markAsDefault();
         }
     }
 
@@ -317,10 +308,6 @@ public final class Customer extends AggregateRoot<CustomerId> {
 
     public Instant getUpdatedAt() {
         return updatedAt;
-    }
-
-    public boolean isNew() {
-        return isNew;
     }
 
     @Override
