@@ -11,12 +11,15 @@ import com.pizzify.shared.application.PageResult;
 import com.pizzify.shared.application.Result;
 
 /**
- * Porta única do contexto Catálogo para produtos.
+ * Porta única do contexto Catálogo para produtos. Estende {@link ProductLookupFacade} (consulta por id),
+ * a porta estreita publicada a outros contextos (OHS), espelhando {@code OrderFacade extends
+ * OrderLookupFacade}.
  */
-public interface ProductFacade {
+public interface ProductFacade extends ProductLookupFacade {
 
     Result<ProductResponse> create(CreateProductCommand command);
 
+    @Override
     Result<ProductResponse> getById(GetProductByIdQuery query);
 
     Result<PageResult<ProductResponse>> list(ListProductsQuery query);
