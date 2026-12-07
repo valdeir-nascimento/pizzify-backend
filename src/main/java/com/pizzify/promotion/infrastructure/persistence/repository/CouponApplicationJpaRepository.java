@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface CouponApplicationJpaRepository extends JpaRepository<CouponApplicationJpaEntity, UUID> {
@@ -27,4 +28,18 @@ public interface CouponApplicationJpaRepository extends JpaRepository<CouponAppl
         ORDER BY ca.appliedAt ASC
         """)
     List<CouponUsageRow> findAppliedBetween(@Param("from") Instant from, @Param("to") Instant to);
+
+    /**
+     * Aplicação de cupom de um pedido (join explícito por {@code coupon_id}), projetada na view de leitura
+     * {@link CouponUsageRow}. Consumida pelo {@code payment} (010) via {@code PromotionLookupFacade}; vazia
+     * quando o pedido não tem cupom.
+     */
+    @Query("""
+        SELECT new com.pizzify.promotion.domain.gateway.view.CouponUsageRow(
+            ca.orderId, c.code, ca.discountAmount, ca.appliedAt)
+        FROM CouponApplicationJpaEntity ca, CouponJpaEntity c
+        WHERE ca.couponId = c.id
+          AND ca.orderId = :orderId
+        """)
+    Optional<CouponUsageRow> findRowByOrderId(@Param("orderId") UUID orderId);
 }

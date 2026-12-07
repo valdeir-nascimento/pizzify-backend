@@ -97,6 +97,12 @@ class ArchitectureTest {
             .should().dependOnClassesThat().resideInAPackage("..delivery.application..")
             .because("a infraestrutura do delivery implementa portas do seu domínio, não da sua aplicação");
 
+    @ArchTest
+    static final ArchRule infra_do_payment_nao_depende_da_sua_application =
+        noClasses().that().resideInAPackage("..payment.infrastructure..")
+            .should().dependOnClassesThat().resideInAPackage("..payment.application..")
+            .because("a infraestrutura do payment implementa portas do seu domínio, não da sua aplicação");
+
     // ---------------------------------------------------------------------------------------------
     // Isolamento dos bounded contexts
     // ---------------------------------------------------------------------------------------------
@@ -104,14 +110,14 @@ class ArchitectureTest {
     @ArchTest
     static final ArchRule customer_nao_conhece_outros_contextos =
         noClasses().that().resideInAPackage("..customer..")
-            .should().dependOnClassesThat().resideInAnyPackage("..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..")
-            .because("o contexto customer é independente de product, order, kitchen, promotion, reporting e delivery");
+            .should().dependOnClassesThat().resideInAnyPackage("..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..", "..payment..")
+            .because("o contexto customer é independente de product, order, kitchen, promotion, reporting, delivery e payment");
 
     @ArchTest
     static final ArchRule product_nao_conhece_outros_contextos =
         noClasses().that().resideInAPackage("..product..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..")
-            .because("o contexto product é independente de customer, order, kitchen, promotion, reporting e delivery");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..", "..payment..")
+            .because("o contexto product é independente de customer, order, kitchen, promotion, reporting, delivery e payment");
 
     // O núcleo do order (domínio + aplicação + apresentação) não conhece outros contextos:
     // a integração é confinada à ACL (infrastructure.acl). O order não conhece o kitchen (é o kitchen
@@ -120,8 +126,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_order_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..order.domain..", "..order.application..", "..order.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..")
-            .because("domain/application/presentation do order ficam livres de customer/product/kitchen/promotion/reporting/delivery (INTEG-001); são o reporting e o delivery que leem/acionam o order pela sua ACL, nunca o contrário");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..", "..payment..")
+            .because("domain/application/presentation do order ficam livres de customer/product/kitchen/promotion/reporting/delivery/payment (INTEG-001); são o reporting, o delivery e o payment que leem/acionam o order pela sua ACL, nunca o contrário");
 
     @ArchTest
     static final ArchRule so_a_acl_do_order_alcanca_outros_contextos =
@@ -144,8 +150,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_kitchen_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..kitchen.domain..", "..kitchen.application..", "..kitchen.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..promotion..", "..reporting..", "..delivery..")
-            .because("domain/application/presentation do kitchen ficam livres de customer/product/order/promotion/reporting/delivery (KIT-INTEG-001); são o reporting e o delivery que leem o kitchen/order pela sua ACL, nunca o contrário");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..promotion..", "..reporting..", "..delivery..", "..payment..")
+            .because("domain/application/presentation do kitchen ficam livres de customer/product/order/promotion/reporting/delivery/payment (KIT-INTEG-001); são o reporting e o delivery que leem o kitchen/order pela sua ACL, nunca o contrário");
 
     @ArchTest
     static final ArchRule so_a_acl_do_kitchen_alcanca_outros_contextos =
@@ -170,8 +176,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_promotion_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..promotion.domain..", "..promotion.application..", "..promotion.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..reporting..", "..delivery..")
-            .because("domain/application/presentation do promotion ficam livres de customer/product/order/kitchen/reporting/delivery (PROMO-INTEG-001); é o reporting que lê o promotion pela sua ACL, nunca o contrário");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..reporting..", "..delivery..", "..payment..")
+            .because("domain/application/presentation do promotion ficam livres de customer/product/order/kitchen/reporting/delivery/payment (PROMO-INTEG-001); são o reporting e o payment que leem o promotion pela sua ACL, nunca o contrário");
 
     @ArchTest
     static final ArchRule so_a_acl_do_promotion_alcanca_outros_contextos =
@@ -198,8 +204,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_reporting_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..reporting.domain..", "..reporting.application..", "..reporting.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..delivery..")
-            .because("domain/application/presentation do reporting ficam livres de customer/product/order/kitchen/promotion/delivery (REPORT-INTEG-001)");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..delivery..", "..payment..")
+            .because("domain/application/presentation do reporting ficam livres de customer/product/order/kitchen/promotion/delivery/payment (REPORT-INTEG-001)");
 
     @ArchTest
     static final ArchRule so_a_acl_do_reporting_alcanca_outros_contextos =
@@ -227,8 +233,8 @@ class ArchitectureTest {
     static final ArchRule nucleo_do_delivery_nao_conhece_outros_contextos =
         noClasses().that().resideInAnyPackage(
                 "..delivery.domain..", "..delivery.application..", "..delivery.presentation..")
-            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..")
-            .because("domain/application/presentation do delivery ficam livres de customer/product/order/kitchen/promotion/reporting (DEL-INTEG-001); a integração com o order fica confinada à ACL");
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..payment..")
+            .because("domain/application/presentation do delivery ficam livres de customer/product/order/kitchen/promotion/reporting/payment (DEL-INTEG-001); a integração com o order fica confinada à ACL");
 
     @ArchTest
     static final ArchRule so_a_acl_do_delivery_alcanca_outros_contextos =
@@ -249,6 +255,38 @@ class ArchitectureTest {
                 "..order.domain..", "..order.infrastructure..", "..order.presentation..")
             .allowEmptyShould(true)
             .because("a ACL do delivery conversa só com as portas públicas (OrderLookupFacade/OrderProgressionFacade/DTOs em order.application), nunca com os internos do order nem com os demais contextos");
+
+    // O núcleo do payment (domínio + aplicação + apresentação) não conhece outros contextos: a leitura
+    // do pedido (total/estado) e do desconto do cupom é confinada à ACL (infrastructure.acl →
+    // order.application / promotion.application). O payment é ortogonal: só lê o order/promotion, nunca
+    // os muta — sem porta de saída (PAY-INTEG-001/PAY-ORTH-001).
+    @ArchTest
+    static final ArchRule nucleo_do_payment_nao_conhece_outros_contextos =
+        noClasses().that().resideInAnyPackage(
+                "..payment.domain..", "..payment.application..", "..payment.presentation..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..")
+            .because("domain/application/presentation do payment ficam livres de customer/product/order/kitchen/promotion/reporting/delivery (PAY-INTEG-001); a leitura do order e do promotion fica confinada à ACL");
+
+    @ArchTest
+    static final ArchRule so_a_acl_do_payment_alcanca_outros_contextos =
+        noClasses().that().resideInAPackage("..payment.infrastructure..")
+            .and().resideOutsideOfPackage("..payment.infrastructure.acl..")
+            .should().dependOnClassesThat().resideInAnyPackage("..customer..", "..product..", "..order..", "..kitchen..", "..promotion..", "..reporting..", "..delivery..")
+            .because("apenas a camada anticorrupção (infrastructure.acl) integra com outros contextos");
+
+    @ArchTest
+    static final ArchRule acl_do_payment_so_toca_a_porta_publica_dos_outros =
+        noClasses().that().resideInAPackage("..payment.infrastructure.acl..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                "..customer..",
+                "..product..",
+                "..kitchen..",
+                "..reporting..",
+                "..delivery..",
+                "..order.domain..", "..order.infrastructure..", "..order.presentation..",
+                "..promotion.domain..", "..promotion.infrastructure..", "..promotion.presentation..")
+            .allowEmptyShould(true)
+            .because("a ACL do payment conversa só com as portas públicas (OrderLookupFacade/PromotionLookupFacade e DTOs em order.application/promotion.application), nunca com os internos do order/promotion nem com os demais contextos");
 
     // ---------------------------------------------------------------------------------------------
     // Sem ciclos entre os contextos

@@ -26,6 +26,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -86,5 +88,16 @@ public class PromotionFacadeApplicationService implements PromotionFacade {
         return couponApplicationQueryGateway.findAppliedBetween(from, to).stream()
             .map(CouponApplicationView::from)
             .toList();
+    }
+
+    /**
+     * Porta de leitura publicada ao contexto {@code payment} (010, PAY-INTEG-002). Lê a aplicação de cupom
+     * do pedido (já com o código do cupom) sob transação somente-leitura e traduz para a view estreita
+     * {@link CouponApplicationView}; vazio quando o pedido não tem cupom.
+     */
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<CouponApplicationView> findApplicationByOrder(final UUID orderId) {
+        return couponApplicationQueryGateway.findByOrderId(orderId).map(CouponApplicationView::from);
     }
 }

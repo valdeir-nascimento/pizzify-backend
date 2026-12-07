@@ -17,11 +17,12 @@ import com.pizzify.shared.application.Result;
  * {@code <Contexto>Facade} em {@code application.facade}. Começa com o cadastro (US1) e é estendida
  * pelas demais histórias (aplicar/consultar/listar/atualizar/desativar).
  *
- * <p>Compõe (ISP) a porta estreita {@link PromotionReportingFacade} ({@code findApplications}),
- * publicada ao contexto {@code reporting} (008); consumidores externos dependem apenas da porta
- * estreita, nunca desta.
+ * <p>Compõe (ISP) as portas estreitas {@link PromotionReportingFacade} ({@code findApplications}),
+ * publicada ao contexto {@code reporting} (008), e {@link PromotionLookupFacade}
+ * ({@code findApplicationByOrder}), publicada ao contexto {@code payment} (010); consumidores externos
+ * dependem apenas da porta estreita, nunca desta.
  */
-public interface PromotionFacade extends PromotionReportingFacade {
+public interface PromotionFacade extends PromotionReportingFacade, PromotionLookupFacade {
 
     Result<CouponResponse> create(CreateCouponCommand command);
 

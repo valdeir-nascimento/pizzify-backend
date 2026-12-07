@@ -5,9 +5,6 @@ import com.pizzify.shared.application.ApplicationError;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Formato de erro padrão da API do Pizzify, compartilhado por todos os contextos.
- */
 public record ApiError(List<ErrorItem> errors) {
 
     public record ErrorItem(String code, String message, String field) {

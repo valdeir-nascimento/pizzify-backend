@@ -14,6 +14,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -46,5 +47,10 @@ public class CouponApplicationRepositoryAdapter implements CouponApplicationGate
     @Override
     public List<CouponUsageRow> findAppliedBetween(final Instant from, final Instant to) {
         return couponApplicationJpaRepository.findAppliedBetween(from, to);
+    }
+
+    @Override
+    public Optional<CouponUsageRow> findByOrderId(final UUID orderId) {
+        return couponApplicationJpaRepository.findRowByOrderId(orderId);
     }
 }
