@@ -11,11 +11,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Filtro de avisos com recortes opcionais (status/canal/evento/período). Construído por Criteria em vez
- * de {@code (:param IS NULL OR ...)} em JPQL: assim parâmetros nulos nunca são vinculados, evitando no
- * Postgres o erro {@code 42P18 "could not determine data type of parameter"}.
- */
 public final class NotificationSpecifications {
 
     private NotificationSpecifications() {

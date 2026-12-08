@@ -3,8 +3,6 @@ package com.pizzify.customer.application.address.facade;
 import com.pizzify.customer.application.address.add.AddAddressCommand;
 import com.pizzify.customer.application.address.retrieve.get.GetAddressQuery;
 import com.pizzify.customer.application.address.retrieve.list.ListAddressesQuery;
-import com.pizzify.customer.application.address.lookup.CepLookupResponse;
-import com.pizzify.customer.application.address.lookup.LookupAddressByCepQuery;
 import com.pizzify.customer.application.address.remove.RemoveAddressCommand;
 import com.pizzify.customer.application.address.setdefault.SetDefaultAddressCommand;
 import com.pizzify.customer.application.address.update.UpdateAddressCommand;
@@ -26,6 +24,4 @@ public interface CustomerAddressFacade {
     Result<List<AddressResponse>> list(ListAddressesQuery query);
 
     Result<AddressResponse> get(GetAddressQuery query);
-
-    Result<CepLookupResponse> lookupByCep(LookupAddressByCepQuery query);
 }

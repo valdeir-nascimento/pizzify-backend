@@ -8,12 +8,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-/**
- * Tratador global de exceções, compartilhado por todos os contextos. Converte falhas técnicas
- * genéricas (corpo malformado, parâmetro inválido, conflito de versão, erro inesperado) no formato
- * {@link ApiError}. Falhas de negócio previsíveis NÃO passam por aqui: viram {@code Result} e são
- * traduzidas por {@link ResponseFactory}.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

@@ -24,7 +24,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class CustomerAddressFacadeApplicationService implements CustomerAddressFacade {
+public class CustomerAddressFacadeApplicationService implements CustomerAddressFacade, CepLookupFacade {
 
     private final AddAddressUseCase addAddressUseCase;
     private final UpdateAddressUseCase updateAddressUseCase;
