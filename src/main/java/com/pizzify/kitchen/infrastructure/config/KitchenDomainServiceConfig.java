@@ -10,7 +10,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class KitchenDomainServiceConfig {
 
-    @Bean
+    // Nome de bean explícito para não colidir com os beans homônimos do delivery e do promotion
+    // (todos seriam "orderLookupService"); a injeção do serviço nos use cases é por tipo.
+    @Bean("kitchenOrderLookupService")
     public OrderLookupService orderLookupService(final OrderLookupGateway gateway) {
         return new OrderLookupService(gateway);
     }

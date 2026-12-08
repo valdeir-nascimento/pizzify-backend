@@ -29,7 +29,7 @@ public class CreateCustomerUseCaseImpl implements CreateCustomerUseCase {
                 command.name(),
                 command.email(),
                 command.phone(),
-                AddressInputMapper.toData(command.addresses())
+                AddressInputMapper.from(command.addresses())
             );
             customerUniqueness.ensureAvailable(created.getEmail());
             return created;

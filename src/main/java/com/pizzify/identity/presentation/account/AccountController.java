@@ -1,0 +1,53 @@
+package com.pizzify.identity.presentation.account;
+
+import com.pizzify.identity.application.deactivate.DeactivateAccountCommand;
+import com.pizzify.identity.application.facade.IdentityFacade;
+import com.pizzify.identity.application.get.GetAccountByIdQuery;
+import com.pizzify.identity.application.list.ListAccountsQuery;
+import com.pizzify.identity.application.reactivate.ReactivateAccountCommand;
+import com.pizzify.identity.domain.enums.AccountStatus;
+import com.pizzify.identity.domain.enums.Role;
+import com.pizzify.identity.presentation.account.request.ProvisionAccountRequest;
+import com.pizzify.shared.presentation.ResponseFactory;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/v1/accounts")
+@RequiredArgsConstructor
+public class AccountController {
+
+    private final IdentityFacade identityFacade;
+
+    @PostMapping
+    public ResponseEntity<Object> provision(@RequestBody final ProvisionAccountRequest request) {
+        return ResponseFactory.created(identityFacade.provision(request.from()));
+    }
+
+    @GetMapping
+    public ResponseEntity<Object> list(
+        @RequestParam(defaultValue = "0") final int page,
+        @RequestParam(defaultValue = "20") final int size,
+        @RequestParam(required = false) final Role role,
+        @RequestParam(required = false) final AccountStatus status) {
+        return ResponseFactory.ok(identityFacade.list(new ListAccountsQuery(page, size, role, status)));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Object> getById(@PathVariable final UUID id) {
+        return ResponseFactory.ok(identityFacade.getById(new GetAccountByIdQuery(id)));
+    }
+
+    @PostMapping("/{id}/deactivate")
+    public ResponseEntity<Object> deactivate(@PathVariable final UUID id) {
+        return ResponseFactory.ok(identityFacade.deactivate(new DeactivateAccountCommand(id)));
+    }
+
+    @PostMapping("/{id}/reactivate")
+    public ResponseEntity<Object> reactivate(@PathVariable final UUID id) {
+        return ResponseFactory.ok(identityFacade.reactivate(new ReactivateAccountCommand(id)));
+    }
+}

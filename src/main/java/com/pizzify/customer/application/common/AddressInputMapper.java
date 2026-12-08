@@ -9,16 +9,16 @@ public final class AddressInputMapper {
     private AddressInputMapper() {
     }
 
-    public static List<DeliveryAddressData> toData(List<AddressInput> inputs) {
+    public static List<DeliveryAddressData> from(List<AddressInput> inputs) {
         if (inputs == null) {
             return List.of();
         }
         return inputs.stream()
-            .map(AddressInputMapper::toData)
+            .map(AddressInputMapper::from)
             .toList();
     }
 
-    public static DeliveryAddressData toData(AddressInput input) {
+    public static DeliveryAddressData from(AddressInput input) {
         if (input == null) {
             return new DeliveryAddressData(null, null, null, null, null, null, null);
         }

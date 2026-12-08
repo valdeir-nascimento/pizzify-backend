@@ -5,10 +5,6 @@ import com.pizzify.customer.domain.aggregate.DeliveryAddress;
 
 import java.util.UUID;
 
-/**
- * Projeção de um {@link DeliveryAddress} para a camada REST, incluindo o identificador próprio e a
- * indicação de endereço padrão.
- */
 public record AddressResponse(
     UUID id,
     String street,

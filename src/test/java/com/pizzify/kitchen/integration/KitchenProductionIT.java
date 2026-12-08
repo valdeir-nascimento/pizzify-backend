@@ -5,6 +5,8 @@ import com.pizzify.support.AbstractIntegrationTest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
@@ -208,26 +210,36 @@ class KitchenProductionIT extends AbstractIntegrationTest {
             .andExpect(jsonPath("$.totalElements").value(1));
     }
 
+    /**
+     * Roda <b>sem</b> a transação de teste ({@code NOT_SUPPORTED}): o avanço do pedido é disparado por
+     * {@code @TransactionalEventListener(AFTER_COMMIT)} e corre em transação própria ({@code REQUIRES_NEW}),
+     * então só acontece com commits reais, como em produção. Limpa os dados commitados no {@code finally}.
+     */
     @Test
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     @DisplayName("Drives the ticket through production and advances the order when it is ready")
     void givenTicket_whenStartedAndReady_thenOrderAdvances() throws Exception {
-        String orderId = preparingOrder("prod");
-        String ticketId = openTicketAndGetId(orderId);
+        try {
+            String orderId = preparingOrder("prod");
+            String ticketId = openTicketAndGetId(orderId);
 
-        mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/start", ticketId))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.status").value("IN_PROGRESS"))
-            .andExpect(jsonPath("$.startedAt").exists());
+            mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/start", ticketId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("IN_PROGRESS"))
+                .andExpect(jsonPath("$.startedAt").exists());
 
-        mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/ready", ticketId))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.status").value("READY"))
-            .andExpect(jsonPath("$.readyAt").exists());
+            mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/ready", ticketId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("READY"))
+                .andExpect(jsonPath("$.readyAt").exists());
 
-        // O sinal de pronta avançou o pedido (PREPARING -> OUT_FOR_DELIVERY para entrega).
-        mockMvc.perform(get("/api/v1/orders/{id}", orderId))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.status").value("OUT_FOR_DELIVERY"));
+            // O sinal de pronta (após o commit) avançou o pedido (PREPARING -> OUT_FOR_DELIVERY para entrega).
+            mockMvc.perform(get("/api/v1/orders/{id}", orderId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("OUT_FOR_DELIVERY"));
+        } finally {
+            cleanDatabase();
+        }
     }
 
     @Test

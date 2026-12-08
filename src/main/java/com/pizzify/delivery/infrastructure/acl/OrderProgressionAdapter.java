@@ -13,7 +13,7 @@ import java.util.UUID;
  * em best-effort. Uma falha — recusa de negócio ou exceção técnica — é absorvida e não reverte o
  * {@code DELIVERED} já persistido (a entrega é a verdade da logística — DEL-SIG-001 / FR-020).
  */
-@Component
+@Component("deliveryOrderProgressionAdapter")
 @RequiredArgsConstructor
 public class OrderProgressionAdapter implements OrderProgressionGateway {
 

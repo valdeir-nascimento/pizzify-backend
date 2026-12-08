@@ -1,18 +1,28 @@
 package com.pizzify.support;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.WebApplicationContext;
 import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -28,7 +38,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * iniciado.
  */
 @SpringBootTest
-@AutoConfigureMockMvc
 @Transactional
 public abstract class AbstractIntegrationTest {
 
@@ -65,10 +74,57 @@ public abstract class AbstractIntegrationTest {
     }
 
     @Autowired
+    private WebApplicationContext webApplicationContext;
+
     protected MockMvc mockMvc;
 
     @Autowired
     protected ObjectMapper objectMapper;
+
+    @Autowired
+    protected JdbcTemplate jdbcTemplate;
+
+    /**
+     * Esvazia todas as tabelas de aplicação (menos o histórico do Flyway). Usado pelos poucos ITs que rodam
+     * <b>sem</b> a transação de teste (ex.: os que verificam o avanço cross-context disparado por
+     * {@code @TransactionalEventListener(AFTER_COMMIT)}, que só dispara com commit real) para limpar os
+     * dados commitados ao final, preservando o isolamento dos demais.
+     */
+    protected void cleanDatabase() {
+        final List<String> tables = jdbcTemplate.queryForList(
+            "SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> 'flyway_schema_history'",
+            String.class);
+        if (tables.isEmpty()) {
+            return;
+        }
+        final String joined = tables.stream().map(t -> "\"" + t + "\"").reduce((a, b) -> a + ", " + b).orElseThrow();
+        jdbcTemplate.execute("TRUNCATE TABLE " + joined + " RESTART IDENTITY CASCADE");
+    }
+
+    /**
+     * Com a camada de segurança (013) no classpath, toda requisição passa pela {@code SecurityFilterChain}.
+     * O MockMvc é montado com {@code springSecurity()} e, por padrão, autentica como ADMIN — assim os ITs
+     * dos contextos 001–012 (escritos antes da autorização) continuam exercitando os endpoints sem alteração.
+     * ITs que validam autorização por papel sobrepõem o padrão por requisição com {@link #asRoles(String...)}.
+     */
+    @BeforeEach
+    void setUpMockMvc() {
+        this.mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext)
+            .apply(springSecurity())
+            .defaultRequest(get("/").with(asRoles("ADMIN")))
+            .build();
+    }
+
+    /**
+     * Pós-processador que autentica a requisição com os papéis informados (sem o prefixo {@code ROLE_}),
+     * injetando um JWT de teste. Sobrepõe o ADMIN padrão quando aplicado diretamente na requisição.
+     */
+    protected static RequestPostProcessor asRoles(final String... roles) {
+        final SimpleGrantedAuthority[] authorities = Arrays.stream(roles)
+            .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+            .toArray(SimpleGrantedAuthority[]::new);
+        return jwt().authorities(authorities);
+    }
 
     /**
      * Monta o corpo JSON de cadastro/atualização com um endereço válido.

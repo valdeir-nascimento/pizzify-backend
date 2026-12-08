@@ -377,6 +377,31 @@ class ArchitectureTest {
             .allowEmptyShould(true)
             .because("o envio ao provedor externo (infrastructure.integration) fala com o provedor, nunca com outro bounded context (NOT-SEND-001)");
 
+    // O identity (013) é um bounded context independente e uma camada de segurança transversal: não tem
+    // ACL, não lê nem muta nenhum contexto de negócio. A autorização é feita por rota/método (strings em
+    // SecurityConfig), nunca por dependência de código — por isso os contextos 001–012 ficam intocados.
+    @ArchTest
+    static final ArchRule infra_do_identity_nao_depende_da_sua_application =
+        noClasses().that().resideInAPackage("..identity.infrastructure..")
+            .should().dependOnClassesThat().resideInAPackage("..identity.application..")
+            .because("a infraestrutura do identity (segurança, persistência, token, bootstrap) implementa portas do seu domínio, não da sua aplicação");
+
+    @ArchTest
+    static final ArchRule identity_nao_conhece_contextos_de_negocio =
+        noClasses().that().resideInAPackage("..identity..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                "..customer..", "..product..", "..order..", "..kitchen..", "..promotion..",
+                "..reporting..", "..delivery..", "..payment..", "..inventory..", "..notification..")
+            .because("o identity é independente e não tem ACL: não lê nem altera nenhum contexto de negócio; a autorização é por rota (strings), não por import (AUTH-INTEG-002)");
+
+    @ArchTest
+    static final ArchRule nenhum_contexto_de_negocio_conhece_o_identity =
+        noClasses().that().resideInAnyPackage(
+                "..customer..", "..product..", "..order..", "..kitchen..", "..promotion..",
+                "..reporting..", "..delivery..", "..payment..", "..inventory..", "..notification..")
+            .should().dependOnClassesThat().resideInAPackage("..identity..")
+            .because("a identidade/autorização é transversal; nenhum contexto de negócio (001–012) depende do identity — eles permanecem intocados (AUTH-INTEG-001)");
+
     // ---------------------------------------------------------------------------------------------
     // Sem ciclos entre os contextos
     // ---------------------------------------------------------------------------------------------

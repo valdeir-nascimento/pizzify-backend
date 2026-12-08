@@ -13,22 +13,11 @@ import com.pizzify.shared.presentation.ResponseFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 import java.util.UUID;
 
-/**
- * API de avisos ao cliente (012). Enviar/retentar são comandos sob demanda; consultar/listar são leitura.
- * A listagem por pedido (histórico) e a listagem por filtro de auditoria compartilham {@code GET
- * /notifications}: com {@code orderId}, devolve o histórico do pedido; sem ele, a página filtrada.
- */
 @RestController
 @RequestMapping("/api/v1/notifications")
 @RequiredArgsConstructor

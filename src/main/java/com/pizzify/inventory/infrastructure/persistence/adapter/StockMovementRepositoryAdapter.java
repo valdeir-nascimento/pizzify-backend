@@ -8,9 +8,12 @@ import com.pizzify.inventory.domain.gateway.StockMovementQueryGateway;
 import com.pizzify.inventory.infrastructure.persistence.entity.StockMovementJpaEntity;
 import com.pizzify.inventory.infrastructure.persistence.mapper.StockMovementPersistenceMapper;
 import com.pizzify.inventory.infrastructure.persistence.repository.StockMovementJpaRepository;
+import com.pizzify.inventory.infrastructure.persistence.repository.StockMovementSpecifications;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
@@ -46,14 +49,16 @@ public class StockMovementRepositoryAdapter implements StockMovementPersistenceG
     public List<StockMovement> findByItem(
         final StockItemId itemId, final MovementType type, final Instant from, final Instant to,
         final int page, final int size) {
-        final Pageable pageable = PageRequest.of(page, size);
-        return movementJpaRepository.findByItem(itemId.getValue(), type, from, to, pageable)
+        final Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "occurredAt"));
+        final Specification<StockMovementJpaEntity> spec =
+            StockMovementSpecifications.byItem(itemId.getValue(), type, from, to);
+        return movementJpaRepository.findAll(spec, pageable)
             .map(mapper::from)
             .getContent();
     }
 
     @Override
     public long count(final StockItemId itemId, final MovementType type, final Instant from, final Instant to) {
-        return movementJpaRepository.countByItem(itemId.getValue(), type, from, to);
+        return movementJpaRepository.count(StockMovementSpecifications.byItem(itemId.getValue(), type, from, to));
     }
 }

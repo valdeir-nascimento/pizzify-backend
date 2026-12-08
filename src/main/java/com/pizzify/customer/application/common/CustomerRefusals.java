@@ -11,13 +11,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Traduz as recusas do domínio Clientes em {@link ApplicationError}, no limite da aplicação.
- *
- * <p>O domínio acumula as violações num {@link ValidationHandler} (o {@code Notification} do caso de
- * uso); é aqui que elas viram o erro equivalente da aplicação, com o {@link ErrorType} que a
- * apresentação mapeia para o status HTTP.
- */
 public final class CustomerRefusals {
 
     private static final String VALIDATION_MESSAGE = "Dados inválidos.";

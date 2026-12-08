@@ -21,7 +21,7 @@ import java.util.UUID;
  * (status, tipo, snapshot de endereço + contato). O domínio do {@code delivery} não conhece tipos do
  * {@code order} (DEL-INTEG-001/002).
  */
-@Component
+@Component("deliveryOrderLookupAdapter")
 @RequiredArgsConstructor
 public class OrderLookupAdapter implements OrderLookupGateway {
 

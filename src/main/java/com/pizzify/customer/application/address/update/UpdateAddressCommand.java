@@ -6,9 +6,6 @@ import com.pizzify.shared.application.Command;
 
 import java.util.UUID;
 
-/**
- * Command de atualização de um endereço existente de um cliente, preservando a identidade do endereço.
- */
 public record UpdateAddressCommand(
     UUID customerId,
     UUID addressId,
