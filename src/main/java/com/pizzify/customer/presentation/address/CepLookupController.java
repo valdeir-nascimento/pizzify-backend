@@ -1,6 +1,6 @@
 package com.pizzify.customer.presentation.address;
 
-import com.pizzify.customer.application.address.facade.CustomerAddressFacade;
+import com.pizzify.customer.application.address.facade.CepLookupFacade;
 import com.pizzify.customer.application.address.lookup.LookupAddressByCepQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -16,10 +16,10 @@ import com.pizzify.shared.presentation.ResponseFactory;
 @RequiredArgsConstructor
 public class CepLookupController {
 
-    private final CustomerAddressFacade customerAddressFacade;
+    private final CepLookupFacade cepLookupFacade;
 
     @GetMapping("/{cep}")
     public ResponseEntity<Object> lookup(@PathVariable String cep) {
-        return ResponseFactory.ok(customerAddressFacade.lookupByCep(new LookupAddressByCepQuery(cep)));
+        return ResponseFactory.ok(cepLookupFacade.lookupByCep(new LookupAddressByCepQuery(cep)));
     }
 }

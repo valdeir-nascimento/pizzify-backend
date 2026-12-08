@@ -1,6 +1,6 @@
 package com.pizzify.customer.presentation.address;
 
-import com.pizzify.customer.application.address.facade.CustomerAddressFacade;
+import com.pizzify.customer.application.address.facade.CepLookupFacade;
 import com.pizzify.customer.application.address.lookup.CepLookupResponse;
 import com.pizzify.customer.application.common.CustomerRefusals;
 import com.pizzify.customer.domain.enums.CustomerErrorCodes;
@@ -30,12 +30,12 @@ class CepLookupControllerTest {
     MockMvc mockMvc;
 
     @MockBean
-    CustomerAddressFacade customerAddressFacade;
+    CepLookupFacade cepLookupFacade;
 
     @Test
     @DisplayName("200 with the address data when the CEP is found")
     void givenFoundCep_whenGet_thenReturn200WithBody() throws Exception {
-        when(customerAddressFacade.lookupByCep(any())).thenReturn(
+        when(cepLookupFacade.lookupByCep(any())).thenReturn(
             Result.success(new CepLookupResponse("01001000", "Praça da Sé", "Sé", "São Paulo", "SP")));
 
         mockMvc.perform(get("/api/v1/cep/01001000"))
@@ -50,7 +50,7 @@ class CepLookupControllerTest {
     void givenInvalidFormat_whenGet_thenReturn422() throws Exception {
         Notification notification = Notification.create();
         notification.append(ErrorMessage.of(CustomerErrorCodes.ADDR_ZIP_INVALID, "CEP inválido.", "zipCode"));
-        when(customerAddressFacade.lookupByCep(any())).thenReturn(Result.failure(CustomerRefusals.from(notification)));
+        when(cepLookupFacade.lookupByCep(any())).thenReturn(Result.failure(CustomerRefusals.from(notification)));
 
         mockMvc.perform(get("/api/v1/cep/123"))
             .andExpect(status().isUnprocessableEntity())
@@ -60,7 +60,7 @@ class CepLookupControllerTest {
     @Test
     @DisplayName("404 when the CEP is not found")
     void givenNotFoundCep_whenGet_thenReturn404() throws Exception {
-        when(customerAddressFacade.lookupByCep(any())).thenReturn(Result.failure(CustomerRefusals.cepNotFound()));
+        when(cepLookupFacade.lookupByCep(any())).thenReturn(Result.failure(CustomerRefusals.cepNotFound()));
 
         mockMvc.perform(get("/api/v1/cep/99999999"))
             .andExpect(status().isNotFound())
@@ -70,7 +70,7 @@ class CepLookupControllerTest {
     @Test
     @DisplayName("503 when the external source is unavailable")
     void givenUnavailableSource_whenGet_thenReturn503() throws Exception {
-        when(customerAddressFacade.lookupByCep(any())).thenReturn(Result.failure(CustomerRefusals.cepLookupUnavailable()));
+        when(cepLookupFacade.lookupByCep(any())).thenReturn(Result.failure(CustomerRefusals.cepLookupUnavailable()));
 
         mockMvc.perform(get("/api/v1/cep/01001000"))
             .andExpect(status().isServiceUnavailable())
