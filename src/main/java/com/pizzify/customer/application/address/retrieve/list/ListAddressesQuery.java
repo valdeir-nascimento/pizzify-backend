@@ -6,8 +6,5 @@ import com.pizzify.shared.application.Query;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Query que lista todos os endereços de um cliente.
- */
 public record ListAddressesQuery(UUID customerId) implements Query<List<AddressResponse>> {
 }

@@ -24,3 +24,16 @@ pizzify:
     base-url: ${VIACEP_BASE_URL:https://viacep.com.br/ws}
     connect-timeout: 2s
     read-timeout: 5s
+  security:
+    jwt:
+      # Segredo HMAC (HS256). Default APENAS para desenvolvimento/teste — em produção
+      # SOBRESCREVA por variável de ambiente (>= 32 bytes). Nunca comitar segredo real.
+      secret: ${PIZZIFY_JWT_SECRET:dev-only-secret-change-me-please-32bytes-min!!}
+      ttl: ${PIZZIFY_JWT_TTL:PT1H}
+  identity:
+    bootstrap:
+      admin:
+        # Admin inicial semeado no arranque se não houver nenhum ADMIN. Em produção
+        # defina credenciais próprias por variável de ambiente.
+        login: ${PIZZIFY_ADMIN_LOGIN:admin@pizzify.com}
+        password: ${PIZZIFY_ADMIN_PASSWORD:admin12345}

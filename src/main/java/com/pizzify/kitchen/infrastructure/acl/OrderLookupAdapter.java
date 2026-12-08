@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@Component
+@Component("kitchenOrderLookupAdapter")
 @RequiredArgsConstructor
 public class OrderLookupAdapter implements OrderLookupGateway {
 

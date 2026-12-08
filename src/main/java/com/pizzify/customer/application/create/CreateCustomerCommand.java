@@ -6,12 +6,9 @@ import com.pizzify.shared.application.Command;
 
 import java.util.List;
 
-/**
- * Command de cadastro de cliente.
- */
 public record CreateCustomerCommand(
-        String name,
-        String email,
-        String phone,
-        List<AddressInput> addresses) implements Command<CustomerResponse> {
+    String name,
+    String email,
+    String phone,
+    List<AddressInput> addresses) implements Command<CustomerResponse> {
 }

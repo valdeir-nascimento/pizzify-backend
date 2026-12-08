@@ -33,8 +33,12 @@ public class UpdateAddressUseCaseImpl implements UpdateAddressUseCase {
         final Customer customer = found.get();
         final Notification notification = Notification.create();
 
-        final DeliveryAddress updated = notification.validate(() -> customer.updateAddress(
-            AddressId.of(command.addressId()), AddressInputMapper.toData(command.address())));
+        final DeliveryAddress updated = notification.validate(() ->
+            customer.updateAddress(
+                AddressId.of(command.addressId()),
+                AddressInputMapper.from(command.address())
+            )
+        );
 
         if (notification.hasErrors()) {
             return Result.failure(CustomerRefusals.from(notification));

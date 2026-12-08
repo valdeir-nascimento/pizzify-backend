@@ -16,7 +16,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class DeliveryDomainServiceConfig {
 
-    @Bean
+    // Nome de bean explícito para não colidir com os beans homônimos do kitchen e do promotion
+    // (todos seriam "orderLookupService"); a injeção do serviço nos use cases é por tipo.
+    @Bean("deliveryOrderLookupService")
     public OrderLookupService orderLookupService(final OrderLookupGateway gateway) {
         return new OrderLookupService(gateway);
     }

@@ -5,6 +5,8 @@ import com.pizzify.support.AbstractIntegrationTest;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.util.UUID;
@@ -199,30 +201,40 @@ class DeliveryIT extends AbstractIntegrationTest {
             .andExpect(jsonPath("$.errors[0].field").value("courierId"));
     }
 
+    /**
+     * Roda <b>sem</b> a transação de teste ({@code NOT_SUPPORTED}): o avanço do pedido é disparado por
+     * {@code @TransactionalEventListener(AFTER_COMMIT)} e corre em transação própria ({@code REQUIRES_NEW}),
+     * então só acontece com commits reais, como em produção. Limpa os dados commitados no {@code finally}.
+     */
     @Test
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     @DisplayName("Drives the delivery through dispatch and completion, advancing the order to DELIVERED")
     void givenDelivery_whenDispatchedAndDelivered_thenOrderAdvances() throws Exception {
-        String orderId = outForDeliveryOrder("done");
-        String deliveryId = registerDeliveryAndGetId(orderId);
-        String courierId = createCourierAndGetId("Ativo");
+        try {
+            String orderId = outForDeliveryOrder("done");
+            String deliveryId = registerDeliveryAndGetId(orderId);
+            String courierId = createCourierAndGetId("Ativo");
 
-        mockMvc.perform(post("/api/v1/deliveries/{id}/dispatch", deliveryId)
-                .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"courierId\":\"%s\"}".formatted(courierId)))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.status").value("EN_ROUTE"))
-            .andExpect(jsonPath("$.courierId").value(courierId))
-            .andExpect(jsonPath("$.dispatchedAt").exists());
+            mockMvc.perform(post("/api/v1/deliveries/{id}/dispatch", deliveryId)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"courierId\":\"%s\"}".formatted(courierId)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("EN_ROUTE"))
+                .andExpect(jsonPath("$.courierId").value(courierId))
+                .andExpect(jsonPath("$.dispatchedAt").exists());
 
-        mockMvc.perform(post("/api/v1/deliveries/{id}/deliver", deliveryId))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.status").value("DELIVERED"))
-            .andExpect(jsonPath("$.deliveredAt").exists());
+            mockMvc.perform(post("/api/v1/deliveries/{id}/deliver", deliveryId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("DELIVERED"))
+                .andExpect(jsonPath("$.deliveredAt").exists());
 
-        // O sinal de entrega concluída avançou o pedido (OUT_FOR_DELIVERY -> DELIVERED).
-        mockMvc.perform(get("/api/v1/orders/{id}", orderId))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.status").value("DELIVERED"));
+            // O sinal de entrega concluída (após o commit) avançou o pedido (OUT_FOR_DELIVERY -> DELIVERED).
+            mockMvc.perform(get("/api/v1/orders/{id}", orderId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("DELIVERED"));
+        } finally {
+            cleanDatabase();
+        }
     }
 
     @Test

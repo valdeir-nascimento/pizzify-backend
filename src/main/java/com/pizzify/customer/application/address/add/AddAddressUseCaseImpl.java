@@ -34,7 +34,7 @@ public class AddAddressUseCaseImpl implements AddAddressUseCase {
 
         // O Notification absorve as recusas do domínio (cliente inativo, endereço inválido).
         final DeliveryAddress created = notification.validate(
-            () -> customer.addAddress(AddressInputMapper.toData(command.address())));
+            () -> customer.addAddress(AddressInputMapper.from(command.address())));
 
         if (notification.hasErrors()) {
             return Result.failure(CustomerRefusals.from(notification));
