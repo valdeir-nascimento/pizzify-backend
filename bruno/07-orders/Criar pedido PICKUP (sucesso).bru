@@ -1,0 +1,44 @@
+meta {
+  name: Criar pedido PICKUP (sucesso)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "customerId": "{{customerId}}",
+    "deliveryType": "PICKUP",
+    "items": [
+      {
+        "productId": "{{productId}}",
+        "quantity": 1
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isTruthy
+  res.body.deliveryType: eq PICKUP
+  res.body.status: eq RECEIVED
+}
+
+docs {
+  Cria um pedido do tipo PICKUP (retirada no balcão) para {{customerId}} com um
+  item de {{productId}}. PICKUP não leva endereço (addressId omitido).
+}

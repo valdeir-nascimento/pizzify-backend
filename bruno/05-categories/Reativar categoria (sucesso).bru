@@ -1,0 +1,23 @@
+meta {
+  name: Reativar categoria (sucesso)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/categories/{{categoryId}}/reactivate
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Reativa a categoria {{categoryId}} (POST /reactivate, requer MANAGER/ADMIN).
+  Rode apos Inativar para restaurar o estado.
+}

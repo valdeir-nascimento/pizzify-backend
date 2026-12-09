@@ -1,0 +1,22 @@
+meta {
+  name: Listar insumos sem permissao (falha 403)
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/stock-items
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Cenário de falha: a leitura de estoque exige KITCHEN/MANAGER/ADMIN; um CUSTOMER recebe 403 Forbidden.
+}

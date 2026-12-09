@@ -64,7 +64,7 @@ class CepLookupControllerTest {
 
         mockMvc.perform(get("/api/v1/cep/99999999"))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(CustomerErrorCodes.CEP_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/cep/not-found"));
     }
 
     @Test
@@ -74,6 +74,6 @@ class CepLookupControllerTest {
 
         mockMvc.perform(get("/api/v1/cep/01001000"))
             .andExpect(status().isServiceUnavailable())
-            .andExpect(jsonPath("$.errors[0].code").value(CustomerErrorCodes.CEP_LOOKUP_UNAVAILABLE.code()));
+            .andExpect(jsonPath("$.type").value("/problems/cep/lookup-unavailable"));
     }
 }

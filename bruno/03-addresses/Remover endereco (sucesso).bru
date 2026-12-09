@@ -1,0 +1,24 @@
+meta {
+  name: Remover endereco (sucesso)
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/customers/{{customerId}}/addresses/{{addressId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Remove o endereço {{addressId}}; responde 204 sem corpo. O cliente mantém o
+  endereço criado no cadastro, então este não é o último (remover o último é
+  recusado com 409).
+}

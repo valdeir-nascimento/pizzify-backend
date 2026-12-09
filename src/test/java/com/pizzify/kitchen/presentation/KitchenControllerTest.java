@@ -86,7 +86,7 @@ class KitchenControllerTest {
 
         mockMvc.perform(post("/api/v1/kitchen/tickets").contentType(MediaType.APPLICATION_JSON).content(openPayload()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(KitchenErrorCodes.KITCHEN_TICKET_ALREADY_EXISTS.code()));
+            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-already-exists"));
     }
 
     @Test
@@ -106,7 +106,7 @@ class KitchenControllerTest {
 
         mockMvc.perform(get("/api/v1/kitchen/tickets/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(KitchenErrorCodes.KITCHEN_TICKET_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-not-found"));
     }
 
     @Test
@@ -126,7 +126,7 @@ class KitchenControllerTest {
 
         mockMvc.perform(get("/api/v1/kitchen/tickets/by-order/{orderId}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(KitchenErrorCodes.KITCHEN_TICKET_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-not-found"));
     }
 
     @Test
@@ -159,7 +159,7 @@ class KitchenControllerTest {
 
         mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/start", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(KitchenErrorCodes.KITCHEN_TRANSITION_INVALID.code()));
+            .andExpect(jsonPath("$.type").value("/problems/kitchen/transition-invalid"));
     }
 
     @Test
@@ -179,7 +179,7 @@ class KitchenControllerTest {
 
         mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/ready", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(KitchenErrorCodes.KITCHEN_TICKET_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-not-found"));
     }
 
     @Test
@@ -201,6 +201,6 @@ class KitchenControllerTest {
 
         mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/cancel", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(KitchenErrorCodes.KITCHEN_CANCEL_NOT_ALLOWED.code()));
+            .andExpect(jsonPath("$.type").value("/problems/kitchen/cancel-not-allowed"));
     }
 }

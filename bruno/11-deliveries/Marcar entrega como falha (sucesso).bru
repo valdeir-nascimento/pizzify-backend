@@ -1,0 +1,35 @@
+meta {
+  name: Marcar entrega como falha (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/deliveries/{{deliveryId}}/fail
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "reason": "Cliente ausente no endereço"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq FAILED
+}
+
+docs {
+  Registra uma falha na entrega em rota (EN_ROUTE para FAILED) com o motivo.
+  FAILED é não-terminal e permite reespacho.
+}

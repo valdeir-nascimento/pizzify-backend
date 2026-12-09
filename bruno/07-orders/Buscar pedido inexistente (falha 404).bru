@@ -1,0 +1,22 @@
+meta {
+  name: Buscar pedido inexistente (falha 404)
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/orders/00000000-0000-0000-0000-000000000000
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Cenário de falha: id de pedido inexistente devolve 404 Not Found (ApiError).
+}

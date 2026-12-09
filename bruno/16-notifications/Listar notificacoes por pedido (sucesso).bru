@@ -1,0 +1,28 @@
+meta {
+  name: Listar notificacoes por pedido (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/notifications?orderId={{orderId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+params:query {
+  orderId: {{orderId}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Consulta os avisos do pedido {{orderId}} (filtro orderId). Sem orderId, o mesmo
+  endpoint lista de forma paginada (page/size) com filtros opcionais status, channel,
+  event, from e to. Requer papel ATTENDANT/MANAGER/ADMIN ({{adminToken}}).
+}

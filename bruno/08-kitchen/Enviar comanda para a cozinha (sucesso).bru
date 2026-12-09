@@ -1,0 +1,45 @@
+meta {
+  name: Enviar comanda para a cozinha (sucesso)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/kitchen/tickets
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.id) {
+    bru.setEnvVar("kitchenTicketId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isTruthy
+  res.body.orderId: eq {{orderId}}
+  res.body.status: eq QUEUED
+}
+
+docs {
+  Abre a comanda do pedido {{orderId}} na cozinha e guarda o id gerado em
+  {{kitchenTicketId}}. O pedido precisa estar em preparo (PREPARING): rode antes a
+  pasta 07 (Criar pedido + Avancar pedido até PREPARING). Uma comanda por pedido.
+  Requer papel KITCHEN/MANAGER/ADMIN (usa {{adminToken}}).
+}

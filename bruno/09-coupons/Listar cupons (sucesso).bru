@@ -1,0 +1,23 @@
+meta {
+  name: Listar cupons (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/coupons?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista paginada de cupons (MANAGER/ADMIN). Aceita os parâmetros opcionais page, size,
+  state e validity.
+}

@@ -164,7 +164,7 @@ class DeliveryIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"orderId\":\"%s\"}".formatted(orderId)))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value("delivery.already_exists"));
+            .andExpect(jsonPath("$.type").value("/problems/delivery/already-exists"));
     }
 
     @Test
@@ -271,11 +271,11 @@ class DeliveryIT extends AbstractIntegrationTest {
     void givenMissing_whenGetting_thenReturn404() throws Exception {
         mockMvc.perform(get("/api/v1/deliveries/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value("delivery.not_found"));
+            .andExpect(jsonPath("$.type").value("/problems/delivery/not-found"));
 
         mockMvc.perform(get("/api/v1/deliveries/by-order/{orderId}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value("delivery.not_found"));
+            .andExpect(jsonPath("$.type").value("/problems/delivery/not-found"));
     }
 
     @Test

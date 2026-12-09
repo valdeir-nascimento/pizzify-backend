@@ -1,0 +1,23 @@
+meta {
+  name: Reativar produto (sucesso)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/products/{{productId}}/reactivate
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Reativa o produto {{productId}} (POST /reactivate, requer MANAGER/ADMIN).
+  Rode apos Inativar para restaurar o estado.
+}

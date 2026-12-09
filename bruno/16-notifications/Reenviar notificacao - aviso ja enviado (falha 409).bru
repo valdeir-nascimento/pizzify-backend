@@ -1,0 +1,27 @@
+meta {
+  name: Reenviar notificacao - aviso ja enviado (falha 409)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/notifications/{{notificationId}}/retry
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Retentativa de envio do aviso {{notificationId}}. Só é retentável quando o aviso esta
+  FAILED; SENT e terminal e devolve 409 (notification.already_sent). Como o provedor de
+  saida e um stub (LoggingNotificationSenderAdapter) que SEMPRE marca SENT, um aviso
+  recem-criado nasce SENT e o reenvio retorna 409 — e por isso este cenario assume 409.
+  Para exercitar o caminho de sucesso (200), aponte {{notificationId}} para um aviso que
+  tenha falhado. Requer papel ATTENDANT/MANAGER/ADMIN ({{adminToken}}).
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Criar pedido sem token (falha 401)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "customerId": "{{customerId}}",
+    "deliveryType": "PICKUP",
+    "items": [
+      {
+        "productId": "{{productId}}",
+        "quantity": 1
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Cenário de falha: sem token (auth none) a API devolve 401 Unauthorized.
+}

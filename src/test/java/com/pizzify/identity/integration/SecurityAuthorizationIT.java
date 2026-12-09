@@ -60,7 +60,7 @@ class SecurityAuthorizationIT extends AbstractIntegrationTest {
     void givenNoToken_whenProtected_then401() throws Exception {
         mockMvc.perform(get("/api/v1/reports/sales"))
             .andExpect(status().isUnauthorized())
-            .andExpect(jsonPath("$.errors[0].code").value("authentication_required"));
+            .andExpect(jsonPath("$.type").value("/problems/authentication-required"));
     }
 
     @Test
@@ -68,7 +68,7 @@ class SecurityAuthorizationIT extends AbstractIntegrationTest {
     void givenInsufficientRole_whenProtected_then403() throws Exception {
         mockMvc.perform(get("/api/v1/reports/sales").header(HttpHeaders.AUTHORIZATION, bearer(Role.CUSTOMER)))
             .andExpect(status().isForbidden())
-            .andExpect(jsonPath("$.errors[0].code").value("access_denied"));
+            .andExpect(jsonPath("$.type").value("/problems/access-denied"));
     }
 
     @Test

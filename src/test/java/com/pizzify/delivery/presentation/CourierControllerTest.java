@@ -100,7 +100,7 @@ class CourierControllerTest {
 
         mockMvc.perform(get("/api/v1/couriers/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(DeliveryErrorCodes.COURIER_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/courier/not-found"));
     }
 
     @Test
@@ -120,6 +120,6 @@ class CourierControllerTest {
 
         mockMvc.perform(post("/api/v1/couriers/{id}/deactivate", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(DeliveryErrorCodes.COURIER_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/courier/not-found"));
     }
 }

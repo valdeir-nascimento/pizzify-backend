@@ -1,0 +1,36 @@
+meta {
+  name: Criar insumo dados invalidos (falha 422)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/stock-items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Insumo invalido",
+    "unitOfMeasure": "GRAM",
+    "minimumQuantity": -1
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Cenário de falha: quantidade mínima negativa viola a regra de domínio
+  (inventory.item.minimum.invalid) e devolve 422 Unprocessable Entity.
+}

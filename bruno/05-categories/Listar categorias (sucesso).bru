@@ -1,0 +1,27 @@
+meta {
+  name: Listar categorias (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/categories?page=0&size=20
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista as categorias paginadas (page/size). Requer qualquer usuario autenticado.
+}

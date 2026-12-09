@@ -1,0 +1,33 @@
+meta {
+  name: Despachar entrega inexistente (falha 404)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/deliveries/00000000-0000-0000-0000-000000000000/dispatch
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "courierId": "{{courierId}}"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Despachar uma entrega com id inexistente retorna 404.
+}

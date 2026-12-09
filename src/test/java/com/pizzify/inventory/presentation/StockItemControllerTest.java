@@ -90,7 +90,7 @@ class StockItemControllerTest {
 
         mockMvc.perform(post("/api/v1/stock-items").contentType(MediaType.APPLICATION_JSON).content(payload()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(InventoryErrorCodes.INVENTORY_ITEM_NAME_DUPLICATE.code()));
+            .andExpect(jsonPath("$.type").value("/problems/inventory/item-name-duplicate"));
     }
 
     @Test
@@ -122,7 +122,7 @@ class StockItemControllerTest {
 
         mockMvc.perform(get("/api/v1/stock-items/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(InventoryErrorCodes.INVENTORY_ITEM_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/inventory/item-not-found"));
     }
 
     @Test
@@ -352,6 +352,6 @@ class StockItemControllerTest {
 
         mockMvc.perform(get("/api/v1/stock-items/{id}/movements", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(InventoryErrorCodes.INVENTORY_ITEM_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/inventory/item-not-found"));
     }
 }

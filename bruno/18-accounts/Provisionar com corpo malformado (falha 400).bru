@@ -1,0 +1,36 @@
+meta {
+  name: Provisionar com corpo malformado (falha 400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/accounts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "loginIdentifier": "atendente.malformado@pizzify.com",
+    "password": "atendente12345",
+    "roles": ["ATTENDANT"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Cenario de falha: JSON malformado (array de roles nao fechado) nao desserializa e
+  e recusado por Jackson, devolvendo 400 request.malformed.
+}

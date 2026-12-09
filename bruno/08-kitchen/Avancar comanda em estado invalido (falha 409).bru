@@ -1,0 +1,24 @@
+meta {
+  name: Avancar comanda em estado invalido (falha 409)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/kitchen/tickets/{{kitchenTicketId}}/start
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Cenário de falha: transição inválida. Iniciar (start) uma comanda que já saiu de
+  QUEUED (ex.: já READY ou CANCELLED) viola o fluxo estrito e devolve 409 Conflict
+  (kitchen.transition.invalid). Rode após finalizar a comanda {{kitchenTicketId}}.
+}

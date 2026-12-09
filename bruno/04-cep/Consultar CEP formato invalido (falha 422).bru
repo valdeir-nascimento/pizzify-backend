@@ -1,0 +1,23 @@
+meta {
+  name: Consultar CEP formato invalido (falha 422)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/cep/123
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  CEP fora do formato (não tem 8 dígitos). O VO Cep recusa antes de acionar a
+  fonte externa (FR-002), resultando em validação 422 (addr.zip.invalid).
+}

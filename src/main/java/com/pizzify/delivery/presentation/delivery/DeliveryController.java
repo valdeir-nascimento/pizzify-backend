@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/deliveries")
@@ -30,7 +31,7 @@ public class DeliveryController {
     private final DeliveryFacade deliveryFacade;
 
     @PostMapping
-    public ResponseEntity<Object> register(@RequestBody RegisterDeliveryRequest request) {
+    public ResponseEntity<Object> register(@Valid @RequestBody RegisterDeliveryRequest request) {
         return ResponseFactory.created(deliveryFacade.register(request.from()));
     }
 
@@ -54,7 +55,7 @@ public class DeliveryController {
     }
 
     @PostMapping("/{id}/dispatch")
-    public ResponseEntity<Object> dispatch(@PathVariable UUID id, @RequestBody DispatchDeliveryRequest request) {
+    public ResponseEntity<Object> dispatch(@PathVariable UUID id, @Valid @RequestBody DispatchDeliveryRequest request) {
         return ResponseFactory.ok(deliveryFacade.dispatch(request.from(id)));
     }
 
@@ -64,7 +65,7 @@ public class DeliveryController {
     }
 
     @PostMapping("/{id}/fail")
-    public ResponseEntity<Object> fail(@PathVariable UUID id, @RequestBody FailDeliveryRequest request) {
+    public ResponseEntity<Object> fail(@PathVariable UUID id, @Valid @RequestBody FailDeliveryRequest request) {
         return ResponseFactory.ok(deliveryFacade.fail(request.from(id)));
     }
 }

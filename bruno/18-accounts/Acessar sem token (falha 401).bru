@@ -1,0 +1,23 @@
+meta {
+  name: Acessar sem token (falha 401)
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/accounts?page=0&size=20
+  auth: none
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Cenario de falha: sem Bearer a requisicao e recusada com 401 Unauthorized.
+}

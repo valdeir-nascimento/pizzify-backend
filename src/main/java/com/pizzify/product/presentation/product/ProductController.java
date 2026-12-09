@@ -23,6 +23,7 @@ import java.util.UUID;
 
 import static com.pizzify.shared.presentation.ResponseFactory.created;
 import static com.pizzify.shared.presentation.ResponseFactory.ok;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/products")
@@ -32,7 +33,7 @@ public class ProductController {
     private final ProductFacade productFacade;
 
     @PostMapping
-    public ResponseEntity<Object> create(@RequestBody CreateProductRequest request) {
+    public ResponseEntity<Object> create(@Valid @RequestBody CreateProductRequest request) {
         return created(productFacade.create(request.from()));
     }
 
@@ -51,7 +52,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody UpdateProductRequest request) {
+    public ResponseEntity<Object> update(@PathVariable UUID id, @Valid @RequestBody UpdateProductRequest request) {
         return ok(productFacade.update(request.from(id)));
     }
 

@@ -1,0 +1,38 @@
+meta {
+  name: Login Cliente (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "loginIdentifier": "{{customerLogin}}",
+    "password": "{{customerPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.accessToken) {
+    bru.setEnvVar("customerToken", res.body.accessToken);
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.accessToken: isTruthy
+}
+
+docs {
+  Autentica o cliente autorregistrado e guarda o token em {{customerToken}}.
+  Usado nos cenários de 403 (papel CUSTOMER acessando rota de gestão).
+}

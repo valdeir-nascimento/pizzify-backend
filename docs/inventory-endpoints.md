@@ -2,7 +2,7 @@
 
 Bounded context `inventory` (Estoque e Insumos). Contrato completo em
 [contracts/inventory-api.yaml](../../specs/011-inventory/contracts/inventory-api.yaml). Autenticação fora de
-escopo (como nas features anteriores). Erros no formato compartilhado (`shared.presentation`): `NOT_FOUND`
+escopo (como nas features anteriores). Erros em `application/problem+json` (ProblemDetail, `shared.presentation`): `NOT_FOUND`
 (404) e `CONFLICT` (409) preservam o código específico; as demais recusas são `VALIDATION` (422) com o código
 genérico `inventory.validation_failed` e os campos em `errors[].field`. Conflito de versão (lock otimista) →
 409 `concurrent_modification`.

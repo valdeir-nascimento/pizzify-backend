@@ -1,0 +1,28 @@
+meta {
+  name: Listar pedidos paginado (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/orders?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista pedidos de forma paginada (page/size). Aceita ainda os filtros opcionais
+  customerId e status (ex.: &status=RECEIVED). Requer autenticação.
+}

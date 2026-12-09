@@ -1,0 +1,28 @@
+meta {
+  name: Acessar com token de cliente (falha 403)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/accounts?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Cenario de falha: a gestao de contas e exclusiva de ADMIN. Com o token de cliente
+  (CUSTOMER) a camada de seguranca recusa com 403 Forbidden.
+}

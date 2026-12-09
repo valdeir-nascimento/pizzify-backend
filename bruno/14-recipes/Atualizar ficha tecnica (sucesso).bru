@@ -1,0 +1,39 @@
+meta {
+  name: Atualizar ficha tecnica (sucesso)
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/recipes/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "stockItemId": "{{stockItemId}}",
+        "quantityPerUnit": 0.3
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.productId: eq {{productId}}
+}
+
+docs {
+  Redefine (sobrescreve) a ficha técnica do mesmo produto com nova quantidade por unidade. Escrita MANAGER/ADMIN.
+}

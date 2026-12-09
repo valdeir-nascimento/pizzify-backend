@@ -1,0 +1,34 @@
+meta {
+  name: Criar insumo corpo malformado (falha 400)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/stock-items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Quebrado",
+    "unitOfMeasure":
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Cenário de falha: JSON malformado é rejeitado pelo parser (request.malformed) com 400 Bad Request.
+}

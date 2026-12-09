@@ -75,7 +75,7 @@ class ProductControllerTest {
 
         mockMvc.perform(post("/api/v1/products").contentType(MediaType.APPLICATION_JSON).content(payload()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.PRODUCT_NAME_DUPLICATED.code()));
+            .andExpect(jsonPath("$.type").value("/problems/product/name-duplicated"));
     }
 
     @Test
@@ -132,7 +132,7 @@ class ProductControllerTest {
 
         mockMvc.perform(get("/api/v1/products/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.PRODUCT_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/product/not-found"));
     }
 
     @Test
@@ -172,7 +172,7 @@ class ProductControllerTest {
         mockMvc.perform(put("/api/v1/products/{id}", UUID.randomUUID())
                 .contentType(MediaType.APPLICATION_JSON).content(payload()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.PRODUCT_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/product/not-found"));
     }
 
     @Test
@@ -184,7 +184,7 @@ class ProductControllerTest {
         mockMvc.perform(put("/api/v1/products/{id}", UUID.randomUUID())
                 .contentType(MediaType.APPLICATION_JSON).content(payload()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.PRODUCT_NAME_DUPLICATED.code()));
+            .andExpect(jsonPath("$.type").value("/problems/product/name-duplicated"));
     }
 
     @Test
@@ -218,7 +218,7 @@ class ProductControllerTest {
 
         mockMvc.perform(post("/api/v1/products/{id}/deactivate", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.PRODUCT_ALREADY_UNAVAILABLE.code()));
+            .andExpect(jsonPath("$.type").value("/problems/product/already-unavailable"));
     }
 
     @Test
@@ -229,7 +229,7 @@ class ProductControllerTest {
 
         mockMvc.perform(post("/api/v1/products/{id}/deactivate", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.PRODUCT_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/product/not-found"));
     }
 
     @Test
@@ -251,7 +251,7 @@ class ProductControllerTest {
 
         mockMvc.perform(post("/api/v1/products/{id}/reactivate", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.PRODUCT_ALREADY_AVAILABLE.code()));
+            .andExpect(jsonPath("$.type").value("/problems/product/already-available"));
     }
 
     @Test
@@ -262,6 +262,6 @@ class ProductControllerTest {
 
         mockMvc.perform(post("/api/v1/products/{id}/reactivate", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.PRODUCT_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/product/not-found"));
     }
 }

@@ -1,0 +1,33 @@
+meta {
+  name: Criar categoria nome vazio (falha 422)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/categories
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": ""
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Nome vazio viola a validacao de dominio e retorna 422.
+}

@@ -1,0 +1,38 @@
+meta {
+  name: Definir ficha sem permissao (falha 403)
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/recipes/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "stockItemId": "{{stockItemId}}",
+        "quantityPerUnit": 0.25
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Cenário de falha: a escrita de ficha técnica exige MANAGER/ADMIN; um CUSTOMER recebe 403 Forbidden.
+}

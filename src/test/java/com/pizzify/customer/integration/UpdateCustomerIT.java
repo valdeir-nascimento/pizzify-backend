@@ -44,7 +44,7 @@ class UpdateCustomerIT extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(customerUpdatePayload("Maria Souza", "souza@exemplo.com")))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.errors[0].code").value("customer.not_found"));
+                .andExpect(jsonPath("$.type").value("/problems/customer/not-found"));
     }
 
     @Test
@@ -59,6 +59,6 @@ class UpdateCustomerIT extends AbstractIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(customerUpdatePayload("Bruno", "ana@exemplo.com")))
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.errors[*].code", hasItem("customer.email.duplicated")));
+                .andExpect(jsonPath("$.type").value("/problems/customer/email-duplicated"));
     }
 }

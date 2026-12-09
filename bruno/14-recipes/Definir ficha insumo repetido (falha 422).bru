@@ -1,0 +1,42 @@
+meta {
+  name: Definir ficha insumo repetido (falha 422)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/recipes/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "stockItemId": "{{stockItemId}}",
+        "quantityPerUnit": 0.1
+      },
+      {
+        "stockItemId": "{{stockItemId}}",
+        "quantityPerUnit": 0.2
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Cenário de falha: o mesmo insumo repetido na ficha viola a regra (inventory.recipe.item.invalid) e devolve 422.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Relatorio de vendas (sucesso)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/reports/sales?from=2026-01-01T00:00:00Z&to=2027-12-31T23:59:59Z
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Relatório de vendas/faturamento no período (MANAGER/ADMIN). Parâmetros opcionais from/to
+  no formato ISO-8601 (Instant).
+}

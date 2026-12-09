@@ -1,0 +1,39 @@
+meta {
+  name: Login Admin (sucesso)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "loginIdentifier": "{{adminLogin}}",
+    "password": "{{adminPassword}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.accessToken) {
+    bru.setEnvVar("adminToken", res.body.accessToken);
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.tokenType: eq Bearer
+  res.body.accessToken: isTruthy
+}
+
+docs {
+  Autentica o administrador bootstrap (admin@pizzify.com / admin12345) e guarda o
+  accessToken em {{adminToken}} para as demais requisições. Rode esta primeiro.
+}

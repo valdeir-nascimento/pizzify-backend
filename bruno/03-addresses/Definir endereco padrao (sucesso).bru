@@ -1,0 +1,23 @@
+meta {
+  name: Definir endereco padrao (sucesso)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/customers/{{customerId}}/addresses/{{addressId}}/default
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.default: eq true
+}
+
+docs {
+  Define o endereço {{addressId}} como padrão do cliente {{customerId}}.
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Buscar notificacao por id (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/notifications/{{notificationId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{notificationId}}
+}
+
+docs {
+  Busca o aviso {{notificationId}} (capturado no disparo). Requer papel
+  ATTENDANT/MANAGER/ADMIN ({{adminToken}}).
+}

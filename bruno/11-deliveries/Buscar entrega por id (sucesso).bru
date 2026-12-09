@@ -1,0 +1,23 @@
+meta {
+  name: Buscar entrega por id (sucesso)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/deliveries/{{deliveryId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{deliveryId}}
+}
+
+docs {
+  Busca a entrega por id (DELIVERY/MANAGER/ADMIN).
+}

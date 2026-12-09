@@ -1,0 +1,25 @@
+meta {
+  name: Buscar pagamento por id (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/payments/{{paymentId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{paymentId}}
+  res.body.orderId: eq {{orderId}}
+}
+
+docs {
+  Consulta o pagamento {{paymentId}} registrado anteriormente. Requer
+  ATTENDANT/MANAGER/ADMIN. Rode após "Registrar pagamento do pedido (sucesso)".
+}

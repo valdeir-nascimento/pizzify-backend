@@ -1,0 +1,23 @@
+meta {
+  name: Buscar cupom por codigo (sucesso)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/coupons/by-code/{{couponCode}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.code: eq {{couponCode}}
+}
+
+docs {
+  Busca um cupom pelo código (MANAGER/ADMIN). Depende de {{couponCode}} (BRUNO10).
+}

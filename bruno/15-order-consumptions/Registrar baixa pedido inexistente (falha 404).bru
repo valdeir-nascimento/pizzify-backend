@@ -1,0 +1,33 @@
+meta {
+  name: Registrar baixa pedido inexistente (falha 404)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/order-consumptions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "00000000-0000-0000-0000-000000000000"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Cenário de falha: baixa para um pedido inexistente devolve 404 (inventory.order.not_found).
+}

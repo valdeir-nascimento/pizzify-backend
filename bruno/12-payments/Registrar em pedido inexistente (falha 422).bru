@@ -1,0 +1,37 @@
+meta {
+  name: Registrar em pedido inexistente (falha 422)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/payments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "00000000-0000-0000-0000-000000000000",
+    "method": "PIX"
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Cenário de falha: registrar pagamento para um pedido inexistente. Na fronteira
+  (ACL) o pedido não é encontrado (payment.order.not_found) e a API devolve 422
+  Unprocessable Entity — é uma recusa de validação do registro, não um 404 de
+  recurso (o 404 se aplica a id de pagamento inexistente).
+}

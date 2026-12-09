@@ -1,0 +1,36 @@
+meta {
+  name: Registrar segundo pagamento no mesmo pedido (falha 409)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/payments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "method": "CASH"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Cenário de falha: um pagamento por pedido. Registrar um segundo pagamento para
+  {{orderId}}, que já possui pagamento, viola a unicidade (payment.already_exists)
+  e devolve 409 Conflict. Rode após "Registrar pagamento do pedido (sucesso)".
+}

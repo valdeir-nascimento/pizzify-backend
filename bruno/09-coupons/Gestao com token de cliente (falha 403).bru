@@ -1,0 +1,23 @@
+meta {
+  name: Gestao com token de cliente (falha 403)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/coupons?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  A gestão de cupons exige MANAGER/ADMIN. Com {{customerToken}} (papel CUSTOMER) o
+  acesso é negado -> 403. Requer login prévio do cliente.
+}

@@ -24,6 +24,7 @@ import java.util.UUID;
 import static com.pizzify.shared.presentation.ResponseFactory.created;
 import static com.pizzify.shared.presentation.ResponseFactory.noContent;
 import static com.pizzify.shared.presentation.ResponseFactory.ok;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/customers/{customerId}/addresses")
@@ -33,7 +34,7 @@ public class CustomerAddressController {
     private final CustomerAddressFacade customerAddressFacade;
 
     @PostMapping
-    public ResponseEntity<Object> add(@PathVariable UUID customerId, @RequestBody AddressRequest request) {
+    public ResponseEntity<Object> add(@PathVariable UUID customerId, @Valid @RequestBody AddressRequest request) {
         return created(customerAddressFacade.add(new AddAddressCommand(customerId, request.from())));
     }
 
@@ -49,7 +50,7 @@ public class CustomerAddressController {
 
     @PutMapping("/{addressId}")
     public ResponseEntity<Object> update(
-        @PathVariable UUID customerId, @PathVariable UUID addressId, @RequestBody AddressRequest request) {
+        @PathVariable UUID customerId, @PathVariable UUID addressId, @Valid @RequestBody AddressRequest request) {
         return ok(customerAddressFacade.update(new UpdateAddressCommand(customerId, addressId, request.from())));
     }
 

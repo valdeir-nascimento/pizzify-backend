@@ -1,0 +1,25 @@
+meta {
+  name: Confirmar pagamento (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/payments/{{paymentId}}/confirm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq PAID
+}
+
+docs {
+  Confirma (liquida) o pagamento {{paymentId}}: PENDING → PAID. Sem corpo. Requer
+  ATTENDANT/MANAGER/ADMIN. Rode após "Registrar pagamento do pedido (sucesso)".
+  Confirmar um pagamento que não esteja PENDING devolve 409 (transição inválida).
+}

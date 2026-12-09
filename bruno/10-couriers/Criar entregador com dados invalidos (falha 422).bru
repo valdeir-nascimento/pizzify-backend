@@ -1,0 +1,35 @@
+meta {
+  name: Criar entregador com dados invalidos (falha 422)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/couriers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Telefone Curto",
+    "phone": "123"
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Telefone com menos de 10 dígitos viola a regra de domínio (telefone inválido) e
+  retorna 422.
+}

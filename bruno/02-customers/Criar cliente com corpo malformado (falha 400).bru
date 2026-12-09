@@ -1,0 +1,35 @@
+meta {
+  name: Criar cliente com corpo malformado (falha 400)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/customers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Cliente Quebrado",
+    "email":
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Corpo JSON sintaticamente inválido (não pode ser lido). O servidor responde 400
+  com o código request.malformed.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Buscar cupom por id (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/coupons/{{couponId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{couponId}}
+}
+
+docs {
+  Busca um cupom pelo id (MANAGER/ADMIN). Depende de {{couponId}}, definido ao criar.
+}

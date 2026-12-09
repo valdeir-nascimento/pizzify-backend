@@ -1,0 +1,37 @@
+meta {
+  name: Disparar com token de cliente (falha 403)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/notifications
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "event": "ORDER_IN_PRODUCTION",
+    "channel": "EMAIL"
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Cenario de falha: notifications exige papel ATTENDANT/MANAGER/ADMIN. Com o token
+  de cliente (CUSTOMER) a camada de seguranca recusa com 403 Forbidden antes do
+  controller.
+}

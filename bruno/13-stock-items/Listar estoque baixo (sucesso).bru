@@ -1,0 +1,22 @@
+meta {
+  name: Listar estoque baixo (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/stock-items/low-stock
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Situação de alerta: insumos ativos com saldo abaixo do mínimo. Leitura KITCHEN/MANAGER/ADMIN.
+}

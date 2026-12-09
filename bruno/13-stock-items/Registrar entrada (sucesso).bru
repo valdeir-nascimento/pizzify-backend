@@ -1,0 +1,36 @@
+meta {
+  name: Registrar entrada (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/stock-items/{{stockItemId}}/movements
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "type": "ENTRY",
+    "quantity": 10,
+    "reason": "Compra inicial"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.type: eq ENTRY
+}
+
+docs {
+  Movimentação de entrada (+): soma 10 ao saldo do insumo. Escrita MANAGER/ADMIN.
+}

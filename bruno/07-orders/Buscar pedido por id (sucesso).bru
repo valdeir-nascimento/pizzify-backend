@@ -1,0 +1,23 @@
+meta {
+  name: Buscar pedido por id (sucesso)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/orders/{{orderId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{orderId}}
+}
+
+docs {
+  Busca o pedido {{orderId}} (capturado na criação DELIVERY). Requer autenticação.
+}

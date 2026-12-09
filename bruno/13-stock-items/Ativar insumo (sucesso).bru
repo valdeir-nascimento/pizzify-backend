@@ -1,0 +1,23 @@
+meta {
+  name: Ativar insumo (sucesso)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/stock-items/{{stockItemId}}/activate
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq ACTIVE
+}
+
+docs {
+  Reativa o insumo, deixando-o apto a movimentar de novo. Escrita MANAGER/ADMIN.
+}

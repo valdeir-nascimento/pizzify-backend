@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -19,12 +20,12 @@ public class AuthController {
     private final IdentityFacade identityFacade;
 
     @PostMapping("/register")
-    public ResponseEntity<Object> register(@RequestBody final RegisterCustomerRequest request) {
+    public ResponseEntity<Object> register(@Valid @RequestBody final RegisterCustomerRequest request) {
         return ResponseFactory.created(identityFacade.register(request.from()));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Object> login(@RequestBody final LoginRequest request) {
+    public ResponseEntity<Object> login(@Valid @RequestBody final LoginRequest request) {
         return ResponseFactory.ok(identityFacade.authenticate(request.from()));
     }
 }

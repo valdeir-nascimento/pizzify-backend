@@ -113,7 +113,7 @@ class IdentityIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(loginBody(login, password)))
             .andExpect(status().isUnauthorized())
-            .andExpect(jsonPath("$.errors[0].code").value("identity.credentials.invalid"));
+            .andExpect(jsonPath("$.type").value("/problems/identity/credentials-invalid"));
     }
 
     @Test
@@ -123,6 +123,6 @@ class IdentityIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(loginBody("ghost-%s@pizzify.com".formatted(UUID.randomUUID()), "whatever1")))
             .andExpect(status().isUnauthorized())
-            .andExpect(jsonPath("$.errors[0].code").value("identity.credentials.invalid"));
+            .andExpect(jsonPath("$.type").value("/problems/identity/credentials-invalid"));
     }
 }

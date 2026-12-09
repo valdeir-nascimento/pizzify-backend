@@ -1,0 +1,23 @@
+meta {
+  name: Inativar insumo (sucesso)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/stock-items/{{stockItemId}}/deactivate
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq INACTIVE
+}
+
+docs {
+  Inativa o insumo (deixa de aceitar movimentação manual). Escrita MANAGER/ADMIN.
+}

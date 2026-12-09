@@ -4,6 +4,7 @@ import com.pizzify.shared.application.ApplicationError;
 import com.pizzify.shared.application.ErrorType;
 import com.pizzify.shared.application.Result;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 public final class ResponseFactory {
@@ -32,7 +33,10 @@ public final class ResponseFactory {
             return ResponseEntity.status(successStatus).body(value);
         }
         ApplicationError error = result.error();
-        return ResponseEntity.status(mapStatus(error.type())).body(ApiError.from(error));
+        HttpStatus status = mapStatus(error.type());
+        return ResponseEntity.status(status)
+            .contentType(MediaType.APPLICATION_PROBLEM_JSON)
+            .body(ProblemDetails.from(error, status));
     }
 
     private static HttpStatus mapStatus(ErrorType type) {

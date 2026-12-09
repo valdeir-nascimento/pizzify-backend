@@ -1,0 +1,23 @@
+meta {
+  name: Listar entregas sem token (falha 401)
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/deliveries?page=0&size=20
+  auth: none
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Sem token de autenticação a listagem de entregas retorna 401.
+}

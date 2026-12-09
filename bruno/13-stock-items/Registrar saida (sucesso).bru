@@ -1,0 +1,36 @@
+meta {
+  name: Registrar saida (sucesso)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/stock-items/{{stockItemId}}/movements
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "type": "ISSUE",
+    "quantity": 3,
+    "reason": "Consumo manual"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.type: eq ISSUE
+}
+
+docs {
+  Movimentação de saída (−): debita 3 do saldo (nunca deixa negativo manual). Escrita MANAGER/ADMIN.
+}

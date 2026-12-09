@@ -1,0 +1,39 @@
+meta {
+  name: Aplicar cupom a pedido (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/coupons/apply
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "code": "{{couponCode}}",
+    "orderId": "{{orderId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.couponCode: eq {{couponCode}}
+  res.body.orderId: eq {{orderId}}
+  res.body.discountAmount: isTruthy
+}
+
+docs {
+  Aplica o cupom {{couponCode}} ao pedido {{orderId}} (pasta 07). Calcula e registra o
+  desconto sem mutar o pedido. Permitido a CUSTOMER/ATENDENTE/MANAGER/ADMIN. Uma única
+  aplicação por pedido: repetir cai em 409 (ver "Aplicar cupom duas vezes").
+}

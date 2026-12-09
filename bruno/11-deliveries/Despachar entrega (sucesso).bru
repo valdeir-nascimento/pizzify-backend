@@ -1,0 +1,36 @@
+meta {
+  name: Despachar entrega (sucesso)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/deliveries/{{deliveryId}}/dispatch
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "courierId": "{{courierId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq EN_ROUTE
+  res.body.courierId: eq {{courierId}}
+}
+
+docs {
+  Atribui o entregador ativo {{courierId}} e leva a entrega de AWAITING_DISPATCH
+  para EN_ROUTE.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Relatorio periodo invalido (falha 400)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/reports/sales?from=01-01-2026&to=ontem
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Datas em formato inválido (não ISO-8601) disparam MethodArgumentTypeMismatch ->
+  request.parameter.invalid -> 400.
+}

@@ -1,0 +1,24 @@
+meta {
+  name: Marcar entrega como entregue (sucesso)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/deliveries/{{deliveryId}}/deliver
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq DELIVERED
+}
+
+docs {
+  Confirma a entrega (EN_ROUTE para DELIVERED). Sem corpo. DELIVERED é o único
+  estado terminal e sinaliza o pedido via ACL.
+}

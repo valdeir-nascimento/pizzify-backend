@@ -1,0 +1,36 @@
+meta {
+  name: Abrir comanda de pedido fora do estado (falha 422)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/kitchen/tickets
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "00000000-0000-0000-0000-000000000000"
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Cenário de falha: enviar para a cozinha um pedido fora do estado permitido. O
+  pedido precisa existir e estar em preparo (PREPARING); um pedido inexistente
+  (kitchen.order.not_found) ou que não está em preparo (kitchen.order.not_preparing)
+  devolve 422 Unprocessable Entity.
+}

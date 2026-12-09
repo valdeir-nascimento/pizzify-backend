@@ -1,0 +1,41 @@
+meta {
+  name: Criar pedido DELIVERY sem endereco (falha 422)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "customerId": "{{customerId}}",
+    "deliveryType": "DELIVERY",
+    "items": [
+      {
+        "productId": "{{productId}}",
+        "quantity": 1
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Cenário de falha: pedido DELIVERY exige endereço (addressId). Sem ele a regra
+  de negócio é violada e devolve 422 Unprocessable Entity (ApiError).
+}

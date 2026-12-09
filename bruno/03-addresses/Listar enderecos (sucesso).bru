@@ -1,0 +1,22 @@
+meta {
+  name: Listar enderecos (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/customers/{{customerId}}/addresses
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista os endereços de entrega do cliente {{customerId}}.
+}

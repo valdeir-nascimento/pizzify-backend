@@ -1,0 +1,27 @@
+meta {
+  name: Listar entregadores (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/couriers?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista entregadores paginados (MANAGER/ADMIN).
+}

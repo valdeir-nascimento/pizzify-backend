@@ -1,0 +1,36 @@
+meta {
+  name: Ajustar estoque (sucesso)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/stock-items/{{stockItemId}}/adjust
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "countedQuantity": 8.5,
+    "reason": "Inventário físico"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.type: eq ADJUSTMENT
+}
+
+docs {
+  Ajuste de inventário: acerta o saldo para a quantidade apurada (8.5). Endpoint próprio /adjust.
+  Escrita MANAGER/ADMIN.
+}

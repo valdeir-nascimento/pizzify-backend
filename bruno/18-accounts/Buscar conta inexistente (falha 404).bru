@@ -1,0 +1,23 @@
+meta {
+  name: Buscar conta inexistente (falha 404)
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/accounts/00000000-0000-0000-0000-000000000000
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Cenario de falha: buscar uma conta por id inexistente devolve 404
+  identity.account.not_found. So ADMIN.
+}

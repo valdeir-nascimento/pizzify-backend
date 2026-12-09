@@ -1,0 +1,24 @@
+meta {
+  name: Avancar pedido (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/orders/{{orderId}}/advance
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Avança o pedido {{orderId}} para a próxima etapa do ciclo de vida
+  (RECEIVED → PREPARING → ...). Requer papel ATTENDANT/MANAGER/ADMIN.
+  Avançar um pedido já em estado terminal (DELIVERED/CANCELLED) devolve 422.
+}

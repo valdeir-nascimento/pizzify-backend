@@ -1,0 +1,38 @@
+meta {
+  name: Definir ficha produto inexistente (falha 404)
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/recipes/00000000-0000-0000-0000-000000000000
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "stockItemId": "{{stockItemId}}",
+        "quantityPerUnit": 0.25
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Cenário de falha: definir ficha para produto inexistente devolve 404 (inventory.recipe.product.not_found).
+}

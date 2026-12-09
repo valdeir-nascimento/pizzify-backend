@@ -1,0 +1,41 @@
+meta {
+  name: Criar cupom invalido (falha 422)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/coupons
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "code": "BRUNO-INVALIDO",
+    "description": "Desconto percentual fora da faixa 1..100",
+    "discountType": "PERCENTAGE",
+    "discountValue": 150,
+    "validFrom": "2026-01-01T00:00:00Z",
+    "validUntil": "2027-12-31T23:59:59Z",
+    "minimumOrderTotal": null,
+    "usageLimit": 100
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Desconto percentual deve estar entre 1 e 100; 150 viola a regra
+  (promotion.discount.invalid) -> validação 422.
+}

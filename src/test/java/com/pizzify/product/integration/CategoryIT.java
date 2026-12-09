@@ -74,7 +74,7 @@ class CategoryIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(categoryPayload("PIZZAS")))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[*].code", hasItem("category.name.duplicated")));
+            .andExpect(jsonPath("$.type").value("/problems/category/name-duplicated"));
     }
 
     @Test
@@ -99,7 +99,7 @@ class CategoryIT extends AbstractIntegrationTest {
 
         mockMvc.perform(post("/api/v1/categories/{id}/deactivate", categoryId))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[*].code", hasItem("category.has_products")));
+            .andExpect(jsonPath("$.type").value("/problems/category/has-products"));
     }
 
     @Test

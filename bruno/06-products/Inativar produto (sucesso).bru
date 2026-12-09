@@ -1,0 +1,24 @@
+meta {
+  name: Inativar produto (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/products/{{productId}}/deactivate
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Inativa o produto {{productId}} (POST /deactivate, requer MANAGER/ADMIN).
+  O controller nao expoe endpoint dedicado de disponibilidade; a mudanca de estado
+  do produto e feita por deactivate/reactivate.
+}

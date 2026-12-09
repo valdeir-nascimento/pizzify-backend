@@ -203,7 +203,7 @@ class ReportingIT extends AbstractIntegrationTest {
     void givenNoPeriod_whenGettingSales_thenReturn422() throws Exception {
         mockMvc.perform(get("/api/v1/reports/sales"))
             .andExpect(status().isUnprocessableEntity())
-            .andExpect(jsonPath("$.errors[0].code").value("reporting.validation_failed"));
+            .andExpect(jsonPath("$.type").value("/problems/reporting/validation-failed"));
     }
 
     @Test
@@ -212,7 +212,7 @@ class ReportingIT extends AbstractIntegrationTest {
         mockMvc.perform(get("/api/v1/reports/sales")
                 .param("from", "2026-12-31T23:59:59Z").param("to", "2026-12-01T00:00:00Z"))
             .andExpect(status().isUnprocessableEntity())
-            .andExpect(jsonPath("$.errors[0].code").value("reporting.validation_failed"));
+            .andExpect(jsonPath("$.type").value("/problems/reporting/validation-failed"));
     }
 
     @Test

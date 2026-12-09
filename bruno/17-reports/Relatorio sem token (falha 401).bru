@@ -1,0 +1,18 @@
+meta {
+  name: Relatorio sem token (falha 401)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/reports/sales?from=2026-01-01T00:00:00Z&to=2027-12-31T23:59:59Z
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Sem token de autenticação a rota protegida responde 401.
+}

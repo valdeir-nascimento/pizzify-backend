@@ -1,0 +1,39 @@
+meta {
+  name: Adicionar endereco invalido (falha 422)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/customers/{{customerId}}/addresses
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "street": "Rua Sem UF",
+    "number": "10",
+    "district": "Centro",
+    "city": "São Paulo",
+    "state": "SAO",
+    "zipCode": "123"
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  JSON válido porém com UF fora do formato (2 letras) e CEP sem 8 dígitos.
+  Falha de validação (422).
+}

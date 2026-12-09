@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/recipes")
@@ -23,7 +24,7 @@ public class RecipeController {
     private final RecipeFacade recipeFacade;
 
     @PutMapping("/{productId}")
-    public ResponseEntity<Object> define(@PathVariable UUID productId, @RequestBody DefineRecipeRequest request) {
+    public ResponseEntity<Object> define(@PathVariable UUID productId, @Valid @RequestBody DefineRecipeRequest request) {
         return ResponseFactory.ok(recipeFacade.defineRecipe(request.from(productId)));
     }
 

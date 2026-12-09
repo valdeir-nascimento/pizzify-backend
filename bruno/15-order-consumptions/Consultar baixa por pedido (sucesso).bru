@@ -1,0 +1,23 @@
+meta {
+  name: Consultar baixa por pedido (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/order-consumptions/by-order/{{orderId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.orderId: eq {{orderId}}
+}
+
+docs {
+  Consulta a baixa já registrada para o pedido {{orderId}}, com as linhas de consumo por insumo.
+}

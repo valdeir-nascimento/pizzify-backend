@@ -1,0 +1,27 @@
+meta {
+  name: Listar insumos (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/stock-items?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista paginada de insumos com a situação do saldo. Leitura exige KITCHEN/MANAGER/ADMIN.
+}

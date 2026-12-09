@@ -1,0 +1,24 @@
+meta {
+  name: Buscar comanda por pedido (sucesso)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/kitchen/tickets/by-order/{{orderId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.orderId: eq {{orderId}}
+}
+
+docs {
+  Busca a comanda pelo pedido de origem {{orderId}}. Leitura requer papel
+  KITCHEN/ATTENDANT/MANAGER/ADMIN.
+}

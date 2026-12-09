@@ -1,0 +1,40 @@
+meta {
+  name: Atualizar endereco (sucesso)
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/customers/{{customerId}}/addresses/{{addressId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "street": "Avenida Paulista",
+    "number": "1578",
+    "complement": "Conjunto 202",
+    "district": "Bela Vista",
+    "city": "São Paulo",
+    "state": "SP",
+    "zipCode": "01310200"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{addressId}}
+}
+
+docs {
+  Atualiza o endereço {{addressId}} do cliente {{customerId}}.
+}

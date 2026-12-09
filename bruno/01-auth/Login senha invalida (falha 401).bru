@@ -1,0 +1,30 @@
+meta {
+  name: Login senha invalida (falha 401)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "loginIdentifier": "{{adminLogin}}",
+    "password": "senha-errada"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Cenário de falha: credencial inválida devolve 401 Unauthorized (ApiError).
+}

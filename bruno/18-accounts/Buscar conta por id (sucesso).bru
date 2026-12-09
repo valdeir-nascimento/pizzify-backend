@@ -1,0 +1,23 @@
+meta {
+  name: Buscar conta por id (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/accounts/{{accountId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{accountId}}
+}
+
+docs {
+  Busca a conta {{accountId}} (capturada no provisionamento). So ADMIN.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Buscar produto por id (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/products/{{productId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{productId}}
+}
+
+docs {
+  Busca o produto criado por id ({{productId}}). Requer usuario autenticado.
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Criar entregador com customerToken (falha 403)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/couriers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Tentativa Cliente",
+    "phone": "11987654321"
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  A rota de entregadores exige MANAGER/ADMIN. Um token de cliente (CUSTOMER)
+  recebe 403.
+}

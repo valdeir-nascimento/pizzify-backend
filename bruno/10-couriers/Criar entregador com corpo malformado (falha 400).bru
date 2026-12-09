@@ -1,0 +1,35 @@
+meta {
+  name: Criar entregador com corpo malformado (falha 400)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/couriers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Json Quebrado",
+    "phone":
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Corpo JSON sintaticamente inválido retorna 400 (falha de parsing antes da
+  validação de domínio).
+}

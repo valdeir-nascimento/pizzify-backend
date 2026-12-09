@@ -1,0 +1,47 @@
+meta {
+  name: Definir ficha tecnica (sucesso)
+  type: http
+  seq: 1
+}
+
+put {
+  url: {{baseUrl}}/recipes/{{productId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "stockItemId": "{{stockItemId}}",
+        "quantityPerUnit": 0.25
+      }
+    ]
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.id) {
+    bru.setEnvVar("recipeId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: isTruthy
+  res.body.productId: eq {{productId}}
+}
+
+docs {
+  Define a ficha técnica (produto → insumos) do {{productId}} (pasta 06) usando o {{stockItemId}} (pasta 13)
+  e guarda o id em {{recipeId}}. Escrita exige MANAGER/ADMIN.
+}

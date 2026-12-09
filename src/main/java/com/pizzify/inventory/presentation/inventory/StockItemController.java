@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/stock-items")
@@ -36,7 +37,7 @@ public class StockItemController {
     private final StockMovementFacade stockMovementFacade;
 
     @PostMapping
-    public ResponseEntity<Object> create(@RequestBody CreateStockItemRequest request) {
+    public ResponseEntity<Object> create(@Valid @RequestBody CreateStockItemRequest request) {
         return ResponseFactory.created(stockItemRegistrationFacade.create(request.from()));
     }
 
@@ -60,7 +61,7 @@ public class StockItemController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody UpdateStockItemRequest request) {
+    public ResponseEntity<Object> update(@PathVariable UUID id, @Valid @RequestBody UpdateStockItemRequest request) {
         return ResponseFactory.ok(stockItemRegistrationFacade.update(request.from(id)));
     }
 
@@ -76,12 +77,12 @@ public class StockItemController {
 
     @PostMapping("/{id}/movements")
     public ResponseEntity<Object> registerMovement(
-        @PathVariable UUID id, @RequestBody RegisterMovementRequest request) {
+        @PathVariable UUID id, @Valid @RequestBody RegisterMovementRequest request) {
         return ResponseFactory.created(stockMovementFacade.registerMovement(request.from(id)));
     }
 
     @PostMapping("/{id}/adjust")
-    public ResponseEntity<Object> adjust(@PathVariable UUID id, @RequestBody AdjustStockRequest request) {
+    public ResponseEntity<Object> adjust(@PathVariable UUID id, @Valid @RequestBody AdjustStockRequest request) {
         return ResponseFactory.created(stockMovementFacade.adjust(request.from(id)));
     }
 

@@ -1,0 +1,29 @@
+meta {
+  name: Listar pagamentos (sucesso)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/payments?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista os pagamentos paginados (page/size). Aceita também os filtros opcionais
+  status (PENDING/PAID/FAILED/REFUNDED) e method (CASH/CARD/PIX). Requer
+  ATTENDANT/MANAGER/ADMIN.
+}

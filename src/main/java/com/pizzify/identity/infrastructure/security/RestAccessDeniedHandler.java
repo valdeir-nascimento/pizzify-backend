@@ -1,7 +1,7 @@
 package com.pizzify.identity.infrastructure.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.pizzify.shared.presentation.ApiError;
+import com.pizzify.shared.presentation.ProblemDetails;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -23,9 +23,9 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
     public void handle(final HttpServletRequest request, final HttpServletResponse response,
                        final AccessDeniedException accessDeniedException) throws IOException {
         response.setStatus(HttpStatus.FORBIDDEN.value());
-        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
         objectMapper.writeValue(
             response.getWriter(),
-            ApiError.of("access_denied", "Acesso negado para o seu perfil."));
+            ProblemDetails.of(HttpStatus.FORBIDDEN, "access_denied", "Acesso negado para o seu perfil."));
     }
 }

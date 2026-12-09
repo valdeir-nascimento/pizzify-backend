@@ -1,0 +1,29 @@
+meta {
+  name: Listar comandas por status (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/kitchen/tickets?page=0&size=20&status=QUEUED
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+params:query {
+  page: 0
+  size: 20
+  status: QUEUED
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Filtra a fila por estado de produção. Valores: QUEUED, IN_PROGRESS, READY,
+  CANCELLED. Leitura requer papel KITCHEN/ATTENDANT/MANAGER/ADMIN.
+}

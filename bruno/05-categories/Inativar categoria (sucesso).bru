@@ -1,0 +1,22 @@
+meta {
+  name: Inativar categoria (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/categories/{{categoryId}}/deactivate
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Inativa a categoria {{categoryId}} (POST /deactivate, requer MANAGER/ADMIN).
+}

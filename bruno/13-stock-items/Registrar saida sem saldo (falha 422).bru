@@ -1,0 +1,36 @@
+meta {
+  name: Registrar saida sem saldo (falha 422)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/stock-items/{{stockItemId}}/movements
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "type": "ISSUE",
+    "quantity": 99999,
+    "reason": "Saída maior que o saldo"
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Cenário de falha: saída manual que deixaria o saldo negativo é recusada
+  (inventory.stock.insufficient) e devolve 422.
+}

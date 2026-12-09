@@ -1,0 +1,22 @@
+meta {
+  name: Buscar entregador inexistente (falha 404)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/couriers/00000000-0000-0000-0000-000000000000
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Buscar um id de entregador inexistente retorna 404.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Buscar ficha por produto (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/recipes/{{productId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.productId: eq {{productId}}
+}
+
+docs {
+  Consulta a ficha técnica de um produto pelo {{productId}}. Leitura exige KITCHEN/MANAGER/ADMIN.
+}

@@ -1,0 +1,37 @@
+meta {
+  name: Disparar em pedido inexistente (falha 404)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/notifications
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "00000000-0000-0000-0000-000000000000",
+    "event": "ORDER_DELIVERED",
+    "channel": "SMS"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Cenario de falha: a combinacao (pedido, evento, canal) e inedita (passa a
+  unicidade), mas a resolucao do destinatario pela ACL nao encontra o pedido,
+  devolvendo 404 notification.order.not_found.
+}
