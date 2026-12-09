@@ -10,11 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Filtro de movimentações por insumo com recortes opcionais (tipo/período). Construído por
- * Criteria em vez de {@code (:param IS NULL OR ...)} em JPQL: assim parâmetros nulos nunca são
- * vinculados, evitando no Postgres o erro {@code 42P18 "could not determine data type of parameter"}.
- */
 public final class StockMovementSpecifications {
 
     private StockMovementSpecifications() {

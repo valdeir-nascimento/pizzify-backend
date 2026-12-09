@@ -13,11 +13,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-/**
- * Lado de <b>leitura</b> de pagamentos: implementa {@link PaymentQueryGateway} (listagem paginada com filtros
- * opcionais por status e forma, ordenada por {@code registeredAt} desc). Segregado da persistência
- * ({@code PaymentPersistenceAdapter}) por responsabilidade (ISP/CQRS), espelhando {@code CustomerQueryAdapter}.
- */
 @Repository
 @RequiredArgsConstructor
 public class PaymentQueryAdapter implements PaymentQueryGateway {

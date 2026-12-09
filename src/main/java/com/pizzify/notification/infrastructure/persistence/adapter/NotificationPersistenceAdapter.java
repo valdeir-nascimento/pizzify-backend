@@ -35,7 +35,7 @@ public class NotificationPersistenceAdapter implements NotificationPersistenceGa
 
     @Override
     public Optional<Notification> findById(final NotificationId id) {
-        return repository.findById(id.getValue()).map(mapper::toDomain);
+        return repository.findById(id.getValue()).map(mapper::from);
     }
 
     @Override

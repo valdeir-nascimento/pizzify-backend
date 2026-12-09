@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class NotificationPersistenceMapper {
 
-    public Notification toDomain(final NotificationJpaEntity entity) {
+    public Notification from(final NotificationJpaEntity entity) {
         return Notification.builder()
             .id(NotificationId.of(entity.getId()))
             .orderId(entity.getOrderId())

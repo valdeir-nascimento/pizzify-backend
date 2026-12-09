@@ -28,7 +28,7 @@ public class NotificationQueryAdapter implements NotificationQueryGateway {
 
     @Override
     public List<Notification> findByOrderId(final UUID orderId) {
-        return repository.findByOrderIdOrderByCreatedAtDesc(orderId).stream().map(mapper::toDomain).toList();
+        return repository.findByOrderIdOrderByCreatedAtDesc(orderId).stream().map(mapper::from).toList();
     }
 
     @Override
@@ -42,9 +42,10 @@ public class NotificationQueryAdapter implements NotificationQueryGateway {
         final int size
     ) {
         final PageRequest pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
-        final Specification<NotificationJpaEntity> spec =
-            NotificationSpecifications.search(status, channel, event, from, to);
-        return repository.findAll(spec, pageable).map(mapper::toDomain).getContent();
+        final Specification<NotificationJpaEntity> spec = NotificationSpecifications.search(status, channel, event, from, to);
+        return repository.findAll(spec, pageable)
+            .map(mapper::from)
+            .getContent();
     }
 
     @Override

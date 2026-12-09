@@ -18,11 +18,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Adapter de persistência do agregado {@link Account}: implementa a escrita/localização
- * ({@link AccountPersistenceGateway}) e a leitura paginada ({@link AccountQueryGateway}). O {@code save}
- * faz load-then-apply-or-create, deixando o JPA decidir insert/update, sem flag {@code isNew} no domínio.
- */
 @Repository
 @RequiredArgsConstructor
 public class AccountRepositoryAdapter implements AccountPersistenceGateway, AccountQueryGateway {
@@ -44,12 +39,12 @@ public class AccountRepositoryAdapter implements AccountPersistenceGateway, Acco
 
     @Override
     public Optional<Account> findById(final AccountId id) {
-        return repository.findById(id.getValue()).map(mapper::toDomain);
+        return repository.findById(id.getValue()).map(mapper::from);
     }
 
     @Override
     public Optional<Account> findByLoginIdentifier(final LoginIdentifier loginIdentifier) {
-        return repository.findByLoginIdentifier(loginIdentifier.value()).map(mapper::toDomain);
+        return repository.findByLoginIdentifier(loginIdentifier.value()).map(mapper::from);
     }
 
     @Override
@@ -65,7 +60,7 @@ public class AccountRepositoryAdapter implements AccountPersistenceGateway, Acco
     @Override
     public List<Account> findAll(final Role role, final AccountStatus status, final int page, final int size) {
         final PageRequest pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
-        return repository.search(role, status, pageable).map(mapper::toDomain).getContent();
+        return repository.search(role, status, pageable).map(mapper::from).getContent();
     }
 
     @Override

@@ -28,8 +28,6 @@ public class OrderRepositoryAdapter implements OrderPersistenceGateway, OrderQue
 
     @Override
     public Order save(final Order order) {
-        // Carrega a entidade gerenciada quando já existe (preservando a @Version para o lock otimista)
-        // e cria uma nova quando não existe — o JPA decide insert/update sozinho, sem flag no domínio.
         final OrderJpaEntity entity = orderJpaRepository.findById(order.getId().getValue())
             .map(managed -> {
                 mapper.apply(order, managed);
