@@ -124,9 +124,19 @@ public final class DeliveryTestDataBuilder {
     }
 
     public Delivery build() {
-        return Delivery.reconstitute(
-            id, orderId, address, contact, courierId, status, failureReason,
-            openedAt, dispatchedAt, deliveredAt, failedAt);
+        return Delivery.builder()
+            .id(id)
+            .orderId(orderId)
+            .address(address)
+            .contact(contact)
+            .courierId(courierId)
+            .status(status)
+            .failureReason(failureReason)
+            .openedAt(openedAt)
+            .dispatchedAt(dispatchedAt)
+            .deliveredAt(deliveredAt)
+            .failedAt(failedAt)
+            .build();
     }
 
     public DeliveryResponse buildResponse() {

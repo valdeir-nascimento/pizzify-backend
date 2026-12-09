@@ -13,20 +13,20 @@ import org.springframework.stereotype.Component;
 public class CouponPersistenceMapper {
 
     public Coupon toDomain(final CouponJpaEntity entity) {
-        return Coupon.reconstitute(
-            CouponId.of(entity.getId()),
-            CouponCode.of(entity.getCode()),
-            entity.getDescription(),
-            Discount.reconstitute(entity.getDiscountType(), entity.getDiscountValue()),
-            ValidityWindow.reconstitute(entity.getValidFrom(), entity.getValidUntil()),
-            entity.getMinimumOrderTotal() == null ? null : Money.ofTrusted(entity.getMinimumOrderTotal()),
-            entity.getUsageLimit(),
-            entity.getUsageCount(),
-            entity.isActive(),
-            entity.getVersion() == null ? 0L : entity.getVersion(),
-            entity.getCreatedAt(),
-            entity.getUpdatedAt()
-        );
+        return Coupon.builder()
+            .id(CouponId.of(entity.getId()))
+            .code(CouponCode.of(entity.getCode()))
+            .description(entity.getDescription())
+            .discount(Discount.reconstitute(entity.getDiscountType(), entity.getDiscountValue()))
+            .validityWindow(ValidityWindow.reconstitute(entity.getValidFrom(), entity.getValidUntil()))
+            .minimumOrderTotal(entity.getMinimumOrderTotal() == null ? null : Money.ofTrusted(entity.getMinimumOrderTotal()))
+            .usageLimit(entity.getUsageLimit())
+            .usageCount(entity.getUsageCount())
+            .active(entity.isActive())
+            .version(entity.getVersion() == null ? 0L : entity.getVersion())
+            .createdAt(entity.getCreatedAt())
+            .updatedAt(entity.getUpdatedAt())
+            .build();
     }
 
     public CouponJpaEntity from(final Coupon coupon) {

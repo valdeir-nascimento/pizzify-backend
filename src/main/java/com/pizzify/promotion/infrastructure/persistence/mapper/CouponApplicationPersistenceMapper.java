@@ -11,15 +11,15 @@ import org.springframework.stereotype.Component;
 public class CouponApplicationPersistenceMapper {
 
     public CouponApplication toDomain(final CouponApplicationJpaEntity entity) {
-        return CouponApplication.reconstitute(
-            CouponApplicationId.of(entity.getId()),
-            CouponId.of(entity.getCouponId()),
-            entity.getOrderId(),
-            Money.ofTrusted(entity.getOrderTotal()),
-            Money.ofTrusted(entity.getDiscountAmount()),
-            Money.ofTrusted(entity.getFinalTotal()),
-            entity.getAppliedAt()
-        );
+        return CouponApplication.builder()
+            .id(CouponApplicationId.of(entity.getId()))
+            .couponId(CouponId.of(entity.getCouponId()))
+            .orderId(entity.getOrderId())
+            .orderTotal(Money.ofTrusted(entity.getOrderTotal()))
+            .discountAmount(Money.ofTrusted(entity.getDiscountAmount()))
+            .finalTotal(Money.ofTrusted(entity.getFinalTotal()))
+            .appliedAt(entity.getAppliedAt())
+            .build();
     }
 
     public CouponApplicationJpaEntity from(final CouponApplication application) {

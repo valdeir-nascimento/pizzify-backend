@@ -8,9 +8,11 @@ import com.pizzify.inventory.domain.gateway.StockItemQueryGateway;
 import com.pizzify.inventory.infrastructure.persistence.entity.StockItemJpaEntity;
 import com.pizzify.inventory.infrastructure.persistence.mapper.StockItemPersistenceMapper;
 import com.pizzify.inventory.infrastructure.persistence.repository.StockItemJpaRepository;
+import com.pizzify.inventory.infrastructure.persistence.repository.StockItemSpecifications;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -45,12 +47,13 @@ public class StockItemRepositoryAdapter implements StockItemPersistenceGateway, 
     @Override
     public List<StockItem> findAll(final StockItemStatus status, final String name, final int page, final int size) {
         final PageRequest pageable = PageRequest.of(page, size, Sort.by("name"));
-        return stockItemJpaRepository.search(status, name, pageable).map(mapper::from).getContent();
+        final Specification<StockItemJpaEntity> spec = StockItemSpecifications.byFilter(status, name);
+        return stockItemJpaRepository.findAll(spec, pageable).map(mapper::from).getContent();
     }
 
     @Override
     public long count(final StockItemStatus status, final String name) {
-        return stockItemJpaRepository.countSearch(status, name);
+        return stockItemJpaRepository.count(StockItemSpecifications.byFilter(status, name));
     }
 
     @Override

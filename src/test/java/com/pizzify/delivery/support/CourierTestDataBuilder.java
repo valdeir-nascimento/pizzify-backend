@@ -48,7 +48,12 @@ public final class CourierTestDataBuilder {
     }
 
     public Courier build() {
-        return Courier.reconstitute(id, name, phone, active);
+        return Courier.builder()
+            .id(id)
+            .name(name)
+            .phone(phone)
+            .active(active)
+            .build();
     }
 
     public CourierResponse buildResponse() {

@@ -19,12 +19,12 @@ public class OrderConsumptionPersistenceMapper {
         final List<ConsumptionLine> lines = entity.getLines().stream()
             .map(this::lineFrom)
             .toList();
-        return OrderConsumption.reconstitute(
-            OrderConsumptionId.of(entity.getId()),
-            entity.getOrderId(),
-            lines,
-            entity.getConsumedAt()
-        );
+        return OrderConsumption.builder()
+            .id(OrderConsumptionId.of(entity.getId()))
+            .orderId(entity.getOrderId())
+            .lines(lines)
+            .consumedAt(entity.getConsumedAt())
+            .build();
     }
 
     private ConsumptionLine lineFrom(final ConsumptionLineJpaEntity entity) {

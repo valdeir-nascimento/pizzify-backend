@@ -35,7 +35,7 @@ public final class Delivery extends AggregateRoot<DeliveryId> {
     private Instant deliveredAt;
     private Instant failedAt;
 
-    private Delivery(
+    Delivery(
         final DeliveryId id,
         final UUID orderId,
         final DeliveryAddressSnapshot address,
@@ -73,19 +73,19 @@ public final class Delivery extends AggregateRoot<DeliveryId> {
         final DeliveryAddressSnapshot address,
         final CustomerContactSnapshot contact
     ) {
-        final Delivery delivery = new Delivery(
-            DeliveryId.newId(),
-            orderId,
-            address,
-            contact,
-            null,
-            DeliveryStatus.AWAITING_DISPATCH,
-            null,
-            Instant.now(),
-            null,
-            null,
-            null
-        );
+        final Delivery delivery = Delivery.builder()
+            .id(DeliveryId.newId())
+            .orderId(orderId)
+            .address(address)
+            .contact(contact)
+            .courierId(null)
+            .status(DeliveryStatus.AWAITING_DISPATCH)
+            .failureReason(null)
+            .openedAt(Instant.now())
+            .dispatchedAt(null)
+            .deliveredAt(null)
+            .failedAt(null)
+            .build();
 
         final Notification notification = Notification.create();
         delivery.validate(notification);
@@ -95,32 +95,12 @@ public final class Delivery extends AggregateRoot<DeliveryId> {
         return delivery;
     }
 
-    public static Delivery reconstitute(
-        final DeliveryId id,
-        final UUID orderId,
-        final DeliveryAddressSnapshot address,
-        final CustomerContactSnapshot contact,
-        final UUID courierId,
-        final DeliveryStatus status,
-        final String failureReason,
-        final Instant openedAt,
-        final Instant dispatchedAt,
-        final Instant deliveredAt,
-        final Instant failedAt
-    ) {
-        return new Delivery(
-            id,
-            orderId,
-            address,
-            contact,
-            courierId,
-            status,
-            failureReason,
-            openedAt,
-            dispatchedAt,
-            deliveredAt,
-            failedAt
-        );
+    /**
+     * Ponto único de montagem do agregado, via {@link DeliveryBuilder}. O {@code build()} reconstitui sem
+     * validar (confia nos dados); as fábricas de negócio ({@link #register}) montam por aqui e então validam.
+     */
+    public static DeliveryBuilder builder() {
+        return new DeliveryBuilder();
     }
 
     /**

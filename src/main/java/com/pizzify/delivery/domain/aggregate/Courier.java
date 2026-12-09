@@ -20,7 +20,7 @@ public final class Courier extends AggregateRoot<CourierId> {
     private String phone;
     private boolean active;
 
-    private Courier(final CourierId id, final String name, final String phone, final boolean active) {
+    Courier(final CourierId id, final String name, final String phone, final boolean active) {
         super(id);
         this.name = name;
         this.phone = phone;
@@ -34,7 +34,12 @@ public final class Courier extends AggregateRoot<CourierId> {
      *                         {@link Notification}.
      */
     public static Courier register(final String name, final String phone) {
-        final Courier courier = new Courier(CourierId.newId(), trimmed(name), trimmed(phone), true);
+        final Courier courier = Courier.builder()
+            .id(CourierId.newId())
+            .name(trimmed(name))
+            .phone(trimmed(phone))
+            .active(true)
+            .build();
 
         final Notification notification = Notification.create();
         courier.validate(notification);
@@ -44,8 +49,12 @@ public final class Courier extends AggregateRoot<CourierId> {
         return courier;
     }
 
-    public static Courier reconstitute(final CourierId id, final String name, final String phone, final boolean active) {
-        return new Courier(id, name, phone, active);
+    /**
+     * Ponto único de montagem do agregado, via {@link CourierBuilder}. O {@code build()} reconstitui sem
+     * validar (confia nos dados); as fábricas de negócio ({@link #register}) montam por aqui e então validam.
+     */
+    public static CourierBuilder builder() {
+        return new CourierBuilder();
     }
 
     /**

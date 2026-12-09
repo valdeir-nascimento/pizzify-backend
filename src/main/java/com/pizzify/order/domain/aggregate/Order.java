@@ -29,7 +29,7 @@ public final class Order extends AggregateRoot<OrderId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private Order(
+    Order(
         final OrderId id,
         final UUID customerId,
         final String customerName,
@@ -75,19 +75,19 @@ public final class Order extends AggregateRoot<OrderId> {
             .reduce(Money.zero(), Money::add);
         final Instant now = Instant.now();
 
-        final Order order = new Order(
-            OrderId.newId(),
-            customerId,
-            contact == null ? null : contact.name(),
-            contact == null ? null : contact.phone(),
-            deliveryType,
-            deliveryAddress,
-            consolidated,
-            total,
-            OrderStatus.RECEIVED,
-            now,
-            now
-        );
+        final Order order = Order.builder()
+            .id(OrderId.newId())
+            .customerId(customerId)
+            .customerName(contact == null ? null : contact.name())
+            .customerPhone(contact == null ? null : contact.phone())
+            .deliveryType(deliveryType)
+            .deliveryAddress(deliveryAddress)
+            .items(consolidated)
+            .total(total)
+            .status(OrderStatus.RECEIVED)
+            .createdAt(now)
+            .updatedAt(now)
+            .build();
 
         final Notification notification = Notification.create();
         order.validate(notification);
@@ -97,22 +97,13 @@ public final class Order extends AggregateRoot<OrderId> {
         return order;
     }
 
-    public static Order reconstitute(
-        final OrderId id,
-        final UUID customerId,
-        final String customerName,
-        final String customerPhone,
-        final DeliveryType deliveryType,
-        final DeliveryAddressSnapshot deliveryAddress,
-        final List<OrderItem> items,
-        final Money total,
-        final OrderStatus status,
-        final Instant createdAt,
-        final Instant updatedAt
-    ) {
-        return new Order(
-            id, customerId, customerName, customerPhone, deliveryType, deliveryAddress,
-            Collections.unmodifiableList(new ArrayList<>(items)), total, status, createdAt, updatedAt);
+    /**
+     * Ponto único de montagem do agregado, via {@link OrderBuilder}. O {@code build()} reconstitui sem
+     * validar nem recalcular (confia nos dados); as fábricas de negócio ({@link #place}) montam por
+     * aqui e então validam.
+     */
+    public static OrderBuilder builder() {
+        return new OrderBuilder();
     }
 
     /**

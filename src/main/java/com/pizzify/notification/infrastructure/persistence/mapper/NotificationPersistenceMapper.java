@@ -10,21 +10,21 @@ import org.springframework.stereotype.Component;
 public class NotificationPersistenceMapper {
 
     public Notification toDomain(final NotificationJpaEntity entity) {
-        return Notification.reconstitute(
-            NotificationId.of(entity.getId()),
-            entity.getOrderId(),
-            entity.getCustomerId(),
-            Recipient.of(entity.getRecipientName(), entity.getRecipientAddress()),
-            entity.getChannel(),
-            entity.getEvent(),
-            entity.getContent(),
-            entity.getStatus(),
-            entity.getAttemptCount(),
-            entity.getLastFailureReason(),
-            entity.getCreatedAt(),
-            entity.getUpdatedAt(),
-            entity.getLastAttemptAt()
-        );
+        return Notification.builder()
+            .id(NotificationId.of(entity.getId()))
+            .orderId(entity.getOrderId())
+            .customerId(entity.getCustomerId())
+            .recipient(Recipient.of(entity.getRecipientName(), entity.getRecipientAddress()))
+            .channel(entity.getChannel())
+            .event(entity.getEvent())
+            .content(entity.getContent())
+            .status(entity.getStatus())
+            .attemptCount(entity.getAttemptCount())
+            .lastFailureReason(entity.getLastFailureReason())
+            .createdAt(entity.getCreatedAt())
+            .updatedAt(entity.getUpdatedAt())
+            .lastAttemptAt(entity.getLastAttemptAt())
+            .build();
     }
 
     public NotificationJpaEntity from(final Notification notification) {

@@ -68,8 +68,16 @@ public final class StockItemTestDataBuilder {
     }
 
     public StockItem build() {
-        return StockItem.reconstitute(
-            id, name, unitOfMeasure, currentQuantity, minimumQuantity, status, createdAt, updatedAt);
+        return StockItem.builder()
+            .id(id)
+            .name(name)
+            .unitOfMeasure(unitOfMeasure)
+            .currentQuantity(currentQuantity)
+            .minimumQuantity(minimumQuantity)
+            .status(status)
+            .createdAt(createdAt)
+            .updatedAt(updatedAt)
+            .build();
     }
 
     public StockItemResponse buildResponse() {

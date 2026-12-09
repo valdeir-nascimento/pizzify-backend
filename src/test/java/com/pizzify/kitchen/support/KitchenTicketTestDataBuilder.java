@@ -41,7 +41,12 @@ public final class KitchenTicketTestDataBuilder {
     }
 
     private static TicketItem defaultItem() {
-        return TicketItem.reconstitute(TicketItemId.newId(), UUID.randomUUID(), "Margherita", 2);
+        return TicketItem.builder()
+            .id(TicketItemId.newId())
+            .productId(UUID.randomUUID())
+            .productName("Margherita")
+            .quantity(2)
+            .build();
     }
 
     public KitchenTicketTestDataBuilder withId(final KitchenTicketId id) {
@@ -69,7 +74,16 @@ public final class KitchenTicketTestDataBuilder {
     }
 
     public KitchenTicket build() {
-        return KitchenTicket.reconstitute(id, orderId, items, status, openedAt, startedAt, readyAt, cancelledAt);
+        return KitchenTicket.builder()
+            .id(id)
+            .orderId(orderId)
+            .items(items)
+            .status(status)
+            .openedAt(openedAt)
+            .startedAt(startedAt)
+            .readyAt(readyAt)
+            .cancelledAt(cancelledAt)
+            .build();
     }
 
     public KitchenTicketResponse buildResponse() {

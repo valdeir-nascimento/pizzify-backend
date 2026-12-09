@@ -13,15 +13,15 @@ import java.util.EnumSet;
 public class AccountPersistenceMapper {
 
     public Account toDomain(final AccountJpaEntity entity) {
-        return Account.reconstitute(
-            AccountId.of(entity.getId()),
-            LoginIdentifier.of(entity.getLoginIdentifier()),
-            PasswordCredential.of(entity.getPasswordHash()),
-            EnumSet.copyOf(entity.getRoles()),
-            entity.getStatus(),
-            entity.getCreatedAt(),
-            entity.getUpdatedAt()
-        );
+        return Account.builder()
+            .id(AccountId.of(entity.getId()))
+            .loginIdentifier(LoginIdentifier.of(entity.getLoginIdentifier()))
+            .credential(PasswordCredential.of(entity.getPasswordHash()))
+            .roles(EnumSet.copyOf(entity.getRoles()))
+            .status(entity.getStatus())
+            .createdAt(entity.getCreatedAt())
+            .updatedAt(entity.getUpdatedAt())
+            .build();
     }
 
     public AccountJpaEntity from(final Account account) {

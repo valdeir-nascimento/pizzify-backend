@@ -30,7 +30,7 @@ public final class StockMovement extends AggregateRoot<StockMovementId> {
     private final UUID productId;
     private final Instant occurredAt;
 
-    private StockMovement(
+    StockMovement(
         final StockMovementId id,
         final StockItemId stockItemId,
         final MovementType type,
@@ -78,21 +78,25 @@ public final class StockMovement extends AggregateRoot<StockMovementId> {
     public static StockMovement issueForOrder(
         final StockItemId stockItemId, final Quantity quantity, final UUID orderId, final UUID productId) {
         requirePositive(quantity);
-        return new StockMovement(
-            StockMovementId.newId(), stockItemId, MovementType.ISSUE, quantity, null, orderId, productId, Instant.now());
+        return StockMovement.builder()
+            .id(StockMovementId.newId())
+            .stockItemId(stockItemId)
+            .type(MovementType.ISSUE)
+            .quantity(quantity)
+            .reason(null)
+            .orderId(orderId)
+            .productId(productId)
+            .occurredAt(Instant.now())
+            .build();
     }
 
-    public static StockMovement reconstitute(
-        final StockMovementId id,
-        final StockItemId stockItemId,
-        final MovementType type,
-        final Quantity quantity,
-        final String reason,
-        final UUID orderId,
-        final UUID productId,
-        final Instant occurredAt
-    ) {
-        return new StockMovement(id, stockItemId, type, quantity, reason, orderId, productId, occurredAt);
+    /**
+     * Ponto único de montagem do agregado. O {@link #build()} reconstitui sem validar (confia nos dados); as
+     * fábricas de negócio ({@link #entry}/{@link #issue}/{@link #loss}/{@link #adjustment}/{@link #issueForOrder})
+     * montam por aqui após validarem a quantidade.
+     */
+    public static StockMovementBuilder builder() {
+        return new StockMovementBuilder();
     }
 
     /**
@@ -111,8 +115,16 @@ public final class StockMovement extends AggregateRoot<StockMovementId> {
 
     private static StockMovement delta(
         final StockItemId stockItemId, final MovementType type, final Quantity quantity, final String reason) {
-        return new StockMovement(
-            StockMovementId.newId(), stockItemId, type, quantity, normalize(reason), null, null, Instant.now());
+        return StockMovement.builder()
+            .id(StockMovementId.newId())
+            .stockItemId(stockItemId)
+            .type(type)
+            .quantity(quantity)
+            .reason(normalize(reason))
+            .orderId(null)
+            .productId(null)
+            .occurredAt(Instant.now())
+            .build();
     }
 
     private static void requirePositive(final Quantity quantity) {

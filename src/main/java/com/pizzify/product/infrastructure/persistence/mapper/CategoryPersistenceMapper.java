@@ -9,13 +9,13 @@ import org.springframework.stereotype.Component;
 public class CategoryPersistenceMapper {
 
     public Category from(final CategoryJpaEntity entity) {
-        return Category.reconstitute(
-            CategoryId.of(entity.getId()),
-            entity.getName(),
-            entity.getStatus(),
-            entity.getCreatedAt(),
-            entity.getUpdatedAt()
-        );
+        return Category.builder()
+            .id(CategoryId.of(entity.getId()))
+            .name(entity.getName())
+            .status(entity.getStatus())
+            .createdAt(entity.getCreatedAt())
+            .updatedAt(entity.getUpdatedAt())
+            .build();
     }
 
     public void apply(final Category category, final CategoryJpaEntity entity) {

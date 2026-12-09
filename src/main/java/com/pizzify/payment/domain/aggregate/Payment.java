@@ -36,7 +36,7 @@ public final class Payment extends AggregateRoot<PaymentId> {
     private Instant failedAt;
     private Instant refundedAt;
 
-    private Payment(
+    Payment(
         final PaymentId id,
         final UUID orderId,
         final Money amount,
@@ -70,19 +70,19 @@ public final class Payment extends AggregateRoot<PaymentId> {
      * @throws DomainException quando o pagamento é inválido.
      */
     public static Payment register(final UUID orderId, final Money amount, final PaymentMethod method) {
-        final Payment payment = new Payment(
-            PaymentId.newId(),
-            orderId,
-            amount,
-            method,
-            PaymentStatus.PENDING,
-            null,
-            null,
-            Instant.now(),
-            null,
-            null,
-            null
-        );
+        final Payment payment = Payment.builder()
+            .id(PaymentId.newId())
+            .orderId(orderId)
+            .amount(amount)
+            .method(method)
+            .status(PaymentStatus.PENDING)
+            .failureReason(null)
+            .refundReason(null)
+            .registeredAt(Instant.now())
+            .paidAt(null)
+            .failedAt(null)
+            .refundedAt(null)
+            .build();
 
         final Notification notification = Notification.create();
         payment.validate(notification);
@@ -92,32 +92,12 @@ public final class Payment extends AggregateRoot<PaymentId> {
         return payment;
     }
 
-    public static Payment reconstitute(
-        final PaymentId id,
-        final UUID orderId,
-        final Money amount,
-        final PaymentMethod method,
-        final PaymentStatus status,
-        final String failureReason,
-        final String refundReason,
-        final Instant registeredAt,
-        final Instant paidAt,
-        final Instant failedAt,
-        final Instant refundedAt
-    ) {
-        return new Payment(
-            id,
-            orderId,
-            amount,
-            method,
-            status,
-            failureReason,
-            refundReason,
-            registeredAt,
-            paidAt,
-            failedAt,
-            refundedAt
-        );
+    /**
+     * Ponto único de montagem do agregado. O {@link PaymentBuilder#build()} reconstitui sem validar nem
+     * recalcular (confia nos dados); a fábrica de negócio ({@link #register}) monta por aqui e então valida.
+     */
+    public static PaymentBuilder builder() {
+        return new PaymentBuilder();
     }
 
     /**

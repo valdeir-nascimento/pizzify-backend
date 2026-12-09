@@ -71,7 +71,16 @@ public final class ProductTestDataBuilder {
     }
 
     public Product build() {
-        return Product.reconstitute(id, name, description, categoryId, price, availability, createdAt, updatedAt);
+        return Product.builder()
+            .id(id)
+            .name(name)
+            .description(description)
+            .categoryId(categoryId)
+            .price(price)
+            .availability(availability)
+            .createdAt(createdAt)
+            .updatedAt(updatedAt)
+            .build();
     }
 
     public ProductResponse buildResponse() {

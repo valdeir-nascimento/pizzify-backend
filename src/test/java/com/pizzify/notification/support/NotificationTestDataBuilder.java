@@ -107,9 +107,21 @@ public final class NotificationTestDataBuilder {
     }
 
     public Notification build() {
-        return Notification.reconstitute(
-            id, orderId, customerId, recipient, channel, event, content,
-            status, attemptCount, lastFailureReason, createdAt, updatedAt, lastAttemptAt);
+        return Notification.builder()
+            .id(id)
+            .orderId(orderId)
+            .customerId(customerId)
+            .recipient(recipient)
+            .channel(channel)
+            .event(event)
+            .content(content)
+            .status(status)
+            .attemptCount(attemptCount)
+            .lastFailureReason(lastFailureReason)
+            .createdAt(createdAt)
+            .updatedAt(updatedAt)
+            .lastAttemptAt(lastAttemptAt)
+            .build();
     }
 
     public NotificationResponse buildResponse() {

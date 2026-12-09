@@ -11,7 +11,7 @@ public final class TicketItem extends Entity<TicketItemId> {
     private final String productName;
     private final int quantity;
 
-    private TicketItem(final TicketItemId id, final UUID productId, final String productName, final int quantity) {
+    TicketItem(final TicketItemId id, final UUID productId, final String productName, final int quantity) {
         super(id);
         this.productId = productId;
         this.productName = productName;
@@ -26,10 +26,11 @@ public final class TicketItem extends Entity<TicketItemId> {
     }
 
     /**
-     * Reconstitui um item já persistido, sem validar.
+     * Ponto único de montagem da entidade, via {@link TicketItemBuilder}. O {@code build()} reconstitui
+     * um item já persistido, sem validar.
      */
-    public static TicketItem reconstitute(final TicketItemId id, final UUID productId, final String productName, final int quantity) {
-        return new TicketItem(id, productId, productName, quantity);
+    public static TicketItemBuilder builder() {
+        return new TicketItemBuilder();
     }
 
     /**

@@ -37,7 +37,7 @@ public final class Coupon extends AggregateRoot<CouponId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private Coupon(
+    Coupon(
         final CouponId id,
         final CouponCode code,
         final String description,
@@ -88,55 +88,33 @@ public final class Coupon extends AggregateRoot<CouponId> {
         final Money minimum = minimumOrderTotal == null ? null : Money.of(minimumOrderTotal);
         final Instant now = Instant.now();
 
-        final Coupon coupon = new Coupon(
-            CouponId.newId(),
-            code,
-            normalizeDescription(description),
-            discount,
-            window,
-            minimum,
-            usageLimit,
-            0,
-
-            true,
-            0L,
-            now,
-            now
-        );
+        final Coupon coupon = Coupon.builder()
+            .id(CouponId.newId())
+            .code(code)
+            .description(normalizeDescription(description))
+            .discount(discount)
+            .validityWindow(window)
+            .minimumOrderTotal(minimum)
+            .usageLimit(usageLimit)
+            .usageCount(0)
+            .active(true)
+            .version(0L)
+            .createdAt(now)
+            .updatedAt(now)
+            .build();
 
         coupon.validate(notification);
         throwIfInvalid(notification);
         return coupon;
     }
 
-    public static Coupon reconstitute(
-        final CouponId id,
-        final CouponCode code,
-        final String description,
-        final Discount discount,
-        final ValidityWindow validityWindow,
-        final Money minimumOrderTotal,
-        final Integer usageLimit,
-        final int usageCount,
-        final boolean active,
-        final long version,
-        final Instant createdAt,
-        final Instant updatedAt
-    ) {
-        return new Coupon(
-            id,
-            code,
-            description,
-            discount,
-            validityWindow,
-            minimumOrderTotal,
-            usageLimit,
-            usageCount,
-            active,
-            version,
-            createdAt,
-            updatedAt
-        );
+    /**
+     * Ponto único de montagem do agregado, via {@link CouponBuilder}. O {@code build()} reconstitui sem
+     * validar nem recalcular (confia nos dados); as fábricas de negócio ({@link #create}) montam por
+     * aqui e então validam.
+     */
+    public static CouponBuilder builder() {
+        return new CouponBuilder();
     }
 
     /**

@@ -39,7 +39,7 @@ public final class Notification extends AggregateRoot<NotificationId> {
     private Instant updatedAt;
     private Instant lastAttemptAt;
 
-    private Notification(
+    Notification(
         final NotificationId id,
         final UUID orderId,
         final UUID customerId,
@@ -85,21 +85,21 @@ public final class Notification extends AggregateRoot<NotificationId> {
         final String content
     ) {
         final Instant now = Instant.now();
-        final Notification notification = new Notification(
-            NotificationId.newId(),
-            orderId,
-            customerId,
-            recipient,
-            channel,
-            event,
-            content,
-            NotificationStatus.PENDING,
-            0,
-            null,
-            now,
-            now,
-            null
-        );
+        final Notification notification = Notification.builder()
+            .id(NotificationId.newId())
+            .orderId(orderId)
+            .customerId(customerId)
+            .recipient(recipient)
+            .channel(channel)
+            .event(event)
+            .content(content)
+            .status(NotificationStatus.PENDING)
+            .attemptCount(0)
+            .lastFailureReason(null)
+            .createdAt(now)
+            .updatedAt(now)
+            .lastAttemptAt(null)
+            .build();
 
         final com.pizzify.shared.domain.validation.handler.Notification handler =
             com.pizzify.shared.domain.validation.handler.Notification.create();
@@ -110,36 +110,13 @@ public final class Notification extends AggregateRoot<NotificationId> {
         return notification;
     }
 
-    public static Notification reconstitute(
-        final NotificationId id,
-        final UUID orderId,
-        final UUID customerId,
-        final Recipient recipient,
-        final NotificationChannel channel,
-        final NotificationEvent event,
-        final String content,
-        final NotificationStatus status,
-        final int attemptCount,
-        final String lastFailureReason,
-        final Instant createdAt,
-        final Instant updatedAt,
-        final Instant lastAttemptAt
-    ) {
-        return new Notification(
-            id,
-            orderId,
-            customerId,
-            recipient,
-            channel,
-            event,
-            content,
-            status,
-            attemptCount,
-            lastFailureReason,
-            createdAt,
-            updatedAt,
-            lastAttemptAt
-        );
+    /**
+     * Ponto único de montagem do agregado, via {@link NotificationBuilder}. O {@code build()} reconstitui
+     * sem validar nem recalcular (confia nos dados); a fábrica de negócio ({@link #create}) monta por aqui
+     * e então valida.
+     */
+    public static NotificationBuilder builder() {
+        return new NotificationBuilder();
     }
 
     /**
