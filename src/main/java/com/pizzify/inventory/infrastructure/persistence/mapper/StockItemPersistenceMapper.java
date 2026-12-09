@@ -10,16 +10,16 @@ import org.springframework.stereotype.Component;
 public class StockItemPersistenceMapper {
 
     public StockItem from(final StockItemJpaEntity entity) {
-        return StockItem.reconstitute(
-            StockItemId.of(entity.getId()),
-            entity.getName(),
-            entity.getUnitOfMeasure(),
-            Quantity.ofTrusted(entity.getCurrentQuantity()),
-            Quantity.ofTrusted(entity.getMinimumQuantity()),
-            entity.getStatus(),
-            entity.getCreatedAt(),
-            entity.getUpdatedAt()
-        );
+        return StockItem.builder()
+            .id(StockItemId.of(entity.getId()))
+            .name(entity.getName())
+            .unitOfMeasure(entity.getUnitOfMeasure())
+            .currentQuantity(Quantity.ofTrusted(entity.getCurrentQuantity()))
+            .minimumQuantity(Quantity.ofTrusted(entity.getMinimumQuantity()))
+            .status(entity.getStatus())
+            .createdAt(entity.getCreatedAt())
+            .updatedAt(entity.getUpdatedAt())
+            .build();
     }
 
     public void apply(final StockItem item, final StockItemJpaEntity entity) {

@@ -106,8 +106,20 @@ public final class CouponTestDataBuilder {
     }
 
     public Coupon build() {
-        return Coupon.reconstitute(id, code, description, discount, validityWindow, minimumOrderTotal,
-            usageLimit, usageCount, active, version, createdAt, updatedAt);
+        return Coupon.builder()
+            .id(id)
+            .code(code)
+            .description(description)
+            .discount(discount)
+            .validityWindow(validityWindow)
+            .minimumOrderTotal(minimumOrderTotal)
+            .usageLimit(usageLimit)
+            .usageCount(usageCount)
+            .active(active)
+            .version(version)
+            .createdAt(createdAt)
+            .updatedAt(updatedAt)
+            .build();
     }
 
     public CouponResponse buildResponse() {

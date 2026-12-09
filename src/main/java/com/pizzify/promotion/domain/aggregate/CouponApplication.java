@@ -17,7 +17,7 @@ public final class CouponApplication extends AggregateRoot<CouponApplicationId> 
     private final Money finalTotal;
     private final Instant appliedAt;
 
-    private CouponApplication(
+    CouponApplication(
         final CouponApplicationId id,
         final CouponId couponId,
         final UUID orderId,
@@ -52,35 +52,24 @@ public final class CouponApplication extends AggregateRoot<CouponApplicationId> 
         if (!finalTotal.equals(orderTotal.subtract(discountAmount))) {
             throw new IllegalArgumentException("finalTotal deve ser orderTotal − discountAmount");
         }
-        return new CouponApplication(
-            CouponApplicationId.newId(),
-            couponId,
-            orderId,
-            orderTotal,
-            discountAmount,
-            finalTotal,
-            appliedAt
-        );
+        return CouponApplication.builder()
+            .id(CouponApplicationId.newId())
+            .couponId(couponId)
+            .orderId(orderId)
+            .orderTotal(orderTotal)
+            .discountAmount(discountAmount)
+            .finalTotal(finalTotal)
+            .appliedAt(appliedAt)
+            .build();
     }
 
-    public static CouponApplication reconstitute(
-        final CouponApplicationId id,
-        final CouponId couponId,
-        final UUID orderId,
-        final Money orderTotal,
-        final Money discountAmount,
-        final Money finalTotal,
-        final Instant appliedAt
-    ) {
-        return new CouponApplication(
-            id,
-            couponId,
-            orderId,
-            orderTotal,
-            discountAmount,
-            finalTotal,
-            appliedAt
-        );
+    /**
+     * Ponto único de montagem do agregado, via {@link CouponApplicationBuilder}. O {@code build()}
+     * reconstitui uma aplicação já persistida, sem revalidar a invariante (confia nos dados). A
+     * fábrica de negócio ({@link #record}) monta por aqui depois de checar a invariante.
+     */
+    public static CouponApplicationBuilder builder() {
+        return new CouponApplicationBuilder();
     }
 
     @Override

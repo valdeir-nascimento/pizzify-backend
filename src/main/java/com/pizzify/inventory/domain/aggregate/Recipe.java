@@ -21,7 +21,7 @@ public final class Recipe extends AggregateRoot<RecipeId> {
     private final UUID productId;
     private List<RecipeItem> items;
 
-    private Recipe(final RecipeId id, final UUID productId, final List<RecipeItem> items) {
+    Recipe(final RecipeId id, final UUID productId, final List<RecipeItem> items) {
         super(id);
         this.productId = productId;
         this.items = items;
@@ -33,13 +33,21 @@ public final class Recipe extends AggregateRoot<RecipeId> {
      * @throws DomainException quando a ficha é inválida ({@code inventory.recipe.item.invalid}).
      */
     public static Recipe define(final UUID productId, final List<RecipeItem> items) {
-        final Recipe recipe = new Recipe(RecipeId.newId(), productId, items == null ? List.of() : List.copyOf(items));
+        final Recipe recipe = Recipe.builder()
+            .id(RecipeId.newId())
+            .productId(productId)
+            .items(items)
+            .build();
         validateOrThrow(recipe);
         return recipe;
     }
 
-    public static Recipe reconstitute(final RecipeId id, final UUID productId, final List<RecipeItem> items) {
-        return new Recipe(id, productId, items == null ? List.of() : List.copyOf(items));
+    /**
+     * Ponto único de montagem do agregado. O {@link #build()} reconstitui sem validar (confia nos dados),
+     * aplicando a cópia defensiva null-safe dos itens; as fábricas de negócio ({@link #define}) montam por aqui.
+     */
+    public static RecipeBuilder builder() {
+        return new RecipeBuilder();
     }
 
     /**

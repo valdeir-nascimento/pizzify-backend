@@ -29,7 +29,7 @@ public final class Customer extends AggregateRoot<CustomerId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private Customer(
+    Customer(
         final CustomerId id,
         final String name,
         final Email email,
@@ -69,33 +69,29 @@ public final class Customer extends AggregateRoot<CustomerId> {
 
         final Instant now = Instant.now();
 
-        final Customer customer = new Customer(
-            CustomerId.newId(),
-            trimmed(name),
-            email,
-            phone,
-            CustomerStatus.ACTIVE,
-            addresses,
-            now,
-            now
-        );
+        final Customer customer = Customer.builder()
+            .id(CustomerId.newId())
+            .name(trimmed(name))
+            .email(email)
+            .phone(phone)
+            .status(CustomerStatus.ACTIVE)
+            .addresses(addresses)
+            .createdAt(now)
+            .updatedAt(now)
+            .build();
 
         customer.validate(notification);
         throwIfInvalid(notification);
         return customer;
     }
 
-    public static Customer reconstitute(
-        final CustomerId id,
-        final String name,
-        final Email email,
-        final Phone phone,
-        final CustomerStatus status,
-        final List<DeliveryAddress> addresses,
-        final Instant createdAt,
-        final Instant updatedAt
-    ) {
-        return new Customer(id, name, email, phone, status, new ArrayList<>(addresses), createdAt, updatedAt);
+    /**
+     * Ponto único de montagem do agregado. O {@link CustomerBuilder#build()} reconstitui sem validar
+     * (confia nos dados) e guarda uma cópia mutável da coleção de endereços; as fábricas de negócio
+     * ({@link #create}) montam por aqui e então validam.
+     */
+    public static CustomerBuilder builder() {
+        return new CustomerBuilder();
     }
 
     /**

@@ -115,9 +115,19 @@ public final class PaymentTestDataBuilder {
     }
 
     public Payment build() {
-        return Payment.reconstitute(
-            id, orderId, amount, method, status, failureReason, refundReason,
-            registeredAt, paidAt, failedAt, refundedAt);
+        return Payment.builder()
+            .id(id)
+            .orderId(orderId)
+            .amount(amount)
+            .method(method)
+            .status(status)
+            .failureReason(failureReason)
+            .refundReason(refundReason)
+            .registeredAt(registeredAt)
+            .paidAt(paidAt)
+            .failedAt(failedAt)
+            .refundedAt(refundedAt)
+            .build();
     }
 
     public PaymentResponse buildResponse() {

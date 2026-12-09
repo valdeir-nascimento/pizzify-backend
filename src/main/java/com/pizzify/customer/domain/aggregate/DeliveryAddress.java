@@ -25,7 +25,7 @@ public final class DeliveryAddress extends Entity<AddressId> {
      */
     private boolean isDefault;
 
-    private DeliveryAddress(
+    DeliveryAddress(
         final AddressId id,
         final String street,
         final String number,
@@ -67,18 +67,12 @@ public final class DeliveryAddress extends Entity<AddressId> {
         return validated(id, data, isDefault);
     }
 
-    public static DeliveryAddress reconstitute(
-        final AddressId id,
-        final String street,
-        final String number,
-        final String complement,
-        final String district,
-        final String city,
-        final String state,
-        final String zipCode,
-        final boolean isDefault
-    ) {
-        return new DeliveryAddress(id, street, number, complement, district, city, state, zipCode, isDefault);
+    /**
+     * Ponto único de montagem da entidade. O {@link DeliveryAddressBuilder#build()} reconstitui um
+     * endereço já persistido, sem validar nem normalizar (confia nos dados).
+     */
+    public static DeliveryAddressBuilder builder() {
+        return new DeliveryAddressBuilder();
     }
 
     @Override
@@ -95,17 +89,17 @@ public final class DeliveryAddress extends Entity<AddressId> {
     }
 
     private static DeliveryAddress validated(final AddressId id, final DeliveryAddressData data, final boolean isDefault) {
-        final DeliveryAddress address = new DeliveryAddress(
-            id,
-            blankToNull(data.street()),
-            blankToNull(data.number()),
-            blankToNull(data.complement()),
-            blankToNull(data.district()),
-            blankToNull(data.city()),
-            upperOrNull(data.state()),
-            blankToNull(data.zipCode()),
-            isDefault
-        );
+        final DeliveryAddress address = DeliveryAddress.builder()
+            .id(id)
+            .street(blankToNull(data.street()))
+            .number(blankToNull(data.number()))
+            .complement(blankToNull(data.complement()))
+            .district(blankToNull(data.district()))
+            .city(blankToNull(data.city()))
+            .state(upperOrNull(data.state()))
+            .zipCode(blankToNull(data.zipCode()))
+            .isDefault(isDefault)
+            .build();
 
         final Notification notification = Notification.create();
         address.validate(notification);

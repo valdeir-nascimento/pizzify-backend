@@ -29,18 +29,19 @@ public class OrderPersistenceMapper {
             entity.getAddrCity(),
             entity.getAddrState(),
             entity.getAddrZipCode());
-        return Order.reconstitute(
-            OrderId.of(entity.getId()),
-            entity.getCustomerId(),
-            entity.getCustomerName(),
-            entity.getCustomerPhone(),
-            entity.getDeliveryType(),
-            address,
-            items,
-            Money.ofTrusted(entity.getTotal()),
-            entity.getStatus(),
-            entity.getCreatedAt(),
-            entity.getUpdatedAt());
+        return Order.builder()
+            .id(OrderId.of(entity.getId()))
+            .customerId(entity.getCustomerId())
+            .customerName(entity.getCustomerName())
+            .customerPhone(entity.getCustomerPhone())
+            .deliveryType(entity.getDeliveryType())
+            .deliveryAddress(address)
+            .items(items)
+            .total(Money.ofTrusted(entity.getTotal()))
+            .status(entity.getStatus())
+            .createdAt(entity.getCreatedAt())
+            .updatedAt(entity.getUpdatedAt())
+            .build();
     }
 
     public OrderJpaEntity from(final Order order) {
@@ -117,12 +118,13 @@ public class OrderPersistenceMapper {
     }
 
     private OrderItem toDomainItem(final OrderItemJpaEntity entity) {
-        return OrderItem.reconstitute(
-            OrderItemId.of(entity.getId()),
-            entity.getProductId(),
-            entity.getProductName(),
-            Money.ofTrusted(entity.getUnitPrice()),
-            entity.getQuantity(),
-            Money.ofTrusted(entity.getSubtotal()));
+        return OrderItem.builder()
+            .id(OrderItemId.of(entity.getId()))
+            .productId(entity.getProductId())
+            .productName(entity.getProductName())
+            .unitPrice(Money.ofTrusted(entity.getUnitPrice()))
+            .quantity(entity.getQuantity())
+            .subtotal(Money.ofTrusted(entity.getSubtotal()))
+            .build();
     }
 }

@@ -18,7 +18,7 @@ public final class OrderConsumption extends AggregateRoot<OrderConsumptionId> {
     private final List<ConsumptionLine> lines;
     private final Instant consumedAt;
 
-    private OrderConsumption(
+    OrderConsumption(
         final OrderConsumptionId id,
         final UUID orderId,
         final List<ConsumptionLine> lines,
@@ -31,21 +31,20 @@ public final class OrderConsumption extends AggregateRoot<OrderConsumptionId> {
     }
 
     public static OrderConsumption of(final UUID orderId, final List<ConsumptionLine> lines) {
-        return new OrderConsumption(
-            OrderConsumptionId.newId(),
-            orderId, lines == null ? List.of() : List.copyOf(lines),
-            Instant.now()
-        );
+        return OrderConsumption.builder()
+            .id(OrderConsumptionId.newId())
+            .orderId(orderId)
+            .lines(lines)
+            .consumedAt(Instant.now())
+            .build();
     }
 
-    public static OrderConsumption reconstitute(
-        final OrderConsumptionId id, final UUID orderId, final List<ConsumptionLine> lines, final Instant consumedAt) {
-        return new OrderConsumption(
-            id,
-            orderId,
-            lines == null ? List.of() : List.copyOf(lines),
-            consumedAt
-        );
+    /**
+     * Ponto único de montagem do agregado. O {@link #build()} reconstitui sem validar (confia nos dados),
+     * aplicando a cópia defensiva null-safe das linhas; as fábricas de negócio ({@link #of}) montam por aqui.
+     */
+    public static OrderConsumptionBuilder builder() {
+        return new OrderConsumptionBuilder();
     }
 
     @Override

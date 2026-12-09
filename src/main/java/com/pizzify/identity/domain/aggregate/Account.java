@@ -35,7 +35,7 @@ public final class Account extends AggregateRoot<AccountId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private Account(
+    Account(
         final AccountId id,
         final LoginIdentifier loginIdentifier,
         final PasswordCredential credential,
@@ -74,7 +74,15 @@ public final class Account extends AggregateRoot<AccountId> {
 
     private static Account create(final AccountId id, final LoginIdentifier login, final PasswordCredential credential, final Set<Role> roles) {
         final Instant now = Instant.now();
-        final Account account = new Account(id, login, credential, roles, AccountStatus.ACTIVE, now, now);
+        final Account account = Account.builder()
+            .id(id)
+            .loginIdentifier(login)
+            .credential(credential)
+            .roles(roles)
+            .status(AccountStatus.ACTIVE)
+            .createdAt(now)
+            .updatedAt(now)
+            .build();
         final Notification notification = Notification.create();
         account.validate(notification);
         if (notification.hasErrors()) {
@@ -83,16 +91,13 @@ public final class Account extends AggregateRoot<AccountId> {
         return account;
     }
 
-    public static Account reconstitute(
-        final AccountId id,
-        final LoginIdentifier loginIdentifier,
-        final PasswordCredential credential,
-        final Set<Role> roles,
-        final AccountStatus status,
-        final Instant createdAt,
-        final Instant updatedAt
-    ) {
-        return new Account(id, loginIdentifier, credential, roles, status, createdAt, updatedAt);
+    /**
+     * Ponto único de montagem do agregado. O {@link #build()} reconstitui sem validar nem recalcular
+     * (confia nos dados); as fábricas de negócio ({@link #register}/{@link #provision}) montam por aqui e
+     * então validam.
+     */
+    public static AccountBuilder builder() {
+        return new AccountBuilder();
     }
 
     /**

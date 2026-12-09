@@ -35,7 +35,7 @@ public final class StockItem extends AggregateRoot<StockItemId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private StockItem(
+    StockItem(
         final StockItemId id,
         final String name,
         final UnitOfMeasure unitOfMeasure,
@@ -70,33 +70,28 @@ public final class StockItem extends AggregateRoot<StockItemId> {
         final Quantity minimum = notification.validate(() -> minimumFrom(rawMinimum));
         final Instant now = Instant.now();
 
-        final StockItem item = new StockItem(
-            StockItemId.newId(),
-            trimmed(name),
-            unitOfMeasure,
-            Quantity.ZERO,
-            minimum,
-            StockItemStatus.ACTIVE,
-            now,
-            now
-        );
+        final StockItem item = StockItem.builder()
+            .id(StockItemId.newId())
+            .name(trimmed(name))
+            .unitOfMeasure(unitOfMeasure)
+            .currentQuantity(Quantity.ZERO)
+            .minimumQuantity(minimum)
+            .status(StockItemStatus.ACTIVE)
+            .createdAt(now)
+            .updatedAt(now)
+            .build();
 
         item.validate(notification);
         throwIfInvalid(notification);
         return item;
     }
 
-    public static StockItem reconstitute(
-        final StockItemId id,
-        final String name,
-        final UnitOfMeasure unitOfMeasure,
-        final Quantity currentQuantity,
-        final Quantity minimumQuantity,
-        final StockItemStatus status,
-        final Instant createdAt,
-        final Instant updatedAt
-    ) {
-        return new StockItem(id, name, unitOfMeasure, currentQuantity, minimumQuantity, status, createdAt, updatedAt);
+    /**
+     * Ponto único de montagem do agregado. O {@link #build()} reconstitui sem validar (confia nos dados); as
+     * fábricas de negócio ({@link #create}) montam por aqui e então validam.
+     */
+    public static StockItemBuilder builder() {
+        return new StockItemBuilder();
     }
 
     /**

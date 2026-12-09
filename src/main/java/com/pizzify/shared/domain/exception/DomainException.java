@@ -4,12 +4,6 @@ import com.pizzify.shared.domain.validation.ErrorMessage;
 
 import java.util.List;
 
-/**
- * Recusa de domínio: viola uma invariante ou regra de negócio, carregando as violações.
- *
- * <p>O domínio nunca usa Result: lança esta exceção, e a camada de aplicação a traduz para um
- * Failure no próprio limite dela.
- */
 public class DomainException extends NoStacktraceException {
 
     protected final transient List<ErrorMessage> errors;

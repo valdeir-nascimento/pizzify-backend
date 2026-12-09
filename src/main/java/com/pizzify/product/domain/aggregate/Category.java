@@ -24,7 +24,7 @@ public final class Category extends AggregateRoot<CategoryId> {
     private final Instant createdAt;
     private Instant updatedAt;
 
-    private Category(
+    Category(
         final CategoryId id,
         final String name,
         final CategoryStatus status,
@@ -46,20 +46,25 @@ public final class Category extends AggregateRoot<CategoryId> {
     public static Category create(final String name) {
         final Notification notification = Notification.create();
         final Instant now = Instant.now();
-        final Category category = new Category(CategoryId.newId(), trimmed(name), CategoryStatus.ACTIVE, now, now);
+        final Category category = Category.builder()
+            .id(CategoryId.newId())
+            .name(trimmed(name))
+            .status(CategoryStatus.ACTIVE)
+            .createdAt(now)
+            .updatedAt(now)
+            .build();
         category.validate(notification);
         throwIfInvalid(notification);
         return category;
     }
 
-    public static Category reconstitute(
-        final CategoryId id,
-        final String name,
-        final CategoryStatus status,
-        final Instant createdAt,
-        final Instant updatedAt
-    ) {
-        return new Category(id, name, status, createdAt, updatedAt);
+    /**
+     * Ponto único de montagem do agregado, via {@link CategoryBuilder}. O {@code build()} reconstitui
+     * sem validar (confia nos dados); as fábricas de negócio ({@link #create}) montam por aqui e então
+     * validam.
+     */
+    public static CategoryBuilder builder() {
+        return new CategoryBuilder();
     }
 
     /**

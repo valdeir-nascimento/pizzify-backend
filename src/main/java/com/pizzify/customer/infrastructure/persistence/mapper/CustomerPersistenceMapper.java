@@ -19,16 +19,16 @@ public class CustomerPersistenceMapper {
         List<DeliveryAddress> addresses = entity.getAddresses().stream()
             .map(this::toDomainAddress)
             .toList();
-        return Customer.reconstitute(
-            CustomerId.of(entity.getId()),
-            entity.getName(),
-            Email.ofTrusted(entity.getEmail()),
-            Phone.ofTrusted(entity.getPhone()),
-            entity.getStatus(),
-            addresses,
-            entity.getCreatedAt(),
-            entity.getUpdatedAt()
-        );
+        return Customer.builder()
+            .id(CustomerId.of(entity.getId()))
+            .name(entity.getName())
+            .email(Email.ofTrusted(entity.getEmail()))
+            .phone(Phone.ofTrusted(entity.getPhone()))
+            .status(entity.getStatus())
+            .addresses(addresses)
+            .createdAt(entity.getCreatedAt())
+            .updatedAt(entity.getUpdatedAt())
+            .build();
     }
 
     public CustomerJpaEntity from(Customer customer) {
@@ -85,16 +85,16 @@ public class CustomerPersistenceMapper {
     }
 
     private DeliveryAddress toDomainAddress(DeliveryAddressJpaEntity entity) {
-        return DeliveryAddress.reconstitute(
-            AddressId.of(entity.getId()),
-            entity.getStreet(),
-            entity.getNumber(),
-            entity.getComplement(),
-            entity.getDistrict(),
-            entity.getCity(),
-            entity.getState(),
-            entity.getZipCode(),
-            entity.getIsDefault()
-        );
+        return DeliveryAddress.builder()
+            .id(AddressId.of(entity.getId()))
+            .street(entity.getStreet())
+            .number(entity.getNumber())
+            .complement(entity.getComplement())
+            .district(entity.getDistrict())
+            .city(entity.getCity())
+            .state(entity.getState())
+            .zipCode(entity.getZipCode())
+            .isDefault(entity.getIsDefault())
+            .build();
     }
 }

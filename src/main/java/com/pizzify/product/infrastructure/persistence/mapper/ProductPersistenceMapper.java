@@ -11,16 +11,16 @@ import org.springframework.stereotype.Component;
 public class ProductPersistenceMapper {
 
     public Product from(final ProductJpaEntity entity) {
-        return Product.reconstitute(
-            ProductId.of(entity.getId()),
-            entity.getName(),
-            entity.getDescription(),
-            CategoryId.of(entity.getCategoryId()),
-            Price.ofTrusted(entity.getPrice()),
-            entity.getAvailability(),
-            entity.getCreatedAt(),
-            entity.getUpdatedAt()
-        );
+        return Product.builder()
+            .id(ProductId.of(entity.getId()))
+            .name(entity.getName())
+            .description(entity.getDescription())
+            .categoryId(CategoryId.of(entity.getCategoryId()))
+            .price(Price.ofTrusted(entity.getPrice()))
+            .availability(entity.getAvailability())
+            .createdAt(entity.getCreatedAt())
+            .updatedAt(entity.getUpdatedAt())
+            .build();
     }
 
     public void apply(final Product product, final ProductJpaEntity entity) {

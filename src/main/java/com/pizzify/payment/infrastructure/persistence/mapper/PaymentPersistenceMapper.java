@@ -10,19 +10,19 @@ import org.springframework.stereotype.Component;
 public class PaymentPersistenceMapper {
 
     public Payment toDomain(final PaymentJpaEntity entity) {
-        return Payment.reconstitute(
-            PaymentId.of(entity.getId()),
-            entity.getOrderId(),
-            Money.ofTrusted(entity.getAmount()),
-            entity.getMethod(),
-            entity.getStatus(),
-            entity.getFailureReason(),
-            entity.getRefundReason(),
-            entity.getRegisteredAt(),
-            entity.getPaidAt(),
-            entity.getFailedAt(),
-            entity.getRefundedAt()
-        );
+        return Payment.builder()
+            .id(PaymentId.of(entity.getId()))
+            .orderId(entity.getOrderId())
+            .amount(Money.ofTrusted(entity.getAmount()))
+            .method(entity.getMethod())
+            .status(entity.getStatus())
+            .failureReason(entity.getFailureReason())
+            .refundReason(entity.getRefundReason())
+            .registeredAt(entity.getRegisteredAt())
+            .paidAt(entity.getPaidAt())
+            .failedAt(entity.getFailedAt())
+            .refundedAt(entity.getRefundedAt())
+            .build();
     }
 
     public PaymentJpaEntity from(final Payment payment) {

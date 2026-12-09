@@ -22,15 +22,16 @@ public class KitchenTicketPersistenceMapper {
         final List<TicketItem> items = entity.getItems().stream()
             .map(this::toDomainItem)
             .toList();
-        return KitchenTicket.reconstitute(
-            KitchenTicketId.of(entity.getId()),
-            entity.getOrderId(),
-            items,
-            entity.getStatus(),
-            entity.getOpenedAt(),
-            entity.getStartedAt(),
-            entity.getReadyAt(),
-            entity.getCancelledAt());
+        return KitchenTicket.builder()
+            .id(KitchenTicketId.of(entity.getId()))
+            .orderId(entity.getOrderId())
+            .items(items)
+            .status(entity.getStatus())
+            .openedAt(entity.getOpenedAt())
+            .startedAt(entity.getStartedAt())
+            .readyAt(entity.getReadyAt())
+            .cancelledAt(entity.getCancelledAt())
+            .build();
     }
 
     public KitchenTicketJpaEntity from(final KitchenTicket ticket) {
@@ -82,10 +83,11 @@ public class KitchenTicketPersistenceMapper {
     }
 
     private TicketItem toDomainItem(final TicketItemJpaEntity entity) {
-        return TicketItem.reconstitute(
-            TicketItemId.of(entity.getId()),
-            entity.getProductId(),
-            entity.getProductName(),
-            entity.getQuantity());
+        return TicketItem.builder()
+            .id(TicketItemId.of(entity.getId()))
+            .productId(entity.getProductId())
+            .productName(entity.getProductName())
+            .quantity(entity.getQuantity())
+            .build();
     }
 }

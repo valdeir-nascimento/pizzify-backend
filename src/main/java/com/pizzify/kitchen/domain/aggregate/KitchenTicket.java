@@ -23,7 +23,7 @@ public final class KitchenTicket extends AggregateRoot<KitchenTicketId> {
     private Instant readyAt;
     private Instant cancelledAt;
 
-    private KitchenTicket(
+    KitchenTicket(
         final KitchenTicketId id,
         final UUID orderId,
         final List<TicketItem> items,
@@ -57,16 +57,16 @@ public final class KitchenTicket extends AggregateRoot<KitchenTicketId> {
             .map(draft -> TicketItem.of(draft.productId(), draft.productName(), draft.quantity()))
             .toList();
 
-        final KitchenTicket ticket = new KitchenTicket(
-            KitchenTicketId.newId(),
-            orderId,
-            items,
-            ProductionStatus.QUEUED,
-            Instant.now(),
-            null,
-            null,
-            null
-        );
+        final KitchenTicket ticket = KitchenTicket.builder()
+            .id(KitchenTicketId.newId())
+            .orderId(orderId)
+            .items(items)
+            .status(ProductionStatus.QUEUED)
+            .openedAt(Instant.now())
+            .startedAt(null)
+            .readyAt(null)
+            .cancelledAt(null)
+            .build();
 
         final Notification notification = Notification.create();
         ticket.validate(notification);
@@ -76,26 +76,13 @@ public final class KitchenTicket extends AggregateRoot<KitchenTicketId> {
         return ticket;
     }
 
-    public static KitchenTicket reconstitute(
-        final KitchenTicketId id,
-        final UUID orderId,
-        final List<TicketItem> items,
-        final ProductionStatus status,
-        final Instant openedAt,
-        final Instant startedAt,
-        final Instant readyAt,
-        final Instant cancelledAt
-    ) {
-        return new KitchenTicket(
-            id,
-            orderId,
-            Collections.unmodifiableList(new ArrayList<>(items)),
-            status,
-            openedAt,
-            startedAt,
-            readyAt,
-            cancelledAt
-        );
+    /**
+     * Ponto único de montagem do agregado, via {@link KitchenTicketBuilder}. O {@code build()}
+     * reconstitui sem validar (confia nos dados); as fábricas de negócio ({@link #open}) montam por
+     * aqui e então validam.
+     */
+    public static KitchenTicketBuilder builder() {
+        return new KitchenTicketBuilder();
     }
 
     /**

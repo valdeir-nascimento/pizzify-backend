@@ -64,7 +64,13 @@ public final class CategoryTestDataBuilder {
      * Reconstitui um agregado existente, como viria do repositório.
      */
     public Category build() {
-        return Category.reconstitute(id, name, status, createdAt, updatedAt);
+        return Category.builder()
+            .id(id)
+            .name(name)
+            .status(status)
+            .createdAt(createdAt)
+            .updatedAt(updatedAt)
+            .build();
     }
 
     /**

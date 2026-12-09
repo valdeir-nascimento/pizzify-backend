@@ -19,7 +19,11 @@ public class RecipePersistenceMapper {
         final List<RecipeItem> items = entity.getItems().stream()
             .map(it -> RecipeItem.of(StockItemId.of(it.getStockItemId()), Quantity.ofTrusted(it.getQuantityPerUnit())))
             .toList();
-        return Recipe.reconstitute(RecipeId.of(entity.getId()), entity.getProductId(), items);
+        return Recipe.builder()
+            .id(RecipeId.of(entity.getId()))
+            .productId(entity.getProductId())
+            .items(items)
+            .build();
     }
 
     public void apply(final Recipe recipe, final RecipeJpaEntity entity) {

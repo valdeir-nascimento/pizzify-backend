@@ -23,18 +23,19 @@ public class DeliveryPersistenceMapper {
             entity.getCustomerName(),
             entity.getCustomerPhone());
 
-        return Delivery.reconstitute(
-            DeliveryId.of(entity.getId()),
-            entity.getOrderId(),
-            address,
-            contact,
-            entity.getCourierId(),
-            entity.getStatus(),
-            entity.getFailureReason(),
-            entity.getOpenedAt(),
-            entity.getDispatchedAt(),
-            entity.getDeliveredAt(),
-            entity.getFailedAt());
+        return Delivery.builder()
+            .id(DeliveryId.of(entity.getId()))
+            .orderId(entity.getOrderId())
+            .address(address)
+            .contact(contact)
+            .courierId(entity.getCourierId())
+            .status(entity.getStatus())
+            .failureReason(entity.getFailureReason())
+            .openedAt(entity.getOpenedAt())
+            .dispatchedAt(entity.getDispatchedAt())
+            .deliveredAt(entity.getDeliveredAt())
+            .failedAt(entity.getFailedAt())
+            .build();
     }
 
     public DeliveryJpaEntity from(final Delivery delivery) {

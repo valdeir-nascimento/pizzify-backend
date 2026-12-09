@@ -14,7 +14,7 @@ public final class OrderItem extends Entity<OrderItemId> {
     private final int quantity;
     private final Money subtotal;
 
-    private OrderItem(
+    OrderItem(
         final OrderItemId id,
         final UUID productId,
         final String productName,
@@ -38,17 +38,11 @@ public final class OrderItem extends Entity<OrderItemId> {
     }
 
     /**
-     * Reconstitui um item já persistido, sem recalcular nem validar.
+     * Ponto único de montagem da entidade, via {@link OrderItemBuilder}. O {@code build()} reconstitui
+     * um item já persistido, sem recalcular nem validar. Obtido via {@link #builder()}.
      */
-    public static OrderItem reconstitute(
-        final OrderItemId id,
-        final UUID productId,
-        final String productName,
-        final Money unitPrice,
-        final int quantity,
-        final Money subtotal
-    ) {
-        return new OrderItem(id, productId, productName, unitPrice, quantity, subtotal);
+    public static OrderItemBuilder builder() {
+        return new OrderItemBuilder();
     }
 
     /**

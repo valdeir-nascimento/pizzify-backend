@@ -9,12 +9,12 @@ import org.springframework.stereotype.Component;
 public class CourierPersistenceMapper {
 
     public Courier from(final CourierJpaEntity entity) {
-        return Courier.reconstitute(
-            CourierId.of(entity.getId()),
-            entity.getName(),
-            entity.getPhone(),
-            entity.isActive()
-        );
+        return Courier.builder()
+            .id(CourierId.of(entity.getId()))
+            .name(entity.getName())
+            .phone(entity.getPhone())
+            .active(entity.isActive())
+            .build();
     }
 
     public CourierJpaEntity from(final Courier courier) {

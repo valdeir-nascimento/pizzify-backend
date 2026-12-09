@@ -11,16 +11,16 @@ import org.springframework.stereotype.Component;
 public class StockMovementPersistenceMapper {
 
     public StockMovement from(final StockMovementJpaEntity entity) {
-        return StockMovement.reconstitute(
-            StockMovementId.of(entity.getId()),
-            StockItemId.of(entity.getStockItemId()),
-            entity.getType(),
-            Quantity.ofTrusted(entity.getQuantity()),
-            entity.getReason(),
-            entity.getOrderId(),
-            entity.getProductId(),
-            entity.getOccurredAt()
-        );
+        return StockMovement.builder()
+            .id(StockMovementId.of(entity.getId()))
+            .stockItemId(StockItemId.of(entity.getStockItemId()))
+            .type(entity.getType())
+            .quantity(Quantity.ofTrusted(entity.getQuantity()))
+            .reason(entity.getReason())
+            .orderId(entity.getOrderId())
+            .productId(entity.getProductId())
+            .occurredAt(entity.getOccurredAt())
+            .build();
     }
 
     public void apply(final StockMovement movement, final StockMovementJpaEntity entity) {

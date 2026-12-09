@@ -86,6 +86,14 @@ public final class AccountTestDataBuilder {
     }
 
     public Account build() {
-        return Account.reconstitute(id, loginIdentifier, credential, roles, status, createdAt, updatedAt);
+        return Account.builder()
+            .id(id)
+            .loginIdentifier(loginIdentifier)
+            .credential(credential)
+            .roles(roles)
+            .status(status)
+            .createdAt(createdAt)
+            .updatedAt(updatedAt)
+            .build();
     }
 }

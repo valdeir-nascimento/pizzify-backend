@@ -51,13 +51,14 @@ public final class OrderTestDataBuilder {
     }
 
     private static OrderItem defaultItem() {
-        return OrderItem.reconstitute(
-            OrderItemId.newId(),
-            UUID.randomUUID(),
-            "Margherita",
-            Money.ofTrusted(new BigDecimal("39.90")),
-            2,
-            Money.ofTrusted(new BigDecimal("79.80")));
+        return OrderItem.builder()
+            .id(OrderItemId.newId())
+            .productId(UUID.randomUUID())
+            .productName("Margherita")
+            .unitPrice(Money.ofTrusted(new BigDecimal("39.90")))
+            .quantity(2)
+            .subtotal(Money.ofTrusted(new BigDecimal("79.80")))
+            .build();
     }
 
     public OrderTestDataBuilder withId(final OrderId id) {
@@ -96,9 +97,19 @@ public final class OrderTestDataBuilder {
         final Money total = items.stream()
             .map(OrderItem::getSubtotal)
             .reduce(Money.zero(), Money::add);
-        return Order.reconstitute(
-            id, customerId, customerName, customerPhone, deliveryType, deliveryAddress,
-            items, total, status, createdAt, updatedAt);
+        return Order.builder()
+            .id(id)
+            .customerId(customerId)
+            .customerName(customerName)
+            .customerPhone(customerPhone)
+            .deliveryType(deliveryType)
+            .deliveryAddress(deliveryAddress)
+            .items(items)
+            .total(total)
+            .status(status)
+            .createdAt(createdAt)
+            .updatedAt(updatedAt)
+            .build();
     }
 
     public OrderResponse buildResponse() {
