@@ -73,7 +73,7 @@ class DeliveryControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"orderId\":\"%s\"}".formatted(UUID.randomUUID())))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(DeliveryErrorCodes.DELIVERY_ALREADY_EXISTS.code()));
+            .andExpect(jsonPath("$.type").value("/problems/delivery/already-exists"));
     }
 
     @Test
@@ -107,7 +107,7 @@ class DeliveryControllerTest {
 
         mockMvc.perform(get("/api/v1/deliveries/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(DeliveryErrorCodes.DELIVERY_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/delivery/not-found"));
     }
 
     @Test
@@ -167,7 +167,7 @@ class DeliveryControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"courierId\":\"%s\"}".formatted(UUID.randomUUID())))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(DeliveryErrorCodes.DELIVERY_TRANSITION_INVALID.code()));
+            .andExpect(jsonPath("$.type").value("/problems/delivery/transition-invalid"));
     }
 
     @Test

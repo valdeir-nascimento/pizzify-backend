@@ -1,0 +1,31 @@
+meta {
+  name: Registrar cliente (sucesso)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "loginIdentifier": "{{customerLogin}}",
+    "password": "{{customerPassword}}"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  Autorregistro de cliente (feature 013). Roda uma única vez por banco: uma segunda
+  execução cai em conflito (ver "Registrar cliente duplicado").
+}

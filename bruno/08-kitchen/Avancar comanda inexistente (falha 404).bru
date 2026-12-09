@@ -1,0 +1,23 @@
+meta {
+  name: Avancar comanda inexistente (falha 404)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/kitchen/tickets/00000000-0000-0000-0000-000000000000/start
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Cenário de falha: avançar uma comanda cujo id não existe devolve 404 Not Found
+  (kitchen.ticket.not_found).
+}

@@ -1,0 +1,37 @@
+meta {
+  name: Provisionar com login duplicado (falha 409)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/accounts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "loginIdentifier": "atendente.bruno@pizzify.com",
+    "password": "atendente12345",
+    "roles": ["ATTENDANT"]
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Cenario de falha: reprovisionar o login ja existente (criado no primeiro cenario)
+  viola a unicidade e devolve 409 identity.login_identifier.duplicate. Rode apos o
+  provisionamento (sucesso).
+}

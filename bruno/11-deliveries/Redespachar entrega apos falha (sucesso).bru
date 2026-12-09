@@ -1,0 +1,35 @@
+meta {
+  name: Redespachar entrega apos falha (sucesso)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/deliveries/{{deliveryId}}/dispatch
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "courierId": "{{courierId}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq EN_ROUTE
+}
+
+docs {
+  Reespacho (retentativa): leva a entrega de FAILED de volta a EN_ROUTE,
+  reatribuindo um entregador ativo.
+}

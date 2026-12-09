@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/kitchen/tickets")
@@ -30,7 +31,7 @@ public class KitchenController {
     private final KitchenFacade kitchenFacade;
 
     @PostMapping
-    public ResponseEntity<Object> open(@RequestBody OpenKitchenTicketRequest request) {
+    public ResponseEntity<Object> open(@Valid @RequestBody OpenKitchenTicketRequest request) {
         return ResponseFactory.created(kitchenFacade.open(request.from()));
     }
 

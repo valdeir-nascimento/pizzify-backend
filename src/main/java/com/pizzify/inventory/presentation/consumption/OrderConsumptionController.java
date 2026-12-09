@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/order-consumptions")
@@ -23,7 +24,7 @@ public class OrderConsumptionController {
     private final OrderConsumptionFacade orderConsumptionFacade;
 
     @PostMapping
-    public ResponseEntity<Object> register(@RequestBody RegisterConsumptionRequest request) {
+    public ResponseEntity<Object> register(@Valid @RequestBody RegisterConsumptionRequest request) {
         return ResponseFactory.created(orderConsumptionFacade.registerOrderConsumption(request.toCommand()));
     }
 

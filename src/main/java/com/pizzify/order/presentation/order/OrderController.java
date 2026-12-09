@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/orders")
@@ -22,7 +23,7 @@ public class OrderController {
     private final OrderFacade orderFacade;
 
     @PostMapping
-    public ResponseEntity<Object> place(@RequestBody PlaceOrderRequest request) {
+    public ResponseEntity<Object> place(@Valid @RequestBody PlaceOrderRequest request) {
         return ResponseFactory.created(orderFacade.place(request.from()));
     }
 

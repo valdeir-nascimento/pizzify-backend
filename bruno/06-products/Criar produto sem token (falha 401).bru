@@ -1,0 +1,32 @@
+meta {
+  name: Criar produto sem token (falha 401)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/products
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Pizza Sem Token",
+    "description": "Requisicao sem Authorization",
+    "categoryId": "{{categoryId}}",
+    "price": 49.90
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Sem header Authorization a API retorna 401.
+}

@@ -80,7 +80,7 @@ class AccountControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(provisionBody("dup@pizzify.com", "secret123", "MANAGER")))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(IdentityErrorCodes.LOGIN_IDENTIFIER_DUPLICATE.code()));
+            .andExpect(jsonPath("$.type").value("/problems/identity/loginIdentifier-duplicate"));
     }
 
     @Test
@@ -116,7 +116,7 @@ class AccountControllerTest {
 
         mockMvc.perform(get("/api/v1/accounts/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(IdentityErrorCodes.ACCOUNT_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/identity/account-notFound"));
     }
 
     @Test

@@ -1,0 +1,35 @@
+meta {
+  name: Registrar com customerToken (falha 403)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/payments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "method": "PIX"
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Cenário de falha: payments exige papel ATTENDANT/MANAGER/ADMIN. Com o token de
+  cliente ({{customerToken}}) a API devolve 403 Forbidden.
+}

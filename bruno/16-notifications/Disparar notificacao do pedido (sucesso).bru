@@ -1,0 +1,48 @@
+meta {
+  name: Disparar notificacao do pedido (sucesso)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/notifications
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "event": "ORDER_CONFIRMED",
+    "channel": "EMAIL"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.id) {
+    bru.setEnvVar("notificationId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isTruthy
+  res.body.channel: eq EMAIL
+  res.body.event: eq ORDER_CONFIRMED
+  res.body.status: eq SENT
+}
+
+docs {
+  Dispara sob demanda o aviso do evento ORDER_CONFIRMED por EMAIL para o pedido
+  {{orderId}} (pasta 07). O contexto notification lê pedido+cliente pela ACL, monta
+  a mensagem e tenta a entrega pela porta de saida (stub, marca SENT). Guarda o id
+  gerado em {{notificationId}}. Requer papel ATTENDANT/MANAGER/ADMIN ({{adminToken}}).
+}

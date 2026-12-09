@@ -1,0 +1,35 @@
+meta {
+  name: Estornar pagamento ja estornado (falha 409)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/payments/{{paymentId}}/refund
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "reason": "Tentativa de estorno duplicado"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Cenário de falha: estornar um pagamento já REFUNDED é transição inválida
+  (payment.transition.invalid) e devolve 409 Conflict. Rode após
+  "Estornar pagamento (sucesso)", sobre o mesmo {{paymentId}}.
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Criar cupom corpo malformado (falha 400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/coupons
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "code": "BRUNO-MALFORMADO",
+    "discountType": "PERCENTAGE",
+    "discountValue":
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  JSON sintaticamente inválido (valor faltando). O backend responde
+  request.malformed -> 400.
+}

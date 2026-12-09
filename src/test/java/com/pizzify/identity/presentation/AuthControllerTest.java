@@ -81,7 +81,7 @@ class AuthControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(body("dup@pizzify.com", "secret123")))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(IdentityErrorCodes.LOGIN_IDENTIFIER_DUPLICATE.code()));
+            .andExpect(jsonPath("$.type").value("/problems/identity/loginIdentifier-duplicate"));
     }
 
     @Test
@@ -125,6 +125,6 @@ class AuthControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(body("ghost@pizzify.com", "whatever1")))
             .andExpect(status().isUnauthorized())
-            .andExpect(jsonPath("$.errors[0].code").value(IdentityErrorCodes.CREDENTIALS_INVALID.code()));
+            .andExpect(jsonPath("$.type").value("/problems/identity/credentials-invalid"));
     }
 }

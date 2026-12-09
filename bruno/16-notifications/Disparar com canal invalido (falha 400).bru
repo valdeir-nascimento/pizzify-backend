@@ -1,0 +1,37 @@
+meta {
+  name: Disparar com canal invalido (falha 400)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/notifications
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "event": "ORDER_CONFIRMED",
+    "channel": "WHATSAPP"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Cenario de falha: canal fora do enum (EMAIL/SMS) nao desserializa e o corpo e
+  recusado por Jackson antes de chegar ao use case (HttpMessageNotReadableException),
+  devolvendo 400 request.malformed. O mesmo vale para evento invalido.
+}

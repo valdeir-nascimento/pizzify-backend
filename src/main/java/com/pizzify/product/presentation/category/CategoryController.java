@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 
 @RestController
@@ -24,7 +25,7 @@ public class CategoryController {
     private final CategoryFacade categoryFacade;
 
     @PostMapping
-    public ResponseEntity<Object> create(@RequestBody CreateCategoryRequest request) {
+    public ResponseEntity<Object> create(@Valid @RequestBody CreateCategoryRequest request) {
         return ResponseFactory.created(categoryFacade.create(request.from()));
     }
 
@@ -42,7 +43,7 @@ public class CategoryController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody UpdateCategoryRequest request) {
+    public ResponseEntity<Object> update(@PathVariable UUID id, @Valid @RequestBody UpdateCategoryRequest request) {
         return ResponseFactory.ok(categoryFacade.update(request.from(id)));
     }
 

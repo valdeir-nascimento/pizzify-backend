@@ -1,0 +1,28 @@
+meta {
+  name: Listar entregas (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/deliveries?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista entregas paginadas (DELIVERY/MANAGER/ADMIN). Aceita filtros opcionais
+  status e courierId.
+}

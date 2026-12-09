@@ -1,0 +1,25 @@
+meta {
+  name: Buscar comanda por id (sucesso)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/kitchen/tickets/{{kitchenTicketId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{kitchenTicketId}}
+  res.body.orderId: eq {{orderId}}
+}
+
+docs {
+  Busca a comanda {{kitchenTicketId}} pelo id. Leitura requer papel
+  KITCHEN/ATTENDANT/MANAGER/ADMIN.
+}

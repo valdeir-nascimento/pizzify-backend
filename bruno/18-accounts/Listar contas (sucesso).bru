@@ -1,0 +1,28 @@
+meta {
+  name: Listar contas (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/accounts?page=0&size=20
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista as contas de forma paginada (page/size). Aceita ainda os filtros opcionais
+  role e status (ex.: &role=ATTENDANT&status=ACTIVE). So ADMIN.
+}

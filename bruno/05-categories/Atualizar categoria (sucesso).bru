@@ -1,0 +1,34 @@
+meta {
+  name: Atualizar categoria (sucesso)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/categories/{{categoryId}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Pizzas Salgadas Especiais"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{categoryId}}
+}
+
+docs {
+  Atualiza o nome da categoria {{categoryId}} (requer MANAGER/ADMIN).
+}

@@ -97,7 +97,7 @@ class OrderControllerTest {
 
         mockMvc.perform(get("/api/v1/orders/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(OrderErrorCodes.ORDER_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/order/not-found"));
     }
 
     @Test
@@ -132,7 +132,7 @@ class OrderControllerTest {
 
         mockMvc.perform(post("/api/v1/orders/{id}/advance", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(OrderErrorCodes.ORDER_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/order/not-found"));
     }
 
     @Test
@@ -143,7 +143,7 @@ class OrderControllerTest {
 
         mockMvc.perform(post("/api/v1/orders/{id}/advance", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(OrderErrorCodes.ORDER_TRANSITION_INVALID.code()));
+            .andExpect(jsonPath("$.type").value("/problems/order/transition-invalid"));
     }
 
     @Test
@@ -165,6 +165,6 @@ class OrderControllerTest {
 
         mockMvc.perform(post("/api/v1/orders/{id}/cancel", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(OrderErrorCodes.ORDER_CANCEL_NOT_ALLOWED.code()));
+            .andExpect(jsonPath("$.type").value("/problems/order/cancel-not-allowed"));
     }
 }

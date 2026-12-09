@@ -1,0 +1,35 @@
+meta {
+  name: Registrar com corpo malformado (falha 400)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/payments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "method":
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Cenário de falha: JSON sintaticamente inválido (valor ausente em "method")
+  devolve 400 Bad Request (request.malformed).
+}

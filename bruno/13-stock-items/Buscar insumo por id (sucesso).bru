@@ -1,0 +1,23 @@
+meta {
+  name: Buscar insumo por id (sucesso)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/stock-items/{{stockItemId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{stockItemId}}
+}
+
+docs {
+  Detalha um insumo pelo {{stockItemId}} capturado no cadastro. Leitura KITCHEN/MANAGER/ADMIN.
+}

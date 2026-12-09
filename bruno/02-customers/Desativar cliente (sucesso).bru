@@ -1,0 +1,25 @@
+meta {
+  name: Desativar cliente (sucesso)
+  type: http
+  seq: 9
+}
+
+delete {
+  url: {{baseUrl}}/customers/{{customerId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 204
+}
+
+docs {
+  Desativa (soft delete) o cliente {{customerId}}; responde 204 sem corpo.
+  Atenção: após desativar, as operações de endereço (pasta 03) são recusadas
+  com 409 (cliente inativo). Se quiser rodar a pasta 03, rode antes
+  "Criar cliente (sucesso)" novamente para recriar um {{customerId}} ativo.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Cancelar pedido (sucesso)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/orders/{{orderId}}/cancel
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Cancela o pedido {{orderId}}. O cancelamento só é válido na janela
+  RECEIVED/PREPARING; fora dela devolve 422. Como "Avançar pedido (sucesso)"
+  pode levar o pedido para fora dessa janela, recomenda-se cancelar um pedido
+  recém-criado: crie um novo pedido (ex.: PICKUP), copie o id devolvido para
+  {{orderId}} e então rode este cancelamento, para não quebrar a cadeia.
+}

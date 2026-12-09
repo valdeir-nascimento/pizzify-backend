@@ -6,7 +6,7 @@ imutável** (valor + forma) e evolui por um ciclo de status. É **ortogonal** ao
 status (fulfillment) do `order`. "O pedido X está pago?" é respondido por `GET /payments/by-order/{orderId}`.
 
 Contrato completo (OpenAPI): [`specs/010-payments/contracts/payment-api.yaml`](../../specs/010-payments/contracts/payment-api.yaml).
-Erros no formato `ApiError` compartilhado (`shared.presentation`), iguais às features 001–009.
+Erros no formato `ProblemDetail` compartilhado (`shared.presentation`), iguais às features 001–009.
 
 ## Ciclo de status
 

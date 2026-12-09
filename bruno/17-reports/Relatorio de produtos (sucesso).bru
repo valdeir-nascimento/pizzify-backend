@@ -1,0 +1,23 @@
+meta {
+  name: Relatorio de produtos (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/reports/top-products?from=2026-01-01T00:00:00Z&to=2027-12-31T23:59:59Z&sortBy=quantity&limit=10
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Relatório de produtos mais vendidos no período (MANAGER/ADMIN). Aceita sortBy
+  (quantity|revenue) e limit, além de from/to.
+}

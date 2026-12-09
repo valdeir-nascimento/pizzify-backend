@@ -76,7 +76,7 @@ class ReportControllerTest {
 
         mockMvc.perform(get("/api/v1/reports/sales"))
             .andExpect(status().isUnprocessableEntity())
-            .andExpect(jsonPath("$.errors[0].code").value(ReportingErrorCodes.VALIDATION_FAILED.code()));
+            .andExpect(jsonPath("$.type").value("/problems/reporting/validation-failed"));
     }
 
     @Test

@@ -1,0 +1,23 @@
+meta {
+  name: Buscar pagamento inexistente (falha 404)
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/payments/00000000-0000-0000-0000-000000000000
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Cenário de falha: id de pagamento inexistente devolve 404 Not Found
+  (payment.not_found). Requer ATTENDANT/MANAGER/ADMIN.
+}

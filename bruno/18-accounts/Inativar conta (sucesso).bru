@@ -1,0 +1,23 @@
+meta {
+  name: Inativar conta (sucesso)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/accounts/{{accountId}}/deactivate
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq INACTIVE
+}
+
+docs {
+  Inativa a conta {{accountId}}. So ADMIN. Rode apos o provisionamento (sucesso).
+}

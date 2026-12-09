@@ -1,0 +1,33 @@
+meta {
+  name: Criar categoria corpo malformado (falha 400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/categories
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Pizzas
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  JSON malformado (string nao terminada) retorna 400.
+}

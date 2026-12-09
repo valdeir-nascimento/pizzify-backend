@@ -1,0 +1,23 @@
+meta {
+  name: Buscar categoria por id (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/categories/{{categoryId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{categoryId}}
+}
+
+docs {
+  Busca a categoria criada por id ({{categoryId}}). Requer usuario autenticado.
+}

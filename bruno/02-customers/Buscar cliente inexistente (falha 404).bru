@@ -1,0 +1,22 @@
+meta {
+  name: Buscar cliente inexistente (falha 404)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/customers/00000000-0000-0000-0000-000000000000
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Busca um UUID válido mas inexistente. O recurso não é encontrado (404).
+}

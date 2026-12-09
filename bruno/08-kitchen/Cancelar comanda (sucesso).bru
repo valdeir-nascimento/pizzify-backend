@@ -1,0 +1,25 @@
+meta {
+  name: Cancelar comanda (sucesso)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/kitchen/tickets/{{kitchenTicketId}}/cancel
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq CANCELLED
+}
+
+docs {
+  Cancela a comanda {{kitchenTicketId}} (CANCELLED). Só é permitido a partir de
+  QUEUED ou IN_PROGRESS; uma comanda já READY/CANCELLED devolve 409. Rode este
+  cenário sobre uma comanda ainda não finalizada. Requer papel KITCHEN/MANAGER/ADMIN.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Buscar cliente por id (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/customers/{{customerId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{customerId}}
+}
+
+docs {
+  Busca o cliente criado anteriormente pelo {{customerId}}.
+}

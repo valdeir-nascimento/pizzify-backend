@@ -1,0 +1,34 @@
+meta {
+  name: Despachar entrega ja entregue (falha 422)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/deliveries/{{deliveryId}}/dispatch
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "courierId": "{{courierId}}"
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Transição de status inválida: despachar uma entrega já DELIVERED (terminal)
+  viola o ciclo de vida e retorna 422. Rode após "Marcar entrega como entregue".
+}

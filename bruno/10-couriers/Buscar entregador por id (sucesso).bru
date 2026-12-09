@@ -1,0 +1,23 @@
+meta {
+  name: Buscar entregador por id (sucesso)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/couriers/{{courierId}}
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq {{courierId}}
+}
+
+docs {
+  Busca o entregador criado por id (MANAGER/ADMIN).
+}

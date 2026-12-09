@@ -1,0 +1,41 @@
+meta {
+  name: Criar cliente sem token (falha 401)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/customers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Cliente Sem Token",
+    "email": "sem.token@pizzify.com",
+    "phone": "11999998888",
+    "addresses": [
+      {
+        "street": "Rua das Flores",
+        "number": "100",
+        "district": "Centro",
+        "city": "São Paulo",
+        "state": "SP",
+        "zipCode": "01001000"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Requisição sem cabeçalho Authorization. A rota é protegida e responde 401.
+}

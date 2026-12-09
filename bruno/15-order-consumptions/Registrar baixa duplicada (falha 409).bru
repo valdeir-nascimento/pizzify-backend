@@ -1,0 +1,34 @@
+meta {
+  name: Registrar baixa duplicada (falha 409)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/order-consumptions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Cenário de falha: registrar a baixa do mesmo pedido duas vezes é rejeitado
+  (inventory.consumption.already_exists → CONFLICT) e devolve 409.
+}

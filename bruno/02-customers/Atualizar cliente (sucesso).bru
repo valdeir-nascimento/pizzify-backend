@@ -1,0 +1,37 @@
+meta {
+  name: Atualizar cliente (sucesso)
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/customers/{{customerId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Bruno Cliente Atualizado",
+    "email": "bruno.cliente@pizzify.com",
+    "phone": "11988887777"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.name: eq Bruno Cliente Atualizado
+}
+
+docs {
+  Atualiza nome/email/telefone do cliente. Endereços não são aceitos aqui (FR-016);
+  use as operações de endereço.
+}

@@ -11,7 +11,7 @@ A credencial de sessão é um **JWT HMAC HS256 autocontido** (claims `sub`=id da
 
 Contrato completo (OpenAPI): [`specs/013-auth-access/contracts/identity-api.yaml`](../../specs/013-auth-access/contracts/identity-api.yaml).
 Matriz rota→papel: [`specs/013-auth-access/contracts/authorization-matrix.md`](../../specs/013-auth-access/contracts/authorization-matrix.md).
-Erros no formato `ApiError` compartilhado (`shared.presentation`), iguais às features 001–012.
+Erros no formato `ProblemDetail` compartilhado (`shared.presentation`), iguais às features 001–012.
 
 ## Papéis
 

@@ -97,6 +97,6 @@ class RecipeControllerTest {
 
         mockMvc.perform(get("/api/v1/recipes/{productId}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(InventoryErrorCodes.INVENTORY_RECIPE_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/inventory/recipe-not-found"));
     }
 }

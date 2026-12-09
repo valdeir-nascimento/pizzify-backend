@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/coupons")
@@ -32,12 +33,12 @@ public class CouponController {
     private final PromotionFacade promotionFacade;
 
     @PostMapping
-    public ResponseEntity<Object> create(@RequestBody final CreateCouponRequest request) {
+    public ResponseEntity<Object> create(@Valid @RequestBody final CreateCouponRequest request) {
         return ResponseFactory.created(promotionFacade.create(request.from()));
     }
 
     @PostMapping("/apply")
-    public ResponseEntity<Object> apply(@RequestBody final ApplyCouponRequest request) {
+    public ResponseEntity<Object> apply(@Valid @RequestBody final ApplyCouponRequest request) {
         return ResponseFactory.ok(promotionFacade.apply(request.from()));
     }
 
@@ -61,7 +62,7 @@ public class CouponController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> update(@PathVariable final UUID id, @RequestBody final UpdateCouponRequest request) {
+    public ResponseEntity<Object> update(@PathVariable final UUID id, @Valid @RequestBody final UpdateCouponRequest request) {
         return ResponseFactory.ok(promotionFacade.update(request.from(id)));
     }
 

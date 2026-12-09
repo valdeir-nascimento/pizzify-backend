@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/accounts")
@@ -23,7 +24,7 @@ public class AccountController {
     private final IdentityFacade identityFacade;
 
     @PostMapping
-    public ResponseEntity<Object> provision(@RequestBody final ProvisionAccountRequest request) {
+    public ResponseEntity<Object> provision(@Valid @RequestBody final ProvisionAccountRequest request) {
         return ResponseFactory.created(identityFacade.provision(request.from()));
     }
 

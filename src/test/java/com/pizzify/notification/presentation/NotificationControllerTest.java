@@ -87,7 +87,7 @@ class NotificationControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(sendBody("EMAIL")))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(NotificationErrorCodes.NOTIFICATION_ORDER_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/notification/order-not-found"));
     }
 
     @Test
@@ -100,7 +100,7 @@ class NotificationControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(sendBody("EMAIL")))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(NotificationErrorCodes.NOTIFICATION_DUPLICATE.code()));
+            .andExpect(jsonPath("$.type").value("/problems/notification/duplicate"));
     }
 
     @Test
@@ -144,7 +144,7 @@ class NotificationControllerTest {
 
         mockMvc.perform(post("/api/v1/notifications/{id}/retry", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(NotificationErrorCodes.NOTIFICATION_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/notification/not-found"));
     }
 
     @Test
@@ -155,7 +155,7 @@ class NotificationControllerTest {
 
         mockMvc.perform(post("/api/v1/notifications/{id}/retry", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(NotificationErrorCodes.NOTIFICATION_ALREADY_SENT.code()));
+            .andExpect(jsonPath("$.type").value("/problems/notification/already-sent"));
     }
 
     // ----- queries ------------------------------------------------------------------------------

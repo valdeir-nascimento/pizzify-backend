@@ -1,7 +1,7 @@
 package com.pizzify.identity.infrastructure.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.pizzify.shared.presentation.ApiError;
+import com.pizzify.shared.presentation.ProblemDetails;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -22,10 +22,10 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
     @Override
     public void commence(final HttpServletRequest request, final HttpServletResponse response, final AuthenticationException authException) throws IOException {
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
-        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
         mapper.writeValue(
             response.getWriter(),
-            ApiError.of("authentication_required", "Autenticação necessária.")
+            ProblemDetails.of(HttpStatus.UNAUTHORIZED, "authentication_required", "Autenticação necessária.")
         );
     }
 }

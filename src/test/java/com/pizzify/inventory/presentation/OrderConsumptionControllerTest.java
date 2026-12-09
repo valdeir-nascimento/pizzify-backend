@@ -69,7 +69,7 @@ class OrderConsumptionControllerTest {
         mockMvc.perform(post("/api/v1/order-consumptions")
                 .contentType(MediaType.APPLICATION_JSON).content(body(UUID.randomUUID())))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(InventoryErrorCodes.INVENTORY_ORDER_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/inventory/order-not-found"));
     }
 
     @Test
@@ -81,8 +81,7 @@ class OrderConsumptionControllerTest {
         mockMvc.perform(post("/api/v1/order-consumptions")
                 .contentType(MediaType.APPLICATION_JSON).content(body(UUID.randomUUID())))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code")
-                .value(InventoryErrorCodes.INVENTORY_CONSUMPTION_ALREADY_EXISTS.code()));
+            .andExpect(jsonPath("$.type").value("/problems/inventory/consumption-already-exists"));
     }
 
     @Test
@@ -104,6 +103,6 @@ class OrderConsumptionControllerTest {
 
         mockMvc.perform(get("/api/v1/order-consumptions/by-order/{orderId}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(InventoryErrorCodes.INVENTORY_CONSUMPTION_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/inventory/consumption-not-found"));
     }
 }

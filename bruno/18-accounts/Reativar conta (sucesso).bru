@@ -1,0 +1,23 @@
+meta {
+  name: Reativar conta (sucesso)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/accounts/{{accountId}}/reactivate
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq ACTIVE
+}
+
+docs {
+  Reativa a conta {{accountId}}. So ADMIN. Rode apos a inativacao (sucesso).
+}

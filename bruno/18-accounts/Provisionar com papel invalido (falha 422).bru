@@ -1,0 +1,38 @@
+meta {
+  name: Provisionar com papel invalido (falha 422)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/accounts
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "loginIdentifier": "atendente.invalido@pizzify.com",
+    "password": "atendente12345",
+    "roles": ["SUPERVISOR"]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Cenario de falha: a conta exige ao menos um papel valido. "SUPERVISOR" nao existe
+  no enum de papeis, entao a validacao de dominio reprova com 422
+  identity.validation.failed (identity.role.invalid). Lista vazia de papeis tambem
+  cai em 422.
+}

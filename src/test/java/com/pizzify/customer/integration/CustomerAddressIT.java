@@ -100,7 +100,7 @@ class CustomerAddressIT extends AbstractIntegrationTest {
         // when / then
         mockMvc.perform(post(ADDRESSES, UUID.randomUUID()).contentType(MediaType.APPLICATION_JSON).content(addressPayload("Rua Nova")))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value("customer.not_found"));
+            .andExpect(jsonPath("$.type").value("/problems/customer/not-found"));
     }
 
     @Test
@@ -113,7 +113,7 @@ class CustomerAddressIT extends AbstractIntegrationTest {
         // when / then
         mockMvc.perform(post(ADDRESSES, customerId).contentType(MediaType.APPLICATION_JSON).content(addressPayload("Rua Nova")))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value("customer.inactive"));
+            .andExpect(jsonPath("$.type").value("/problems/customer/inactive"));
     }
 
     // ---------- US2: listar e consultar ----------
@@ -133,7 +133,7 @@ class CustomerAddressIT extends AbstractIntegrationTest {
 
         mockMvc.perform(get(ADDRESS, customerId, UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value("address.not_found"));
+            .andExpect(jsonPath("$.type").value("/problems/address/not-found"));
     }
 
     // ---------- US3: atualizar preservando identidade ----------
@@ -169,7 +169,7 @@ class CustomerAddressIT extends AbstractIntegrationTest {
         mockMvc.perform(put(ADDRESS, customerId, UUID.randomUUID())
                 .contentType(MediaType.APPLICATION_JSON).content(addressPayload("Rua X")))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value("address.not_found"));
+            .andExpect(jsonPath("$.type").value("/problems/address/not-found"));
     }
 
     // ---------- US4: remover mantendo >= 1 ----------
@@ -196,7 +196,7 @@ class CustomerAddressIT extends AbstractIntegrationTest {
         // when / then
         mockMvc.perform(delete(ADDRESS, customerId, onlyId))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value("address.last_remaining"));
+            .andExpect(jsonPath("$.type").value("/problems/address/last-remaining"));
     }
 
     @Test
@@ -264,6 +264,6 @@ class CustomerAddressIT extends AbstractIntegrationTest {
         // when / then
         mockMvc.perform(put(ADDRESS + "/default", customerId, UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value("address.not_found"));
+            .andExpect(jsonPath("$.type").value("/problems/address/not-found"));
     }
 }

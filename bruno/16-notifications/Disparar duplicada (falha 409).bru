@@ -1,0 +1,38 @@
+meta {
+  name: Disparar duplicada (falha 409)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/notifications
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "event": "ORDER_CONFIRMED",
+    "channel": "EMAIL"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Cenario de falha: ha no maximo um aviso por (pedido, evento, canal). Repetir o
+  disparo ORDER_CONFIRMED/EMAIL para {{orderId}} (ja enviado no primeiro cenario)
+  viola a unicidade e devolve 409 notification.duplicate. Rode apos o disparo
+  (sucesso).
+}

@@ -15,6 +15,7 @@ import java.util.UUID;
 import static com.pizzify.shared.presentation.ResponseFactory.created;
 import static com.pizzify.shared.presentation.ResponseFactory.noContent;
 import static com.pizzify.shared.presentation.ResponseFactory.ok;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/customers")
@@ -24,7 +25,7 @@ public class CustomerController {
     private final CustomerFacade customerFacade;
 
     @PostMapping
-    public ResponseEntity<Object> create(@RequestBody CreateCustomerRequest request) {
+    public ResponseEntity<Object> create(@Valid @RequestBody CreateCustomerRequest request) {
         return created(customerFacade.create(request.from()));
     }
 
@@ -41,7 +42,7 @@ public class CustomerController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> update(@PathVariable UUID id, @RequestBody UpdateCustomerRequest request) {
+    public ResponseEntity<Object> update(@PathVariable UUID id, @Valid @RequestBody UpdateCustomerRequest request) {
         return ok(customerFacade.update(request.from(id)));
     }
 

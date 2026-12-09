@@ -1,0 +1,36 @@
+meta {
+  name: Criar produto sem permissao (falha 403)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/products
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "name": "Pizza do Cliente",
+    "description": "Cliente nao pode criar produto",
+    "categoryId": "{{categoryId}}",
+    "price": 49.90
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Escrita de catalogo exige MANAGER/ADMIN. Token de cliente retorna 403.
+}

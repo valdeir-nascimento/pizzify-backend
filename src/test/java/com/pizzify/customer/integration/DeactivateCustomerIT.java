@@ -34,7 +34,7 @@ class DeactivateCustomerIT extends AbstractIntegrationTest {
         // when / then
         mockMvc.perform(delete("/api/v1/customers/{id}", id))
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.errors[0].code").value("customer.already_inactive"));
+                .andExpect(jsonPath("$.type").value("/problems/customer/already-inactive"));
     }
 
     @Test
@@ -46,6 +46,6 @@ class DeactivateCustomerIT extends AbstractIntegrationTest {
         // when / then
         mockMvc.perform(delete("/api/v1/customers/{id}", unknownId))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.errors[0].code").value("customer.not_found"));
+                .andExpect(jsonPath("$.type").value("/problems/customer/not-found"));
     }
 }

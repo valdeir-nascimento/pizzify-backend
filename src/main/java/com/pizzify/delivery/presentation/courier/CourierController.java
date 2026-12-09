@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/couriers")
@@ -26,7 +27,7 @@ public class CourierController {
     private final CourierFacade courierFacade;
 
     @PostMapping
-    public ResponseEntity<Object> register(@RequestBody RegisterCourierRequest request) {
+    public ResponseEntity<Object> register(@Valid @RequestBody RegisterCourierRequest request) {
         return ResponseFactory.created(courierFacade.register(request.from()));
     }
 

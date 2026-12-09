@@ -1,0 +1,36 @@
+meta {
+  name: Registrar com forma de pagamento invalida (falha 400)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/payments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}",
+    "method": "BOLETO"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Cenário de falha: forma de pagamento inválida. method aceita apenas
+  CASH/CARD/PIX; um valor fora do enum ("BOLETO") não é desserializável e a API
+  devolve 400 Bad Request (request.malformed), antes de qualquer regra de domínio.
+}

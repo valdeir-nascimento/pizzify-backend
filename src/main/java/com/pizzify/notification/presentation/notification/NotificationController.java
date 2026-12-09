@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/notifications")
@@ -26,7 +27,7 @@ public class NotificationController {
     private final NotificationFacade notificationFacade;
 
     @PostMapping
-    public ResponseEntity<Object> send(@RequestBody final SendNotificationRequest request) {
+    public ResponseEntity<Object> send(@Valid @RequestBody final SendNotificationRequest request) {
         return ResponseFactory.created(notificationFacade.send(request.from()));
     }
 

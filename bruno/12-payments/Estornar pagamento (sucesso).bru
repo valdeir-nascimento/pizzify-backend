@@ -1,0 +1,36 @@
+meta {
+  name: Estornar pagamento (sucesso)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/payments/{{paymentId}}/refund
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "reason": "Pedido cancelado pelo cliente"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq REFUNDED
+}
+
+docs {
+  Estorna o pagamento {{paymentId}}: PAID → REFUNDED, com motivo obrigatório.
+  REFUNDED é terminal. Requer ATTENDANT/MANAGER/ADMIN. Rode após
+  "Confirmar pagamento (sucesso)".
+}

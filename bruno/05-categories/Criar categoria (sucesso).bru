@@ -1,0 +1,41 @@
+meta {
+  name: Criar categoria (sucesso)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/categories
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Pizzas Salgadas"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.id) {
+    bru.setEnvVar("categoryId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isTruthy
+}
+
+docs {
+  Cria uma categoria do cardapio (requer MANAGER/ADMIN) e guarda o id em
+  {{categoryId}} para as demais requisicoes. Rode apos o Login Admin.
+}

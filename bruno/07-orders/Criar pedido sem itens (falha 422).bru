@@ -1,0 +1,36 @@
+meta {
+  name: Criar pedido sem itens (falha 422)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "customerId": "{{customerId}}",
+    "deliveryType": "PICKUP",
+    "items": []
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Cenário de falha: pedido sem itens viola a regra de negócio e devolve 422
+  Unprocessable Entity (ApiError).
+}

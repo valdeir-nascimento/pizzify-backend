@@ -1,0 +1,35 @@
+meta {
+  name: Abrir comanda duplicada (falha 409)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/kitchen/tickets
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "orderId": "{{orderId}}"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Cenário de falha: já existe uma comanda para {{orderId}} (abra antes com o
+  cenário de sucesso). Uma comanda por pedido → 409 Conflict
+  (kitchen.ticket.already_exists).
+}

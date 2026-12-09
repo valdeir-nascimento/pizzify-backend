@@ -1,0 +1,18 @@
+meta {
+  name: Avancar comanda sem token (falha 401)
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/kitchen/tickets/{{kitchenTicketId}}/start
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Cenário de falha: operar a cozinha sem autenticação devolve 401 Unauthorized.
+}

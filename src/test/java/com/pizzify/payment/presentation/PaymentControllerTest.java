@@ -101,7 +101,7 @@ class PaymentControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(registerBody("PIX")))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(PaymentErrorCodes.PAYMENT_ALREADY_EXISTS.code()));
+            .andExpect(jsonPath("$.type").value("/problems/payment/already-exists"));
     }
 
     // ----- confirm ------------------------------------------------------------------------------
@@ -123,7 +123,7 @@ class PaymentControllerTest {
 
         mockMvc.perform(post("/api/v1/payments/{id}/confirm", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(PaymentErrorCodes.PAYMENT_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/payment/not-found"));
     }
 
     @Test
@@ -134,7 +134,7 @@ class PaymentControllerTest {
 
         mockMvc.perform(post("/api/v1/payments/{id}/confirm", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(PaymentErrorCodes.PAYMENT_TRANSITION_INVALID.code()));
+            .andExpect(jsonPath("$.type").value("/problems/payment/transition-invalid"));
     }
 
     // ----- fail / retry -------------------------------------------------------------------------
@@ -254,7 +254,7 @@ class PaymentControllerTest {
 
         mockMvc.perform(get("/api/v1/payments/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(PaymentErrorCodes.PAYMENT_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/payment/not-found"));
     }
 
     @Test

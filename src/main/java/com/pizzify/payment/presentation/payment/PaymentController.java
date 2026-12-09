@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/v1/payments")
@@ -32,7 +33,7 @@ public class PaymentController {
     private final PaymentFacade paymentFacade;
 
     @PostMapping
-    public ResponseEntity<Object> register(@RequestBody final RegisterPaymentRequest request) {
+    public ResponseEntity<Object> register(@Valid @RequestBody final RegisterPaymentRequest request) {
         return ResponseFactory.created(paymentFacade.register(request.from()));
     }
 
@@ -61,7 +62,7 @@ public class PaymentController {
     }
 
     @PostMapping("/{id}/fail")
-    public ResponseEntity<Object> fail(@PathVariable final UUID id, @RequestBody final FailPaymentRequest request) {
+    public ResponseEntity<Object> fail(@PathVariable final UUID id, @Valid @RequestBody final FailPaymentRequest request) {
         return ResponseFactory.ok(paymentFacade.fail(request.from(id)));
     }
 
@@ -71,7 +72,7 @@ public class PaymentController {
     }
 
     @PostMapping("/{id}/refund")
-    public ResponseEntity<Object> refund(@PathVariable final UUID id, @RequestBody final RefundPaymentRequest request) {
+    public ResponseEntity<Object> refund(@PathVariable final UUID id, @Valid @RequestBody final RefundPaymentRequest request) {
         return ResponseFactory.ok(paymentFacade.refund(request.from(id)));
     }
 }

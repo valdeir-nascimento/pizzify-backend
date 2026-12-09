@@ -1,0 +1,36 @@
+meta {
+  name: Aplicar cupom duas vezes (falha 409)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/coupons/apply
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "code": "{{couponCode}}",
+    "orderId": "{{orderId}}"
+  }
+}
+
+assert {
+  res.status: eq 409
+}
+
+docs {
+  Reaplicar o mesmo cupom ao mesmo pedido viola a unicidade por pedido
+  (promotion.coupon.application.duplicate). O backend trata como conflito -> 409.
+  Rode logo após "Aplicar cupom a pedido (sucesso)".
+}

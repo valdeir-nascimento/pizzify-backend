@@ -118,7 +118,7 @@ class NotificationIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"orderId\":\"%s\",\"event\":\"ORDER_CONFIRMED\",\"channel\":\"EMAIL\"}".formatted(orderId)))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value("notification.duplicate"));
+            .andExpect(jsonPath("$.type").value("/problems/notification/duplicate"));
     }
 
     @Test
@@ -128,7 +128,7 @@ class NotificationIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"orderId\":\"%s\",\"event\":\"ORDER_CONFIRMED\",\"channel\":\"EMAIL\"}".formatted(UUID.randomUUID())))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value("notification.order.not_found"));
+            .andExpect(jsonPath("$.type").value("/problems/notification/order-not-found"));
     }
 
     @Test
@@ -139,11 +139,11 @@ class NotificationIT extends AbstractIntegrationTest {
 
         mockMvc.perform(post("/api/v1/notifications/{id}/retry", id))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value("notification.already_sent"));
+            .andExpect(jsonPath("$.type").value("/problems/notification/already-sent"));
 
         mockMvc.perform(post("/api/v1/notifications/{id}/retry", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value("notification.not_found"));
+            .andExpect(jsonPath("$.type").value("/problems/notification/not-found"));
     }
 
     @Test

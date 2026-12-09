@@ -1,0 +1,46 @@
+meta {
+  name: Criar cliente com email invalido (falha 422)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/customers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Cliente Email Ruim",
+    "email": "email-invalido",
+    "phone": "11999998888",
+    "addresses": [
+      {
+        "street": "Rua das Flores",
+        "number": "100",
+        "district": "Centro",
+        "city": "São Paulo",
+        "state": "SP",
+        "zipCode": "01001000"
+      }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  JSON válido porém com e-mail fora do formato. Falha de validação de regra de
+  negócio (422).
+}

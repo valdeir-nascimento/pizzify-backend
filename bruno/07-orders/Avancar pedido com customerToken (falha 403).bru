@@ -1,0 +1,23 @@
+meta {
+  name: Avancar pedido com customerToken (falha 403)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/orders/{{orderId}}/advance
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Cenário de falha: avançar pedido exige papel ATTENDANT/MANAGER/ADMIN. Com o
+  token de um cliente ({{customerToken}}) o acesso é negado com 403 Forbidden.
+}

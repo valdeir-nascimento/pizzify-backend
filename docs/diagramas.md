@@ -7,6 +7,7 @@ Visões macro do sistema. Diagramas mais específicos vivem junto do seu assunto
 - **Diagramas de classe por domínio** → [dominios.md](dominios.md)
 - **Máquinas de estado** (order, kitchen, delivery, payment) → [regras-de-negocio.md](regras-de-negocio.md)
 - **Sequência da jornada do pedido** → [casos-de-uso.md](casos-de-uso.md#fluxo-principal-jornada-do-pedido)
+- **Modelo de dados (ER)** → [seção 5 abaixo](#5-modelo-de-dados-er)
 
 ---
 
@@ -95,3 +96,300 @@ flowchart LR
 
 `reporting` (008) não tem migração: é somente leitura. Mapa completo em
 [context-map.md](context-map.md#6-persistência-por-contexto).
+
+---
+
+## 5. Modelo de dados (ER)
+
+Esquema físico do PostgreSQL (Flyway `V1`…`V13`). Cada bloco corresponde a um bounded context.
+
+> **Leitura importante:** só existem **chaves estrangeiras _dentro_ de um mesmo contexto** (linhas sólidas
+> abaixo). As referências **entre contextos** (`order_id`, `customer_id`, `product_id`) são **UUIDs opacos,
+> sem FK** — validados por ACL no momento da escrita e, quando o dado precisa sobreviver a mudanças
+> posteriores, copiados como **snapshot imutável** (contato/endereço no pedido, nome/preço nos itens etc.).
+> Essas ligações lógicas estão na [seção 5.2](#52-referências-lógicas-entre-contextos-sem-fk).
+
+### 5.1 Esquema físico (chaves estrangeiras reais)
+
+```mermaid
+erDiagram
+    customer ||--o{ delivery_address : "customer_id"
+    category ||--o{ product : "category_id"
+    orders ||--|{ order_item : "order_id"
+    kitchen_ticket ||--|{ kitchen_ticket_item : "ticket_id"
+    coupon ||--o{ coupon_application : "coupon_id"
+    courier |o--o{ delivery : "courier_id (anulável)"
+    stock_item ||--o{ stock_movement : "stock_item_id"
+    stock_item ||--o{ recipe_item : "stock_item_id"
+    recipe ||--|{ recipe_item : "recipe_id"
+    order_consumption ||--|{ order_consumption_item : "order_consumption_id"
+    identity_account ||--|{ identity_account_role : "account_id"
+
+    customer {
+        uuid id PK
+        varchar name
+        varchar email
+        varchar phone
+        varchar status
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    delivery_address {
+        uuid id PK
+        uuid customer_id FK
+        varchar street
+        varchar number
+        varchar complement
+        varchar district
+        varchar city
+        varchar state
+        varchar zip_code
+        bool is_default
+    }
+    category {
+        uuid id PK
+        varchar name
+        varchar status
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    product {
+        uuid id PK
+        uuid category_id FK
+        varchar name
+        varchar description
+        numeric price
+        varchar availability
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    orders {
+        uuid id PK
+        uuid customer_id
+        varchar customer_name
+        varchar customer_phone
+        varchar delivery_type
+        varchar status
+        numeric total
+        varchar addr_street
+        varchar addr_number
+        varchar addr_complement
+        varchar addr_district
+        varchar addr_city
+        varchar addr_state
+        varchar addr_zip_code
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    order_item {
+        uuid id PK
+        uuid order_id FK
+        uuid product_id
+        varchar product_name
+        numeric unit_price
+        int quantity
+        numeric subtotal
+    }
+    kitchen_ticket {
+        uuid id PK
+        uuid order_id
+        varchar status
+        bigint version
+        timestamptz opened_at
+        timestamptz started_at
+        timestamptz ready_at
+        timestamptz cancelled_at
+    }
+    kitchen_ticket_item {
+        uuid id PK
+        uuid ticket_id FK
+        uuid product_id
+        varchar product_name
+        int quantity
+    }
+    coupon {
+        uuid id PK
+        varchar code
+        varchar description
+        varchar discount_type
+        numeric discount_value
+        timestamptz valid_from
+        timestamptz valid_until
+        numeric minimum_order_total
+        int usage_limit
+        int usage_count
+        bool active
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    coupon_application {
+        uuid id PK
+        uuid coupon_id FK
+        uuid order_id
+        numeric order_total
+        numeric discount_amount
+        numeric final_total
+        timestamptz applied_at
+    }
+    courier {
+        uuid id PK
+        varchar name
+        varchar phone
+        bool active
+        bigint version
+    }
+    delivery {
+        uuid id PK
+        uuid order_id
+        uuid courier_id FK
+        varchar status
+        varchar failure_reason
+        varchar street
+        varchar number
+        varchar complement
+        varchar district
+        varchar city
+        varchar state
+        varchar zip_code
+        varchar customer_name
+        varchar customer_phone
+        bigint version
+        timestamptz opened_at
+        timestamptz dispatched_at
+        timestamptz delivered_at
+        timestamptz failed_at
+    }
+    payment {
+        uuid id PK
+        uuid order_id
+        numeric amount
+        varchar method
+        varchar status
+        varchar failure_reason
+        varchar refund_reason
+        bigint version
+        timestamptz registered_at
+        timestamptz paid_at
+        timestamptz failed_at
+        timestamptz refunded_at
+    }
+    stock_item {
+        uuid id PK
+        varchar name
+        varchar unit_of_measure
+        numeric current_quantity
+        numeric minimum_quantity
+        varchar status
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    stock_movement {
+        uuid id PK
+        uuid stock_item_id FK
+        varchar type
+        numeric quantity
+        varchar reason
+        uuid order_id
+        uuid product_id
+        timestamptz occurred_at
+    }
+    recipe {
+        uuid id PK
+        uuid product_id
+    }
+    recipe_item {
+        uuid id PK
+        uuid recipe_id FK
+        uuid stock_item_id FK
+        numeric quantity_per_unit
+    }
+    order_consumption {
+        uuid id PK
+        uuid order_id
+        timestamptz consumed_at
+    }
+    order_consumption_item {
+        uuid id PK
+        uuid order_consumption_id FK
+        uuid product_id
+        uuid stock_item_id
+        numeric quantity
+        bool ignored
+    }
+    notification {
+        uuid id PK
+        uuid order_id
+        uuid customer_id
+        varchar recipient_name
+        varchar recipient_address
+        varchar channel
+        varchar event
+        text content
+        varchar status
+        int attempt_count
+        varchar last_failure_reason
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz last_attempt_at
+    }
+    identity_account {
+        uuid id PK
+        varchar login_identifier
+        varchar password_hash
+        varchar status
+        bigint version
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    identity_account_role {
+        uuid account_id PK, FK
+        varchar role PK
+    }
+```
+
+**Unicidades reforçadas no banco** (índices únicos): e-mail do cliente entre ativos · nome da categoria ·
+(categoria, nome) do produto · 1 item por produto no pedido · 1 comanda por pedido · código do cupom ·
+1 aplicação de cupom por pedido · 1 entrega por pedido · 1 pagamento por pedido · nome do insumo ·
+1 ficha por produto · insumo único por ficha · 1 baixa por pedido · 1 aviso por (pedido, evento, canal) ·
+login da conta. Saldo do insumo (`stock_item.current_quantity`) **pode ser negativo** (ruptura por baixa de
+pedido) — sem `CHECK` de não-negatividade.
+
+### 5.2 Referências lógicas entre contextos (sem FK)
+
+O `order` é o hub: os contextos a jusante guardam `order_id` como UUID opaco; o pedido, por sua vez,
+referencia `customer` e `product` (copiando snapshots). Nenhuma dessas setas é uma FK no banco.
+
+```mermaid
+flowchart LR
+    order(("order<br/>(orders)"))
+    customer["customer"]
+    product["product"]
+    kitchen["kitchen"]
+    promotion["promotion"]
+    delivery["delivery"]
+    payment["payment"]
+    inventory["inventory"]
+    notification["notification"]
+
+    order -. "customer_id + snapshot" .-> customer
+    order -. "product_id + snapshot" .-> product
+    kitchen -. "order_id" .-> order
+    promotion -. "order_id" .-> order
+    delivery -. "order_id" .-> order
+    payment -. "order_id" .-> order
+    inventory -. "order_id" .-> order
+    notification -. "order_id + customer_id" .-> order
+    inventory -. "product_id" .-> product
+
+    classDef hub fill:#fecaca,stroke:#b91c1c,color:#111
+    class order hub
+```
+
+`reporting` (008) não aparece: lê os dados dos demais contextos por portas de leitura, sem tabela própria.

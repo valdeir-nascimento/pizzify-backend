@@ -1,0 +1,36 @@
+meta {
+  name: Criar produto preco invalido (falha 422)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/products
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "name": "Pizza Invalida",
+    "description": "Preco negativo nao permitido",
+    "categoryId": "{{categoryId}}",
+    "price": -10.00
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  Preco negativo viola a regra de dominio (Money) e retorna 422.
+}

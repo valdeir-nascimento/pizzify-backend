@@ -1,0 +1,24 @@
+meta {
+  name: Comecar producao (sucesso)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/kitchen/tickets/{{kitchenTicketId}}/start
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq IN_PROGRESS
+}
+
+docs {
+  Inicia a produção da comanda {{kitchenTicketId}} (QUEUED → IN_PROGRESS).
+  Requer papel KITCHEN/MANAGER/ADMIN.
+}

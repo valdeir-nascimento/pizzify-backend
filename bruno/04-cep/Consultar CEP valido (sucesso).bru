@@ -1,0 +1,25 @@
+meta {
+  name: Consultar CEP valido (sucesso)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/cep/01001000
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.cep: isTruthy
+  res.body.street: isTruthy
+}
+
+docs {
+  Consulta um CEP existente (01001000 - Praça da Sé/SP). Retorna a sugestão de
+  endereço (sem número/complemento, que são manuais).
+}

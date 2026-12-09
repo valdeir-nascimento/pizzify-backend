@@ -188,6 +188,12 @@ Introduzida pela feature **013-auth-access** (contexto `identity`) sem alterar o
 
 ## 8. Camada REST (presentation)
 
-- Base comum em `shared.presentation`: `GlobalExceptionHandler`, `ApiError`, `ResponseFactory`.
-- Erros de validação Jackson/Bean Validation → `400`; recusas de regra → código próprio (`ErrorCode`).
+- Base comum em `shared.presentation`: `GlobalExceptionHandler`, `ProblemDetails`, `ResponseFactory`.
+- **Bean Validation na borda**: as classes `Request` são anotadas (`@NotBlank`, `@NotNull`, `@Email`, `@Size`,
+  `@Positive`, `@Valid` para cascata etc.) e os controllers usam `@Valid @RequestBody`. Uma falha vira
+  `MethodArgumentNotValidException`, tratada pelo `GlobalExceptionHandler` com o **mesmo formato do domínio**:
+  `422` `application/problem+json`, `type` `/problems/<contexto>/validation-failed` (contexto derivado do pacote
+  da classe validada) e a extensão `errors` (`{field, message}` por campo). Fica como defesa de borda; a validação
+  de negócio no domínio permanece como rede de segurança para chamadas não-HTTP.
+- Corpo malformado ou tipo/enum inválido (Jackson) → `400`; recusas de regra → código próprio (`ErrorCode`) → 404/409/422.
 - Bases de rota: `/api/v1/...` (ver [casos-de-uso.md](casos-de-uso.md#mapa-de-endpoints)).

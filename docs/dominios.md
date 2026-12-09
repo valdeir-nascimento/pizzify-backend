@@ -242,5 +242,5 @@ camada de segurança transversal — os contextos 001–012 não são alterados.
 Não é domínio de negócio. Fornece os blocos reutilizados por todos:
 `AggregateRoot`/`Entity`/`ValueObject`/`Identifier`, `Validator`/`ValidationHandler`/`Notification`
 (domínio); `Command`/`Query`/`CommandUseCase`/`QueryUseCase`/`Result`/`PageResult` (aplicação);
-`GlobalExceptionHandler`/`ApiError`/`ResponseFactory` (apresentação). Ver
+`GlobalExceptionHandler`/`ProblemDetails`/`ResponseFactory` (apresentação). Ver
 [arquitetura.md](arquitetura.md#3-blocos-de-construção-do-domínio-shareddomain).

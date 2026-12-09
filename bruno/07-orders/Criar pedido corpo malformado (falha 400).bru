@@ -1,0 +1,35 @@
+meta {
+  name: Criar pedido corpo malformado (falha 400)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/orders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "customerId": "{{customerId}}",
+    "deliveryType":
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Cenário de falha: JSON sintaticamente inválido (malformado) devolve 400
+  Bad Request antes de chegar à regra de negócio.
+}

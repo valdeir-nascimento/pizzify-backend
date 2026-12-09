@@ -20,7 +20,8 @@ import org.springframework.security.web.SecurityFilterChain;
  *   <li>mantém <b>públicos</b> apenas {@code POST /api/v1/auth/login} e {@code /auth/register};</li>
  *   <li>autoriza os endpoints dos contextos 001–012 <b>por papel e por rota</b>, conforme
  *       {@code specs/013-auth-access/contracts/authorization-matrix.md} — sem tocar o código deles;</li>
- *   <li>valida a credencial de sessão via resource server (JWT HMAC) e responde 401/403 em {@code ApiError}.</li>
+ *   <li>valida a credencial de sessão via resource server (JWT HMAC) e responde 401/403 em
+     *       {@code application/problem+json} ({@link org.springframework.http.ProblemDetail}).</li>
  * </ul>
  *
  * As rotas são apenas strings: esta classe <b>não importa</b> classes de outros bounded contexts.

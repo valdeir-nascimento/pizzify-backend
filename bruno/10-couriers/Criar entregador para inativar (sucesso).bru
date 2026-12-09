@@ -1,0 +1,43 @@
+meta {
+  name: Criar entregador para inativar (sucesso)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/couriers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "Entregador Descartavel",
+    "phone": "11912345678"
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.id) {
+    bru.setVar("courierToDeactivateId", res.body.id);
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.id: isTruthy
+}
+
+docs {
+  Cria um entregador descartável só para o teste de inativação, preservando
+  {{courierId}} ativo para o despacho de entregas. Guarda o id em uma variável de
+  tempo de execução ({{courierToDeactivateId}}).
+}

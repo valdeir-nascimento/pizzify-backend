@@ -1,0 +1,22 @@
+meta {
+  name: Buscar cupom inexistente (falha 404)
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/coupons/00000000-0000-0000-0000-000000000000
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Id de cupom inexistente -> promotion.coupon.not_found -> 404.
+}

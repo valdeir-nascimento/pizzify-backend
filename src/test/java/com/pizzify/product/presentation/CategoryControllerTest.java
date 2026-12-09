@@ -122,7 +122,7 @@ class CategoryControllerTest {
 
         mockMvc.perform(get("/api/v1/categories/{id}", UUID.randomUUID()))
             .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.CATEGORY_NOT_FOUND.code()));
+            .andExpect(jsonPath("$.type").value("/problems/category/not-found"));
     }
 
     @Test
@@ -136,7 +136,7 @@ class CategoryControllerTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"Pizzas\"}"))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.CATEGORY_NAME_DUPLICATED.code()));
+            .andExpect(jsonPath("$.type").value("/problems/category/name-duplicated"));
     }
 
     @Test
@@ -148,7 +148,7 @@ class CategoryControllerTest {
 
         mockMvc.perform(post("/api/v1/categories/{id}/deactivate", UUID.randomUUID()))
             .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.errors[0].code").value(CatalogErrorCodes.CATEGORY_HAS_PRODUCTS.code()));
+            .andExpect(jsonPath("$.type").value("/problems/category/has-products"));
     }
 
     @Test

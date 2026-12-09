@@ -1,0 +1,22 @@
+meta {
+  name: Relatorio com token de cliente (falha 403)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/reports/sales?from=2026-01-01T00:00:00Z&to=2027-12-31T23:59:59Z
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Relatórios exigem MANAGER/ADMIN. Com {{customerToken}} (CUSTOMER) o acesso é negado -> 403.
+}

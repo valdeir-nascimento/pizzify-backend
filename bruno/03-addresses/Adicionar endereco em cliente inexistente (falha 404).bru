@@ -1,0 +1,39 @@
+meta {
+  name: Adicionar endereco em cliente inexistente (falha 404)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/customers/00000000-0000-0000-0000-000000000000/addresses
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "street": "Avenida Paulista",
+    "number": "1578",
+    "district": "Bela Vista",
+    "city": "São Paulo",
+    "state": "SP",
+    "zipCode": "01310200"
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Adiciona um endereço a um UUID de cliente válido mas inexistente. O cliente não
+  é encontrado (404).
+}

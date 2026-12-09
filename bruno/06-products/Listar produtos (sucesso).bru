@@ -1,0 +1,28 @@
+meta {
+  name: Listar produtos (sucesso)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/products?page=0&size=20
+  auth: bearer
+}
+
+params:query {
+  page: 0
+  size: 20
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Lista os produtos paginados (page/size; filtros opcionais categoryId e availability).
+  Requer qualquer usuario autenticado.
+}
