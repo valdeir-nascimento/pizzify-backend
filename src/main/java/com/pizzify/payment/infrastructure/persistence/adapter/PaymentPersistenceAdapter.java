@@ -12,12 +12,6 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Lado de <b>escrita/persistência</b> do agregado {@link Payment}: implementa {@link PaymentPersistenceGateway}
- * (gravar e localizar por id/pedido, checar existência). O {@code save} faz load-then-apply-or-create, deixando
- * o JPA decidir insert/update, sem flag {@code isNew} no domínio. Segregado da leitura paginada
- * ({@code PaymentQueryAdapter}) por responsabilidade (ISP/CQRS), espelhando {@code CustomerPersistenceAdapter}.
- */
 @Repository
 @RequiredArgsConstructor
 public class PaymentPersistenceAdapter implements PaymentPersistenceGateway {

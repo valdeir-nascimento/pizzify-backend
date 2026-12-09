@@ -12,7 +12,7 @@ import java.util.EnumSet;
 @Component
 public class AccountPersistenceMapper {
 
-    public Account toDomain(final AccountJpaEntity entity) {
+    public Account from(final AccountJpaEntity entity) {
         return Account.builder()
             .id(AccountId.of(entity.getId()))
             .loginIdentifier(LoginIdentifier.of(entity.getLoginIdentifier()))
