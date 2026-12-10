@@ -1,6 +1,6 @@
 package com.pizzify.promotion.integration;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.pizzify.promotion.infrastructure.persistence.entity.CouponApplicationJpaEntity;
 import com.pizzify.promotion.infrastructure.persistence.repository.CouponApplicationJpaRepository;
 import com.pizzify.support.AbstractIntegrationTest;

@@ -9,8 +9,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.springframework.boot.web.client.ClientHttpRequestFactories;
-import org.springframework.boot.web.client.ClientHttpRequestFactorySettings;
+import org.springframework.boot.http.client.ClientHttpRequestFactoryBuilder;
+import org.springframework.boot.http.client.HttpClientSettings;
 import org.springframework.web.client.RestClient;
 
 import java.time.Duration;
@@ -53,12 +53,12 @@ class ViaCepAddressLookupGatewayTest {
     @BeforeEach
     void setUp() {
         // read-timeout curto para o caso de lentidão não esperar segundos reais.
-        ClientHttpRequestFactorySettings settings = ClientHttpRequestFactorySettings.DEFAULTS
+        HttpClientSettings settings = HttpClientSettings.defaults()
             .withConnectTimeout(Duration.ofMillis(500))
             .withReadTimeout(Duration.ofMillis(500));
         RestClient restClient = RestClient.builder()
             .baseUrl(wm.baseUrl())
-            .requestFactory(ClientHttpRequestFactories.get(settings))
+            .requestFactory(ClientHttpRequestFactoryBuilder.detect().build(settings))
             .build();
         gateway = new ViaCepAddressLookupGateway(restClient, new ViaCepTranslator());
     }
