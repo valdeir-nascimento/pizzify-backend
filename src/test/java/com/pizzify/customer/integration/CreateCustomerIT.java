@@ -37,8 +37,7 @@ class CreateCustomerIT extends AbstractIntegrationTest {
         // when / then
         mockMvc.perform(post("/api/v1/customers").contentType(MediaType.APPLICATION_JSON)
                 .content(customerPayload("Outra Maria", "MARIA@Exemplo.COM")))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/customer/email-duplicated"));
+            .andExpect(status().isConflict());
     }
 
     @Test

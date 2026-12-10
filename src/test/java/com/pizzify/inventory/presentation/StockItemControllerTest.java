@@ -89,8 +89,7 @@ class StockItemControllerTest {
             notificationWith(InventoryErrorCodes.INVENTORY_ITEM_NAME_DUPLICATE, "Nome duplicado.", "name"))));
 
         mockMvc.perform(post("/api/v1/stock-items").contentType(MediaType.APPLICATION_JSON).content(payload()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/inventory/item-name-duplicate"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -121,8 +120,7 @@ class StockItemControllerTest {
         when(queryFacade.getById(any())).thenReturn(Result.failure(InventoryRefusals.itemNotFound()));
 
         mockMvc.perform(get("/api/v1/stock-items/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/inventory/item-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -351,7 +349,6 @@ class StockItemControllerTest {
         when(stockMovementFacade.listMovements(any())).thenReturn(Result.failure(InventoryRefusals.itemNotFound()));
 
         mockMvc.perform(get("/api/v1/stock-items/{id}/movements", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/inventory/item-not-found"));
+            .andExpect(status().isNotFound());
     }
 }

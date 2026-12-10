@@ -1,5 +1,6 @@
 package com.pizzify.inventory.presentation.consumption;
 
+import com.pizzify.inventory.presentation.consumption.openapi.OrderConsumptionControllerOpenApi;
 import com.pizzify.inventory.application.consumption.retrieve.getbyorder.GetConsumptionByOrderQuery;
 import com.pizzify.inventory.application.facade.OrderConsumptionFacade;
 import com.pizzify.inventory.presentation.consumption.request.RegisterConsumptionRequest;
@@ -19,15 +20,17 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/order-consumptions")
 @RequiredArgsConstructor
-public class OrderConsumptionController {
+public class OrderConsumptionController implements OrderConsumptionControllerOpenApi {
 
     private final OrderConsumptionFacade orderConsumptionFacade;
 
+    @Override
     @PostMapping
     public ResponseEntity<Object> register(@Valid @RequestBody RegisterConsumptionRequest request) {
         return ResponseFactory.created(orderConsumptionFacade.registerOrderConsumption(request.toCommand()));
     }
 
+    @Override
     @GetMapping("/by-order/{orderId}")
     public ResponseEntity<Object> getByOrder(@PathVariable UUID orderId) {
         return ResponseFactory.ok(orderConsumptionFacade.getConsumptionByOrder(new GetConsumptionByOrderQuery(orderId)));

@@ -1,0 +1,1081 @@
+[
+  {
+    "id": "F-0001",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "DELETE /api/v1/customers/{id}"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/customers/{id}' (DELETE).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0002",
+    "rule_id": "R-REST-001",
+    "principle": "I",
+    "severity": "high",
+    "title": "Verbo no caminho do recurso",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/customers/{customerId}/addresses/{addressId}"
+    },
+    "suggestion": "Remova o verbo do caminho e use o método HTTP. Ex.: troque '/api/v1/customers/{customerId}/addresses/{addressId}' por um recurso no plural (ex.: 'POST /api/v1/clients').",
+    "evidence": "Segmento com verbo: 'addresses'"
+  },
+  {
+    "id": "F-0003",
+    "rule_id": "R-REST-001",
+    "principle": "I",
+    "severity": "high",
+    "title": "Verbo no caminho do recurso",
+    "location": {
+      "source": "openapi",
+      "ref": "PUT /api/v1/customers/{customerId}/addresses/{addressId}"
+    },
+    "suggestion": "Remova o verbo do caminho e use o método HTTP. Ex.: troque '/api/v1/customers/{customerId}/addresses/{addressId}' por um recurso no plural (ex.: 'POST /api/v1/clients').",
+    "evidence": "Segmento com verbo: 'addresses'"
+  },
+  {
+    "id": "F-0004",
+    "rule_id": "R-REST-001",
+    "principle": "I",
+    "severity": "high",
+    "title": "Verbo no caminho do recurso",
+    "location": {
+      "source": "openapi",
+      "ref": "DELETE /api/v1/customers/{customerId}/addresses/{addressId}"
+    },
+    "suggestion": "Remova o verbo do caminho e use o método HTTP. Ex.: troque '/api/v1/customers/{customerId}/addresses/{addressId}' por um recurso no plural (ex.: 'POST /api/v1/clients').",
+    "evidence": "Segmento com verbo: 'addresses'"
+  },
+  {
+    "id": "F-0005",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "DELETE /api/v1/customers/{customerId}/addresses/{addressId}"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/customers/{customerId}/addresses/{addressId}' (DELETE).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0006",
+    "rule_id": "R-REST-001",
+    "principle": "I",
+    "severity": "high",
+    "title": "Verbo no caminho do recurso",
+    "location": {
+      "source": "openapi",
+      "ref": "PUT /api/v1/customers/{customerId}/addresses/{addressId}/default"
+    },
+    "suggestion": "Remova o verbo do caminho e use o método HTTP. Ex.: troque '/api/v1/customers/{customerId}/addresses/{addressId}/default' por um recurso no plural (ex.: 'POST /api/v1/clients').",
+    "evidence": "Segmento com verbo: 'addresses'"
+  },
+  {
+    "id": "F-0007",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "PUT /api/v1/customers/{customerId}/addresses/{addressId}/default"
+    },
+    "suggestion": "Renomeie o recurso 'default' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'default'"
+  },
+  {
+    "id": "F-0008",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/stock-items"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/stock-items' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0009",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/stock-items/{id}/movements"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/stock-items/{id}/movements' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0010",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/stock-items/{id}/deactivate"
+    },
+    "suggestion": "Renomeie o recurso 'deactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'deactivate'"
+  },
+  {
+    "id": "F-0011",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/stock-items/{id}/deactivate"
+    },
+    "suggestion": "Em '/api/v1/stock-items/{id}/deactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0012",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/stock-items/{id}/adjust"
+    },
+    "suggestion": "Renomeie o recurso 'adjust' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'adjust'"
+  },
+  {
+    "id": "F-0013",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/stock-items/{id}/activate"
+    },
+    "suggestion": "Renomeie o recurso 'activate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'activate'"
+  },
+  {
+    "id": "F-0014",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/stock-items/{id}/activate"
+    },
+    "suggestion": "Em '/api/v1/stock-items/{id}/activate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0015",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/products"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/products' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0016",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/products/{id}/reactivate"
+    },
+    "suggestion": "Renomeie o recurso 'reactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'reactivate'"
+  },
+  {
+    "id": "F-0017",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/products/{id}/reactivate"
+    },
+    "suggestion": "Em '/api/v1/products/{id}/reactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0018",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/products/{id}/deactivate"
+    },
+    "suggestion": "Renomeie o recurso 'deactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'deactivate'"
+  },
+  {
+    "id": "F-0019",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/products/{id}/deactivate"
+    },
+    "suggestion": "Em '/api/v1/products/{id}/deactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0020",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/payments"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/payments' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0021",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/payments/{id}/retry"
+    },
+    "suggestion": "Renomeie o recurso 'retry' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'retry'"
+  },
+  {
+    "id": "F-0022",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/payments/{id}/retry"
+    },
+    "suggestion": "Em '/api/v1/payments/{id}/retry' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0023",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/payments/{id}/refund"
+    },
+    "suggestion": "Renomeie o recurso 'refund' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'refund'"
+  },
+  {
+    "id": "F-0024",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/payments/{id}/refund"
+    },
+    "suggestion": "Em '/api/v1/payments/{id}/refund' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0025",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/payments/{id}/fail"
+    },
+    "suggestion": "Renomeie o recurso 'fail' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'fail'"
+  },
+  {
+    "id": "F-0026",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/payments/{id}/fail"
+    },
+    "suggestion": "Em '/api/v1/payments/{id}/fail' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0027",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/payments/{id}/confirm"
+    },
+    "suggestion": "Renomeie o recurso 'confirm' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'confirm'"
+  },
+  {
+    "id": "F-0028",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/payments/{id}/confirm"
+    },
+    "suggestion": "Em '/api/v1/payments/{id}/confirm' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0029",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/orders"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/orders' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0030",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/orders/{id}/cancel"
+    },
+    "suggestion": "Renomeie o recurso 'cancel' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'cancel'"
+  },
+  {
+    "id": "F-0031",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/orders/{id}/cancel"
+    },
+    "suggestion": "Em '/api/v1/orders/{id}/cancel' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0032",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/orders/{id}/advance"
+    },
+    "suggestion": "Renomeie o recurso 'advance' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'advance'"
+  },
+  {
+    "id": "F-0033",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/orders/{id}/advance"
+    },
+    "suggestion": "Em '/api/v1/orders/{id}/advance' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0034",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/notifications"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/notifications' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0035",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/notifications/{id}/retry"
+    },
+    "suggestion": "Renomeie o recurso 'retry' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'retry'"
+  },
+  {
+    "id": "F-0036",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/notifications/{id}/retry"
+    },
+    "suggestion": "Em '/api/v1/notifications/{id}/retry' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0037",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/kitchen/tickets"
+    },
+    "suggestion": "Renomeie o recurso 'kitchen' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'kitchen'"
+  },
+  {
+    "id": "F-0038",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/kitchen/tickets"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/kitchen/tickets' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0039",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/kitchen/tickets"
+    },
+    "suggestion": "Renomeie o recurso 'kitchen' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'kitchen'"
+  },
+  {
+    "id": "F-0040",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/kitchen/tickets/{id}/start"
+    },
+    "suggestion": "Renomeie o recurso 'kitchen' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'kitchen'"
+  },
+  {
+    "id": "F-0041",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/kitchen/tickets/{id}/start"
+    },
+    "suggestion": "Em '/api/v1/kitchen/tickets/{id}/start' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0042",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/kitchen/tickets/{id}/ready"
+    },
+    "suggestion": "Renomeie o recurso 'kitchen' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'kitchen'"
+  },
+  {
+    "id": "F-0043",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/kitchen/tickets/{id}/ready"
+    },
+    "suggestion": "Em '/api/v1/kitchen/tickets/{id}/ready' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0044",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/kitchen/tickets/{id}/cancel"
+    },
+    "suggestion": "Renomeie o recurso 'kitchen' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'kitchen'"
+  },
+  {
+    "id": "F-0045",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/kitchen/tickets/{id}/cancel"
+    },
+    "suggestion": "Em '/api/v1/kitchen/tickets/{id}/cancel' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0046",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/deliveries"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/deliveries' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0047",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/deliveries/{id}/fail"
+    },
+    "suggestion": "Renomeie o recurso 'fail' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'fail'"
+  },
+  {
+    "id": "F-0048",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/deliveries/{id}/fail"
+    },
+    "suggestion": "Em '/api/v1/deliveries/{id}/fail' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0049",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/deliveries/{id}/dispatch"
+    },
+    "suggestion": "Renomeie o recurso 'dispatch' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'dispatch'"
+  },
+  {
+    "id": "F-0050",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/deliveries/{id}/dispatch"
+    },
+    "suggestion": "Em '/api/v1/deliveries/{id}/dispatch' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0051",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/deliveries/{id}/deliver"
+    },
+    "suggestion": "Renomeie o recurso 'deliver' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'deliver'"
+  },
+  {
+    "id": "F-0052",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/deliveries/{id}/deliver"
+    },
+    "suggestion": "Em '/api/v1/deliveries/{id}/deliver' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0053",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/customers"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/customers' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0054",
+    "rule_id": "R-REST-001",
+    "principle": "I",
+    "severity": "high",
+    "title": "Verbo no caminho do recurso",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/customers/{customerId}/addresses"
+    },
+    "suggestion": "Remova o verbo do caminho e use o método HTTP. Ex.: troque '/api/v1/customers/{customerId}/addresses' por um recurso no plural (ex.: 'POST /api/v1/clients').",
+    "evidence": "Segmento com verbo: 'addresses'"
+  },
+  {
+    "id": "F-0055",
+    "rule_id": "R-REST-006",
+    "principle": "I",
+    "severity": "low",
+    "title": "Coleção sem paginação",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/customers/{customerId}/addresses"
+    },
+    "suggestion": "Adicione parâmetros de paginação (ex.: page, size) à listagem '/api/v1/customers/{customerId}/addresses'.",
+    "evidence": "Listagem sem parâmetros de paginação."
+  },
+  {
+    "id": "F-0056",
+    "rule_id": "R-REST-001",
+    "principle": "I",
+    "severity": "high",
+    "title": "Verbo no caminho do recurso",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/customers/{customerId}/addresses"
+    },
+    "suggestion": "Remova o verbo do caminho e use o método HTTP. Ex.: troque '/api/v1/customers/{customerId}/addresses' por um recurso no plural (ex.: 'POST /api/v1/clients').",
+    "evidence": "Segmento com verbo: 'addresses'"
+  },
+  {
+    "id": "F-0057",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/couriers"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/couriers' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0058",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/couriers/{id}/deactivate"
+    },
+    "suggestion": "Renomeie o recurso 'deactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'deactivate'"
+  },
+  {
+    "id": "F-0059",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/couriers/{id}/deactivate"
+    },
+    "suggestion": "Em '/api/v1/couriers/{id}/deactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0060",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/coupons"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/coupons' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0061",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/coupons/{id}/deactivate"
+    },
+    "suggestion": "Renomeie o recurso 'deactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'deactivate'"
+  },
+  {
+    "id": "F-0062",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/coupons/{id}/deactivate"
+    },
+    "suggestion": "Em '/api/v1/coupons/{id}/deactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0063",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/coupons/apply"
+    },
+    "suggestion": "Renomeie o recurso 'apply' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'apply'"
+  },
+  {
+    "id": "F-0064",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/coupons/apply"
+    },
+    "suggestion": "Em '/api/v1/coupons/apply' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0065",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/categories"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/categories' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0066",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/categories/{id}/reactivate"
+    },
+    "suggestion": "Renomeie o recurso 'reactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'reactivate'"
+  },
+  {
+    "id": "F-0067",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/categories/{id}/reactivate"
+    },
+    "suggestion": "Em '/api/v1/categories/{id}/reactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0068",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/categories/{id}/deactivate"
+    },
+    "suggestion": "Renomeie o recurso 'deactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'deactivate'"
+  },
+  {
+    "id": "F-0069",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/categories/{id}/deactivate"
+    },
+    "suggestion": "Em '/api/v1/categories/{id}/deactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0070",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/auth/register"
+    },
+    "suggestion": "Renomeie o recurso 'auth' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'auth'"
+  },
+  {
+    "id": "F-0071",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/auth/login"
+    },
+    "suggestion": "Renomeie o recurso 'auth' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'auth'"
+  },
+  {
+    "id": "F-0072",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/auth/login"
+    },
+    "suggestion": "Em '/api/v1/auth/login' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0073",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/accounts"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/accounts' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0074",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/accounts/{id}/reactivate"
+    },
+    "suggestion": "Renomeie o recurso 'reactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'reactivate'"
+  },
+  {
+    "id": "F-0075",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/accounts/{id}/reactivate"
+    },
+    "suggestion": "Em '/api/v1/accounts/{id}/reactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0076",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/accounts/{id}/deactivate"
+    },
+    "suggestion": "Renomeie o recurso 'deactivate' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'deactivate'"
+  },
+  {
+    "id": "F-0077",
+    "rule_id": "R-REST-003",
+    "principle": "I",
+    "severity": "high",
+    "title": "Código de status inadequado",
+    "location": {
+      "source": "openapi",
+      "ref": "POST /api/v1/accounts/{id}/deactivate"
+    },
+    "suggestion": "Em '/api/v1/accounts/{id}/deactivate' (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.",
+    "evidence": "Status de sucesso declarados: ['200']"
+  },
+  {
+    "id": "F-0078",
+    "rule_id": "R-DOC-002",
+    "principle": "IV",
+    "severity": "medium",
+    "title": "Resposta de sucesso sem exemplo",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/stock-items/low-stock"
+    },
+    "suggestion": "Inclua um exemplo na resposta de sucesso de '/api/v1/stock-items/low-stock' (GET).",
+    "evidence": "Resposta de sucesso sem exemplo."
+  },
+  {
+    "id": "F-0079",
+    "rule_id": "R-REST-006",
+    "principle": "I",
+    "severity": "low",
+    "title": "Coleção sem paginação",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/reports/sales"
+    },
+    "suggestion": "Adicione parâmetros de paginação (ex.: page, size) à listagem '/api/v1/reports/sales'.",
+    "evidence": "Listagem sem parâmetros de paginação."
+  },
+  {
+    "id": "F-0080",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/kitchen/tickets/{id}"
+    },
+    "suggestion": "Renomeie o recurso 'kitchen' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'kitchen'"
+  },
+  {
+    "id": "F-0081",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/kitchen/tickets/by-order/{orderId}"
+    },
+    "suggestion": "Renomeie o recurso 'kitchen' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'kitchen'"
+  },
+  {
+    "id": "F-0082",
+    "rule_id": "R-REST-002",
+    "principle": "I",
+    "severity": "medium",
+    "title": "Recurso no singular",
+    "location": {
+      "source": "openapi",
+      "ref": "GET /api/v1/cep/{cep}"
+    },
+    "suggestion": "Renomeie o recurso 'cep' para o plural (ex.: 'clients'), mantendo o padrão de coleção.",
+    "evidence": "Recurso possivelmente no singular: 'cep'"
+  },
+  {
+    "id": "F-0001",
+    "rule_id": "R-DOC-SEP-002",
+    "principle": "III",
+    "severity": "medium",
+    "title": "Interface OpenApi ausente",
+    "location": {
+      "source": "code",
+      "ref": "c:\\projetos\\ws-pizzify\\pizzify-backend\\src\\main\\java\\com\\pizzify\\shared\\presentation\\GlobalExceptionHandler.java"
+    },
+    "suggestion": "Crie a interface 'GlobalExceptionHandlerOpenApi' com as anotações OpenAPI e faça 'GlobalExceptionHandler.java' implementá-la.",
+    "evidence": "Controller não implementa interface *OpenApi."
+  }
+]

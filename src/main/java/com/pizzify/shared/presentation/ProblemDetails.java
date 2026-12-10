@@ -1,16 +1,20 @@
 package com.pizzify.shared.presentation;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.pizzify.shared.application.ApplicationError;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
-import java.net.URI;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Fábrica do corpo de erro da API. Estrutura: {@code path, status, title, detail, errors}
+ * (sem os campos {@code type}/{@code instance}; {@code errors} só aparece em validações).
+ */
 public final class ProblemDetails {
-
-    private static final String TYPE_PREFIX = "/problems/";
 
     private ProblemDetails() {
     }
@@ -18,53 +22,61 @@ public final class ProblemDetails {
     public record Violation(String field, String message) {
     }
 
-    public static ProblemDetail from(final ApplicationError error, final HttpStatus status) {
-        final ProblemDetail problem = base(status, error.code(), error.message());
+    /** Corpo de erro serializado para o cliente. {@code errors} omitido quando vazio. */
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
+    public record ErrorResponse(
+        String path,
+        int status,
+        String title,
+        String detail,
+        List<Violation> errors) {
+    }
 
-        final Map<String, String> details = error.details();
-        if (!details.isEmpty()) {
-            final List<Violation> violations = details.entrySet().stream()
-                .map(entry -> new Violation(entry.getKey(), entry.getValue()))
-                .toList();
-            problem.setProperty("errors", violations);
+    public static ErrorResponse from(final ApplicationError error, final HttpStatus status) {
+        return build(status, error.message(), toViolations(error.details()), currentPath());
+    }
+
+    public static ErrorResponse of(final HttpStatus status, final String detail) {
+        return build(status, detail, List.of(), currentPath());
+    }
+
+    /**
+     * Variante com {@code path} explícito, para a camada de segurança (os handlers de 401/403 rodam
+     * em filtros, antes do DispatcherServlet, quando o path ainda não está no contexto da requisição).
+     */
+    public static ErrorResponse of(final HttpStatus status, final String detail, final String path) {
+        return build(status, detail, List.of(), path);
+    }
+
+    public static ErrorResponse validation(final HttpStatus status, final String detail,
+                                           final List<Violation> violations) {
+        return build(status, detail, violations, currentPath());
+    }
+
+    private static ErrorResponse build(final HttpStatus status, final String detail,
+                                       final List<Violation> violations, final String path) {
+        return new ErrorResponse(
+            path,
+            status.value(),
+            status.getReasonPhrase(),
+            detail,
+            violations.isEmpty() ? List.of() : List.copyOf(violations));
+    }
+
+    private static List<Violation> toViolations(final Map<String, String> details) {
+        if (details.isEmpty()) {
+            return List.of();
         }
-        return problem;
+        return details.entrySet().stream()
+            .map(entry -> new Violation(entry.getKey(), entry.getValue()))
+            .toList();
     }
 
-    public static ProblemDetail of(final HttpStatus status, final String code, final String detail) {
-        return base(status, code, detail);
-    }
-
-    public static ProblemDetail validation(
-        final HttpStatus status, 
-        final String code, 
-        final String detail,
-        final List<Violation> violations
-    ) {
-        final ProblemDetail problem = base(status, code, detail);
-        if (!violations.isEmpty()) {
-            problem.setProperty("errors", violations);
+    private static String currentPath() {
+        final RequestAttributes attrs = RequestContextHolder.getRequestAttributes();
+        if (attrs instanceof ServletRequestAttributes servletAttrs) {
+            return servletAttrs.getRequest().getRequestURI();
         }
-        return problem;
-    }
-
-    private static ProblemDetail base(final HttpStatus status, final String code, final String detail) {
-        final ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
-        problem.setTitle(status.getReasonPhrase());
-        problem.setType(typeFor(code));
-        return problem;
-    }
-
-    private static URI typeFor(final String code) {
-        final int firstDot = code.indexOf('.');
-        final String path;
-        if (firstDot < 0) {
-            path = code.replace('_', '-');
-        } else {
-            final String context = code.substring(0, firstDot);
-            final String rest = code.substring(firstDot + 1).replace('.', '-').replace('_', '-');
-            path = context + "/" + rest;
-        }
-        return URI.create(TYPE_PREFIX + path);
+        return null;
     }
 }

@@ -1,5 +1,6 @@
 package com.pizzify.customer.presentation.customer;
 
+import com.pizzify.customer.presentation.customer.openapi.CustomerControllerOpenApi;
 import com.pizzify.customer.application.deactivate.DeactivateCustomerCommand;
 import com.pizzify.customer.application.facade.CustomerFacade;
 import com.pizzify.customer.application.retrieve.get.GetCustomerByIdQuery;
@@ -20,20 +21,23 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/customers")
 @RequiredArgsConstructor
-public class CustomerController {
+public class CustomerController implements CustomerControllerOpenApi {
 
     private final CustomerFacade customerFacade;
 
+    @Override
     @PostMapping
     public ResponseEntity<Object> create(@Valid @RequestBody CreateCustomerRequest request) {
         return created(customerFacade.create(request.from()));
     }
 
+    @Override
     @GetMapping("/{id}")
     public ResponseEntity<Object> getById(@PathVariable UUID id) {
         return ok(customerFacade.getById(new GetCustomerByIdQuery(id)));
     }
 
+    @Override
     @GetMapping
     public ResponseEntity<Object> list(
         @RequestParam(defaultValue = "0") int page,
@@ -41,11 +45,13 @@ public class CustomerController {
         return ok(customerFacade.list(new ListCustomersQuery(page, size)));
     }
 
+    @Override
     @PutMapping("/{id}")
     public ResponseEntity<Object> update(@PathVariable UUID id, @Valid @RequestBody UpdateCustomerRequest request) {
         return ok(customerFacade.update(request.from(id)));
     }
 
+    @Override
     @DeleteMapping("/{id}")
     public ResponseEntity<Object> deactivate(@PathVariable UUID id) {
         return noContent(customerFacade.deactivate(new DeactivateCustomerCommand(id)));

@@ -75,8 +75,7 @@ class ReportControllerTest {
         when(reportingFacade.sales(any())).thenReturn((Result<SalesReportResponse>) periodRequiredFailure());
 
         mockMvc.perform(get("/api/v1/reports/sales"))
-            .andExpect(status().isUnprocessableEntity())
-            .andExpect(jsonPath("$.type").value("/problems/reporting/validation-failed"));
+            .andExpect(status().isUnprocessableEntity());
     }
 
     @Test

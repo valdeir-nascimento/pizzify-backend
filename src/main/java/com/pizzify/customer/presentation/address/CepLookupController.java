@@ -1,5 +1,6 @@
 package com.pizzify.customer.presentation.address;
 
+import com.pizzify.customer.presentation.address.openapi.CepLookupControllerOpenApi;
 import com.pizzify.customer.application.address.facade.CepLookupFacade;
 import com.pizzify.customer.application.address.lookup.LookupAddressByCepQuery;
 import lombok.RequiredArgsConstructor;
@@ -14,10 +15,11 @@ import com.pizzify.shared.presentation.ResponseFactory;
 @RestController
 @RequestMapping("/api/v1/cep")
 @RequiredArgsConstructor
-public class CepLookupController {
+public class CepLookupController implements CepLookupControllerOpenApi {
 
     private final CepLookupFacade cepLookupFacade;
 
+    @Override
     @GetMapping("/{cep}")
     public ResponseEntity<Object> lookup(@PathVariable String cep) {
         return ResponseFactory.ok(cepLookupFacade.lookupByCep(new LookupAddressByCepQuery(cep)));

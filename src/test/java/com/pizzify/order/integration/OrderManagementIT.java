@@ -140,8 +140,7 @@ class OrderManagementIT extends AbstractIntegrationTest {
     @DisplayName("Returns 404 for an inexistent order")
     void givenMissingOrder_whenGetting_thenReturn404() throws Exception {
         mockMvc.perform(get("/api/v1/orders/{id}", java.util.UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/order/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -184,8 +183,7 @@ class OrderManagementIT extends AbstractIntegrationTest {
             .andExpect(jsonPath("$.status").value("DELIVERED"));
 
         mockMvc.perform(post("/api/v1/orders/{id}/advance", orderId))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/order/transition-invalid"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -227,7 +225,6 @@ class OrderManagementIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/orders/{id}/advance", dispatched)).andExpect(status().isOk());
 
         mockMvc.perform(post("/api/v1/orders/{id}/cancel", dispatched))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/order/cancel-not-allowed"));
+            .andExpect(status().isConflict());
     }
 }

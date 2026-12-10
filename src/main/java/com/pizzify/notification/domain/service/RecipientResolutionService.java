@@ -46,7 +46,7 @@ public class RecipientResolutionService {
         if (channelAddress == null || channelAddress.isBlank()) {
             throw DomainException.with(ErrorMessage.of(
                 NotificationErrorCodes.NOTIFICATION_CONTACT_MISSING,
-                "O cliente não possui o contato necessário para o canal " + channel + ".",
+                "O cliente não possui o contato necessário para o canal %s.".formatted(channel),
                 "channel"));
         }
 

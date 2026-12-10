@@ -26,6 +26,6 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
         objectMapper.writeValue(
             response.getWriter(),
-            ProblemDetails.of(HttpStatus.FORBIDDEN, "access_denied", "Acesso negado para o seu perfil."));
+            ProblemDetails.of(HttpStatus.FORBIDDEN, "Acesso negado para o seu perfil.", request.getRequestURI()));
     }
 }

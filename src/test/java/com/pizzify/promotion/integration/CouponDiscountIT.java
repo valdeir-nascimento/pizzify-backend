@@ -66,8 +66,7 @@ class CouponDiscountIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/coupons")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(validCoupon("VERAO20")))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-code-already-exists"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -79,8 +78,7 @@ class CouponDiscountIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/coupons")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(invalid))
-            .andExpect(status().isUnprocessableEntity())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/validation-failed"));
+            .andExpect(status().isUnprocessableEntity());
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -187,8 +185,7 @@ class CouponDiscountIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/coupons/apply")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(applyBody("PIZZA10", orderId)))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-application-duplicate"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -203,8 +200,7 @@ class CouponDiscountIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/coupons/apply")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(applyBody("PIZZA10", orderId)))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/order-not-received"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -215,8 +211,7 @@ class CouponDiscountIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/coupons/apply")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(applyBody("PIZZA10", java.util.UUID.randomUUID().toString())))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/order-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -246,8 +241,7 @@ class CouponDiscountIT extends AbstractIntegrationTest {
 
         // getByCode de código inexistente → 404.
         mockMvc.perform(get("/api/v1/coupons/by-code/{code}", "NAOEXISTE"))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-not-found"));
+            .andExpect(status().isNotFound());
 
         // validity=CURRENT → só o vigente.
         mockMvc.perform(get("/api/v1/coupons").param("validity", "CURRENT"))
@@ -345,13 +339,11 @@ class CouponDiscountIT extends AbstractIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(applyBody("PIZZA10", orderId)))
             .andExpect(status().isUnprocessableEntity())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/validation-failed"))
             .andExpect(jsonPath("$.errors[0].message", containsString("inativo")));
 
         // Desativar de novo → 409 promotion.coupon.already_inactive.
         mockMvc.perform(post("/api/v1/coupons/{id}/deactivate", couponId))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-already-inactive"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -360,7 +352,6 @@ class CouponDiscountIT extends AbstractIntegrationTest {
         mockMvc.perform(put("/api/v1/coupons/{id}", java.util.UUID.randomUUID())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(updatePayload("PERCENTAGE", "15", "50.00", 100)))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-not-found"));
+            .andExpect(status().isNotFound());
     }
 }

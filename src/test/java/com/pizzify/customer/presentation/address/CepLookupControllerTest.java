@@ -63,8 +63,7 @@ class CepLookupControllerTest {
         when(cepLookupFacade.lookupByCep(any())).thenReturn(Result.failure(CustomerRefusals.cepNotFound()));
 
         mockMvc.perform(get("/api/v1/cep/99999999"))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/cep/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -73,7 +72,6 @@ class CepLookupControllerTest {
         when(cepLookupFacade.lookupByCep(any())).thenReturn(Result.failure(CustomerRefusals.cepLookupUnavailable()));
 
         mockMvc.perform(get("/api/v1/cep/01001000"))
-            .andExpect(status().isServiceUnavailable())
-            .andExpect(jsonPath("$.type").value("/problems/cep/lookup-unavailable"));
+            .andExpect(status().isServiceUnavailable());
     }
 }

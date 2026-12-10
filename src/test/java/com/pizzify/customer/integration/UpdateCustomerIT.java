@@ -43,8 +43,7 @@ class UpdateCustomerIT extends AbstractIntegrationTest {
         mockMvc.perform(put("/api/v1/customers/{id}", unknownId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(customerUpdatePayload("Maria Souza", "souza@exemplo.com")))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.type").value("/problems/customer/not-found"));
+                .andExpect(status().isNotFound());
     }
 
     @Test
@@ -58,7 +57,6 @@ class UpdateCustomerIT extends AbstractIntegrationTest {
         mockMvc.perform(put("/api/v1/customers/{id}", brunoId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(customerUpdatePayload("Bruno", "ana@exemplo.com")))
-                .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.type").value("/problems/customer/email-duplicated"));
+                .andExpect(status().isConflict());
     }
 }

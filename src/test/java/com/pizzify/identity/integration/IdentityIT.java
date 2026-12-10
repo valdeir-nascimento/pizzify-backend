@@ -112,8 +112,7 @@ class IdentityIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(loginBody(login, password)))
-            .andExpect(status().isUnauthorized())
-            .andExpect(jsonPath("$.type").value("/problems/identity/credentials-invalid"));
+            .andExpect(status().isUnauthorized());
     }
 
     @Test
@@ -122,7 +121,6 @@ class IdentityIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(loginBody("ghost-%s@pizzify.com".formatted(UUID.randomUUID()), "whatever1")))
-            .andExpect(status().isUnauthorized())
-            .andExpect(jsonPath("$.type").value("/problems/identity/credentials-invalid"));
+            .andExpect(status().isUnauthorized());
     }
 }

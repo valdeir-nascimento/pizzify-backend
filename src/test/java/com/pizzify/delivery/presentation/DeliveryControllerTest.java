@@ -72,8 +72,7 @@ class DeliveryControllerTest {
         mockMvc.perform(post("/api/v1/deliveries")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"orderId\":\"%s\"}".formatted(UUID.randomUUID())))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/delivery/already-exists"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -106,8 +105,7 @@ class DeliveryControllerTest {
         when(deliveryFacade.getById(any())).thenReturn(Result.failure(DeliveryRefusals.deliveryNotFound()));
 
         mockMvc.perform(get("/api/v1/deliveries/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/delivery/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -166,8 +164,7 @@ class DeliveryControllerTest {
         mockMvc.perform(post("/api/v1/deliveries/{id}/dispatch", UUID.randomUUID())
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"courierId\":\"%s\"}".formatted(UUID.randomUUID())))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/delivery/transition-invalid"));
+            .andExpect(status().isConflict());
     }
 
     @Test

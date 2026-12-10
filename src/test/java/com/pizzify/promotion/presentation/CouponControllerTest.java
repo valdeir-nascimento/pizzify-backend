@@ -80,8 +80,7 @@ class CouponControllerTest {
             PromotionErrorCodes.COUPON_CODE_ALREADY_EXISTS, "Já existe um cupom com esse código.", "code"))));
 
         mockMvc.perform(post("/api/v1/coupons").contentType(MediaType.APPLICATION_JSON).content(createPayload()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-code-already-exists"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -126,8 +125,7 @@ class CouponControllerTest {
             PromotionErrorCodes.ORDER_NOT_FOUND, "Pedido não encontrado.", null))));
 
         mockMvc.perform(post("/api/v1/coupons/apply").contentType(MediaType.APPLICATION_JSON).content(applyPayload(UUID.randomUUID().toString())))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/order-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -137,8 +135,7 @@ class CouponControllerTest {
             PromotionErrorCodes.ORDER_NOT_RECEIVED, "O pedido não está no status 'recebido'.", null))));
 
         mockMvc.perform(post("/api/v1/coupons/apply").contentType(MediaType.APPLICATION_JSON).content(applyPayload(UUID.randomUUID().toString())))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/order-not-received"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -148,8 +145,7 @@ class CouponControllerTest {
             PromotionErrorCodes.COUPON_APPLICATION_DUPLICATE, "Este pedido já tem um cupom aplicado.", null))));
 
         mockMvc.perform(post("/api/v1/coupons/apply").contentType(MediaType.APPLICATION_JSON).content(applyPayload(UUID.randomUUID().toString())))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-application-duplicate"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -159,8 +155,7 @@ class CouponControllerTest {
             new ObjectOptimisticLockingFailureException(Object.class, UUID.randomUUID()));
 
         mockMvc.perform(post("/api/v1/coupons/apply").contentType(MediaType.APPLICATION_JSON).content(applyPayload(UUID.randomUUID().toString())))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/concurrent-modification"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -170,8 +165,7 @@ class CouponControllerTest {
             PromotionErrorCodes.COUPON_INACTIVE, "O cupom está inativo.", null))));
 
         mockMvc.perform(post("/api/v1/coupons/apply").contentType(MediaType.APPLICATION_JSON).content(applyPayload(UUID.randomUUID().toString())))
-            .andExpect(status().isUnprocessableEntity())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/validation-failed"));
+            .andExpect(status().isUnprocessableEntity());
     }
 
     @Test
@@ -192,8 +186,7 @@ class CouponControllerTest {
             PromotionErrorCodes.COUPON_NOT_FOUND, "Cupom não encontrado.", null))));
 
         mockMvc.perform(get("/api/v1/coupons/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -214,8 +207,7 @@ class CouponControllerTest {
             PromotionErrorCodes.COUPON_NOT_FOUND, "Cupom não encontrado.", null))));
 
         mockMvc.perform(get("/api/v1/coupons/by-code/{code}", "VERAO20"))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -260,8 +252,7 @@ class CouponControllerTest {
 
         mockMvc.perform(put("/api/v1/coupons/{id}", UUID.randomUUID())
                 .contentType(MediaType.APPLICATION_JSON).content(updatePayload()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -272,8 +263,7 @@ class CouponControllerTest {
 
         mockMvc.perform(put("/api/v1/coupons/{id}", UUID.randomUUID())
                 .contentType(MediaType.APPLICATION_JSON).content(updatePayload()))
-            .andExpect(status().isUnprocessableEntity())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/validation-failed"));
+            .andExpect(status().isUnprocessableEntity());
     }
 
     @Test
@@ -294,8 +284,7 @@ class CouponControllerTest {
             PromotionErrorCodes.COUPON_NOT_FOUND, "Cupom não encontrado.", null))));
 
         mockMvc.perform(post("/api/v1/coupons/{id}/deactivate", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -305,7 +294,6 @@ class CouponControllerTest {
             PromotionErrorCodes.COUPON_ALREADY_INACTIVE, "O cupom já está inativo.", null))));
 
         mockMvc.perform(post("/api/v1/coupons/{id}/deactivate", UUID.randomUUID()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/promotion/coupon-already-inactive"));
+            .andExpect(status().isConflict());
     }
 }

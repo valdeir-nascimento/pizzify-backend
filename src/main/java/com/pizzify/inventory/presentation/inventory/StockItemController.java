@@ -1,5 +1,6 @@
 package com.pizzify.inventory.presentation.inventory;
 
+import com.pizzify.inventory.presentation.inventory.openapi.StockItemControllerOpenApi;
 import com.pizzify.inventory.application.facade.StockItemLifecycleFacade;
 import com.pizzify.inventory.application.facade.StockItemQueryFacade;
 import com.pizzify.inventory.application.facade.StockItemRegistrationFacade;
@@ -29,18 +30,20 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/stock-items")
 @RequiredArgsConstructor
-public class StockItemController {
+public class StockItemController implements StockItemControllerOpenApi {
 
     private final StockItemRegistrationFacade stockItemRegistrationFacade;
     private final StockItemLifecycleFacade stockItemLifecycleFacade;
     private final StockItemQueryFacade stockItemQueryFacade;
     private final StockMovementFacade stockMovementFacade;
 
+    @Override
     @PostMapping
     public ResponseEntity<Object> create(@Valid @RequestBody CreateStockItemRequest request) {
         return ResponseFactory.created(stockItemRegistrationFacade.create(request.from()));
     }
 
+    @Override
     @GetMapping
     public ResponseEntity<Object> list(
         @RequestParam(defaultValue = "0") int page,
@@ -50,42 +53,50 @@ public class StockItemController {
         return ResponseFactory.ok(stockItemQueryFacade.list(new ListStockItemsQuery(page, size, status, name)));
     }
 
+    @Override
     @GetMapping("/low-stock")
     public ResponseEntity<Object> listLowStock() {
         return ResponseFactory.ok(stockItemQueryFacade.listLowStock(new ListLowStockQuery()));
     }
 
+    @Override
     @GetMapping("/{id}")
     public ResponseEntity<Object> getById(@PathVariable UUID id) {
         return ResponseFactory.ok(stockItemQueryFacade.getById(new GetStockItemByIdQuery(id)));
     }
 
+    @Override
     @PutMapping("/{id}")
     public ResponseEntity<Object> update(@PathVariable UUID id, @Valid @RequestBody UpdateStockItemRequest request) {
         return ResponseFactory.ok(stockItemRegistrationFacade.update(request.from(id)));
     }
 
+    @Override
     @PostMapping("/{id}/activate")
     public ResponseEntity<Object> activate(@PathVariable UUID id) {
         return ResponseFactory.ok(stockItemLifecycleFacade.activate(new ActivateStockItemCommand(id)));
     }
 
+    @Override
     @PostMapping("/{id}/deactivate")
     public ResponseEntity<Object> deactivate(@PathVariable UUID id) {
         return ResponseFactory.ok(stockItemLifecycleFacade.deactivate(new DeactivateStockItemCommand(id)));
     }
 
+    @Override
     @PostMapping("/{id}/movements")
     public ResponseEntity<Object> registerMovement(
         @PathVariable UUID id, @Valid @RequestBody RegisterMovementRequest request) {
         return ResponseFactory.created(stockMovementFacade.registerMovement(request.from(id)));
     }
 
+    @Override
     @PostMapping("/{id}/adjust")
     public ResponseEntity<Object> adjust(@PathVariable UUID id, @Valid @RequestBody AdjustStockRequest request) {
         return ResponseFactory.created(stockMovementFacade.adjust(request.from(id)));
     }
 
+    @Override
     @GetMapping("/{id}/movements")
     public ResponseEntity<Object> listMovements(
         @PathVariable UUID id,

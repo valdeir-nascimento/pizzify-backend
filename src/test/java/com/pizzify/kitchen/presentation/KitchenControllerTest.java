@@ -85,8 +85,7 @@ class KitchenControllerTest {
             KitchenRefusals.from(notificationWith(KitchenErrorCodes.KITCHEN_TICKET_ALREADY_EXISTS, "Já existe comanda.", "orderId"))));
 
         mockMvc.perform(post("/api/v1/kitchen/tickets").contentType(MediaType.APPLICATION_JSON).content(openPayload()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-already-exists"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -105,8 +104,7 @@ class KitchenControllerTest {
         when(kitchenFacade.getById(any())).thenReturn(Result.failure(KitchenRefusals.ticketNotFound()));
 
         mockMvc.perform(get("/api/v1/kitchen/tickets/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -125,8 +123,7 @@ class KitchenControllerTest {
         when(kitchenFacade.getByOrder(any())).thenReturn(Result.failure(KitchenRefusals.ticketNotFound()));
 
         mockMvc.perform(get("/api/v1/kitchen/tickets/by-order/{orderId}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -158,8 +155,7 @@ class KitchenControllerTest {
             KitchenRefusals.from(notificationWith(KitchenErrorCodes.KITCHEN_TRANSITION_INVALID, "Transição inválida.", null))));
 
         mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/start", UUID.randomUUID()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/transition-invalid"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -178,8 +174,7 @@ class KitchenControllerTest {
         when(kitchenFacade.ready(any())).thenReturn(Result.failure(KitchenRefusals.ticketNotFound()));
 
         mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/ready", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -200,7 +195,6 @@ class KitchenControllerTest {
             KitchenRefusals.from(notificationWith(KitchenErrorCodes.KITCHEN_CANCEL_NOT_ALLOWED, "Fora da janela.", null))));
 
         mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/cancel", UUID.randomUUID()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/cancel-not-allowed"));
+            .andExpect(status().isConflict());
     }
 }

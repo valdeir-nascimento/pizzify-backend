@@ -121,8 +121,7 @@ class CategoryControllerTest {
         when(categoryFacade.getById(any())).thenReturn(Result.failure(CatalogRefusals.categoryNotFound()));
 
         mockMvc.perform(get("/api/v1/categories/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/category/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -135,8 +134,7 @@ class CategoryControllerTest {
         mockMvc.perform(post("/api/v1/categories")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"Pizzas\"}"))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/category/name-duplicated"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -147,8 +145,7 @@ class CategoryControllerTest {
         when(categoryFacade.deactivate(any())).thenReturn(Result.failure(CatalogRefusals.from(notification)));
 
         mockMvc.perform(post("/api/v1/categories/{id}/deactivate", UUID.randomUUID()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/category/has-products"));
+            .andExpect(status().isConflict());
     }
 
     @Test
