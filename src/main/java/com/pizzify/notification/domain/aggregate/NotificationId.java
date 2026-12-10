@@ -5,9 +5,6 @@ import com.pizzify.shared.domain.common.Identifier;
 import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Identificador do agregado {@link Notification}. Espelha {@code PaymentId}/{@code OrderId}.
- */
 public final class NotificationId extends Identifier<UUID> {
 
     private final UUID value;

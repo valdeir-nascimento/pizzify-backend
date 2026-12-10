@@ -29,49 +29,35 @@ public class GlobalExceptionHandler {
         }
 
         final HttpStatus status = HttpStatus.UNPROCESSABLE_ENTITY;
-        final String code = contextOf(ex.getParameter().getParameterType()) + ".validation_failed";
         return ResponseEntity.status(status)
             .contentType(MediaType.APPLICATION_PROBLEM_JSON)
-            .body(ProblemDetails.validation(status, code, "Dados inválidos.", violations));
+            .body(ProblemDetails.validation(status, "Dados inválidos.", violations));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Object> handleUnreadable(HttpMessageNotReadableException ex) {
-        return problem(HttpStatus.BAD_REQUEST, "request.malformed",
-            "Corpo da requisição inválido ou ausente.");
+        return problem(HttpStatus.BAD_REQUEST, "Corpo da requisição inválido ou ausente.");
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<Object> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
-        return problem(HttpStatus.BAD_REQUEST, "request.parameter.invalid",
-            "Parâmetro inválido: " + ex.getName() + ".");
+        return problem(HttpStatus.BAD_REQUEST, "Parâmetro inválido: " + ex.getName() + ".");
     }
 
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     public ResponseEntity<Object> handleOptimisticLock(ObjectOptimisticLockingFailureException ex) {
-        return problem(HttpStatus.CONFLICT, "concurrent_modification",
+        return problem(HttpStatus.CONFLICT,
             "O registro foi modificado por outra operação. Recarregue os dados e tente novamente.");
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleUnexpected(Exception ex) {
-        return problem(HttpStatus.INTERNAL_SERVER_ERROR, "internal.error", "Erro interno inesperado.");
+        return problem(HttpStatus.INTERNAL_SERVER_ERROR, "Erro interno inesperado.");
     }
 
-    private static ResponseEntity<Object> problem(final HttpStatus status, final String code, final String detail) {
+    private static ResponseEntity<Object> problem(final HttpStatus status, final String detail) {
         return ResponseEntity.status(status)
             .contentType(MediaType.APPLICATION_PROBLEM_JSON)
-            .body(ProblemDetails.of(status, code, detail));
-    }
-
-    private static String contextOf(final Class<?> type) {
-        final String prefix = "com.pizzify.";
-        final String pkg = type.getPackageName();
-        if (pkg.startsWith(prefix)) {
-            final String rest = pkg.substring(prefix.length());
-            final int dot = rest.indexOf('.');
-            return dot < 0 ? rest : rest.substring(0, dot);
-        }
-        return "request";
+            .body(ProblemDetails.of(status, detail));
     }
 }

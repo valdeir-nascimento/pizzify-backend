@@ -96,8 +96,7 @@ class OrderControllerTest {
         when(orderFacade.getById(any())).thenReturn(Result.failure(OrderRefusals.orderNotFound()));
 
         mockMvc.perform(get("/api/v1/orders/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/order/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -131,8 +130,7 @@ class OrderControllerTest {
         when(orderFacade.advance(any())).thenReturn(Result.failure(OrderRefusals.orderNotFound()));
 
         mockMvc.perform(post("/api/v1/orders/{id}/advance", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/order/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -142,8 +140,7 @@ class OrderControllerTest {
             OrderRefusals.from(notificationWith(OrderErrorCodes.ORDER_TRANSITION_INVALID, "Terminal.", null))));
 
         mockMvc.perform(post("/api/v1/orders/{id}/advance", UUID.randomUUID()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/order/transition-invalid"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -164,7 +161,6 @@ class OrderControllerTest {
             OrderRefusals.from(notificationWith(OrderErrorCodes.ORDER_CANCEL_NOT_ALLOWED, "Fora da janela.", null))));
 
         mockMvc.perform(post("/api/v1/orders/{id}/cancel", UUID.randomUUID()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/order/cancel-not-allowed"));
+            .andExpect(status().isConflict());
     }
 }

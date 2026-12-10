@@ -1,5 +1,6 @@
 package com.pizzify.delivery.presentation.delivery;
 
+import com.pizzify.delivery.presentation.delivery.openapi.DeliveryControllerOpenApi;
 import com.pizzify.delivery.application.confirm.ConfirmDeliveryCommand;
 import com.pizzify.delivery.application.facade.DeliveryFacade;
 import com.pizzify.delivery.application.retrieve.get.GetDeliveryByIdQuery;
@@ -26,15 +27,17 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/deliveries")
 @RequiredArgsConstructor
-public class DeliveryController {
+public class DeliveryController implements DeliveryControllerOpenApi {
 
     private final DeliveryFacade deliveryFacade;
 
+    @Override
     @PostMapping
     public ResponseEntity<Object> register(@Valid @RequestBody RegisterDeliveryRequest request) {
         return ResponseFactory.created(deliveryFacade.register(request.from()));
     }
 
+    @Override
     @GetMapping
     public ResponseEntity<Object> list(
         @RequestParam(defaultValue = "0") int page,
@@ -44,26 +47,31 @@ public class DeliveryController {
         return ResponseFactory.ok(deliveryFacade.list(new ListDeliveriesQuery(page, size, status, courierId)));
     }
 
+    @Override
     @GetMapping("/{id}")
     public ResponseEntity<Object> getById(@PathVariable UUID id) {
         return ResponseFactory.ok(deliveryFacade.getById(new GetDeliveryByIdQuery(id)));
     }
 
+    @Override
     @GetMapping("/by-order/{orderId}")
     public ResponseEntity<Object> getByOrder(@PathVariable UUID orderId) {
         return ResponseFactory.ok(deliveryFacade.getByOrder(new GetDeliveryByOrderQuery(orderId)));
     }
 
+    @Override
     @PostMapping("/{id}/dispatch")
     public ResponseEntity<Object> dispatch(@PathVariable UUID id, @Valid @RequestBody DispatchDeliveryRequest request) {
         return ResponseFactory.ok(deliveryFacade.dispatch(request.from(id)));
     }
 
+    @Override
     @PostMapping("/{id}/deliver")
     public ResponseEntity<Object> deliver(@PathVariable UUID id) {
         return ResponseFactory.ok(deliveryFacade.confirmDelivery(new ConfirmDeliveryCommand(id)));
     }
 
+    @Override
     @PostMapping("/{id}/fail")
     public ResponseEntity<Object> fail(@PathVariable UUID id, @Valid @RequestBody FailDeliveryRequest request) {
         return ResponseFactory.ok(deliveryFacade.fail(request.from(id)));

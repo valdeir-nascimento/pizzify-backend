@@ -166,8 +166,7 @@ class PaymentIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/payments")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"orderId\":\"%s\",\"method\":\"CASH\"}".formatted(orderId)))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/payment/already-exists"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -245,12 +244,10 @@ class PaymentIT extends AbstractIntegrationTest {
     @DisplayName("Returns 404 for a non-existent payment by id and for an order with no payment")
     void givenMissing_whenGetting_thenReturn404() throws Exception {
         mockMvc.perform(get("/api/v1/payments/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/payment/not-found"));
+            .andExpect(status().isNotFound());
 
         mockMvc.perform(get("/api/v1/payments/by-order/{orderId}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/payment/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test

@@ -11,8 +11,8 @@ public record RegisterCourierRequest(
     String name,
 
     @NotBlank(message = "O telefone é obrigatório.")
-    String phone) {
-
+    String phone
+) {
     public RegisterCourierCommand from() {
         return new RegisterCourierCommand(name, phone);
     }

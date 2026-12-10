@@ -1,5 +1,6 @@
 package com.pizzify.notification.presentation.notification;
 
+import com.pizzify.notification.presentation.notification.openapi.NotificationControllerOpenApi;
 import com.pizzify.notification.application.facade.NotificationFacade;
 import com.pizzify.notification.application.retrieve.get.GetNotificationByIdQuery;
 import com.pizzify.notification.application.retrieve.list.ListNotificationsQuery;
@@ -22,15 +23,17 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/notifications")
 @RequiredArgsConstructor
-public class NotificationController {
+public class NotificationController implements NotificationControllerOpenApi {
 
     private final NotificationFacade notificationFacade;
 
+    @Override
     @PostMapping
     public ResponseEntity<Object> send(@Valid @RequestBody final SendNotificationRequest request) {
         return ResponseFactory.created(notificationFacade.send(request.from()));
     }
 
+    @Override
     @GetMapping
     public ResponseEntity<Object> list(
         @RequestParam(required = false) final UUID orderId,
@@ -48,11 +51,13 @@ public class NotificationController {
             new ListNotificationsQuery(page, size, status, channel, event, from, to)));
     }
 
+    @Override
     @GetMapping("/{id}")
     public ResponseEntity<Object> getById(@PathVariable final UUID id) {
         return ResponseFactory.ok(notificationFacade.getById(new GetNotificationByIdQuery(id)));
     }
 
+    @Override
     @PostMapping("/{id}/retry")
     public ResponseEntity<Object> retry(@PathVariable final UUID id) {
         return ResponseFactory.ok(notificationFacade.retry(new RetryNotificationCommand(id)));

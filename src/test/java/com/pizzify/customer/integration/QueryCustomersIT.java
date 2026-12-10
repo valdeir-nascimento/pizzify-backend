@@ -35,8 +35,7 @@ class QueryCustomersIT extends AbstractIntegrationTest {
 
         // when / then
         mockMvc.perform(get("/api/v1/customers/{id}", unknownId))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.type").value("/problems/customer/not-found"));
+                .andExpect(status().isNotFound());
     }
 
     @Test

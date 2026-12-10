@@ -1,5 +1,6 @@
 package com.pizzify.customer.presentation.address;
 
+import com.pizzify.customer.presentation.address.openapi.CustomerAddressControllerOpenApi;
 import com.pizzify.customer.application.address.add.AddAddressCommand;
 import com.pizzify.customer.application.address.facade.CustomerAddressFacade;
 import com.pizzify.customer.application.address.retrieve.get.GetAddressQuery;
@@ -29,36 +30,42 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/customers/{customerId}/addresses")
 @RequiredArgsConstructor
-public class CustomerAddressController {
+public class CustomerAddressController implements CustomerAddressControllerOpenApi {
 
     private final CustomerAddressFacade customerAddressFacade;
 
+    @Override
     @PostMapping
     public ResponseEntity<Object> add(@PathVariable UUID customerId, @Valid @RequestBody AddressRequest request) {
         return created(customerAddressFacade.add(new AddAddressCommand(customerId, request.from())));
     }
 
+    @Override
     @GetMapping
     public ResponseEntity<Object> list(@PathVariable UUID customerId) {
         return ok(customerAddressFacade.list(new ListAddressesQuery(customerId)));
     }
 
+    @Override
     @GetMapping("/{addressId}")
     public ResponseEntity<Object> get(@PathVariable UUID customerId, @PathVariable UUID addressId) {
         return ok(customerAddressFacade.get(new GetAddressQuery(customerId, addressId)));
     }
 
+    @Override
     @PutMapping("/{addressId}")
     public ResponseEntity<Object> update(
         @PathVariable UUID customerId, @PathVariable UUID addressId, @Valid @RequestBody AddressRequest request) {
         return ok(customerAddressFacade.update(new UpdateAddressCommand(customerId, addressId, request.from())));
     }
 
+    @Override
     @DeleteMapping("/{addressId}")
     public ResponseEntity<Object> remove(@PathVariable UUID customerId, @PathVariable UUID addressId) {
         return noContent(customerAddressFacade.remove(new RemoveAddressCommand(customerId, addressId)));
     }
 
+    @Override
     @PutMapping("/{addressId}/default")
     public ResponseEntity<Object> setDefault(@PathVariable UUID customerId, @PathVariable UUID addressId) {
         return ok(customerAddressFacade.setDefault(new SetDefaultAddressCommand(customerId, addressId)));

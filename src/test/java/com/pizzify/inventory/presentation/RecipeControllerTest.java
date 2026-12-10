@@ -96,7 +96,6 @@ class RecipeControllerTest {
         when(inventoryFacade.getRecipeByProduct(any())).thenReturn(Result.failure(InventoryRefusals.recipeNotFound()));
 
         mockMvc.perform(get("/api/v1/recipes/{productId}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/inventory/recipe-not-found"));
+            .andExpect(status().isNotFound());
     }
 }

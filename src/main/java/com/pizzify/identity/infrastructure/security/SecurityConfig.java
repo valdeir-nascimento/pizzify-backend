@@ -54,6 +54,10 @@ public class SecurityConfig {
                 // Públicos (sem credencial)
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/register").permitAll()
 
+                // Documentação da API (springdoc/OpenAPI) — Swagger UI e spec liberados
+                .requestMatchers("/swagger-ui.html", "/swagger-ui/**",
+                    "/v3/api-docs", "/v3/api-docs/**", "/v3/api-docs.yaml").permitAll()
+
                 // Identidade / gestão de contas — somente ADMIN
                 .requestMatchers("/api/v1/accounts/**").hasRole(ADMIN)
 

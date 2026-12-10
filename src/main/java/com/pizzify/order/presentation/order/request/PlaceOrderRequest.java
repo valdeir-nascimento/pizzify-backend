@@ -30,7 +30,8 @@ public record PlaceOrderRequest(
         UUID productId,
 
         @Positive(message = "A quantidade deve ser positiva.")
-        int quantity) {
+        int quantity
+    ) {
     }
 
     public PlaceOrderCommand from() {

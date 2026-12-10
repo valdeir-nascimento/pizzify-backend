@@ -1,5 +1,6 @@
 package com.pizzify.promotion.presentation.coupon;
 
+import com.pizzify.promotion.presentation.coupon.openapi.CouponControllerOpenApi;
 import com.pizzify.promotion.application.deactivate.DeactivateCouponCommand;
 import com.pizzify.promotion.application.facade.PromotionFacade;
 import com.pizzify.promotion.application.retrieve.get.GetCouponByIdQuery;
@@ -28,30 +29,35 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/coupons")
 @RequiredArgsConstructor
-public class CouponController {
+public class CouponController implements CouponControllerOpenApi {
 
     private final PromotionFacade promotionFacade;
 
+    @Override
     @PostMapping
     public ResponseEntity<Object> create(@Valid @RequestBody final CreateCouponRequest request) {
         return ResponseFactory.created(promotionFacade.create(request.from()));
     }
 
+    @Override
     @PostMapping("/apply")
     public ResponseEntity<Object> apply(@Valid @RequestBody final ApplyCouponRequest request) {
         return ResponseFactory.ok(promotionFacade.apply(request.from()));
     }
 
+    @Override
     @GetMapping("/{id}")
     public ResponseEntity<Object> getById(@PathVariable final UUID id) {
         return ResponseFactory.ok(promotionFacade.getById(new GetCouponByIdQuery(id)));
     }
 
+    @Override
     @GetMapping("/by-code/{code}")
     public ResponseEntity<Object> getByCode(@PathVariable final String code) {
         return ResponseFactory.ok(promotionFacade.getByCode(new GetCouponByCodeQuery(code)));
     }
 
+    @Override
     @GetMapping
     public ResponseEntity<Object> list(
         @RequestParam(defaultValue = "0") final int page,
@@ -61,11 +67,13 @@ public class CouponController {
         return ResponseFactory.ok(promotionFacade.list(new ListCouponsQuery(page, size, state, validity)));
     }
 
+    @Override
     @PutMapping("/{id}")
     public ResponseEntity<Object> update(@PathVariable final UUID id, @Valid @RequestBody final UpdateCouponRequest request) {
         return ResponseFactory.ok(promotionFacade.update(request.from(id)));
     }
 
+    @Override
     @PostMapping("/{id}/deactivate")
     public ResponseEntity<Object> deactivate(@PathVariable final UUID id) {
         return ResponseFactory.ok(promotionFacade.deactivate(new DeactivateCouponCommand(id)));

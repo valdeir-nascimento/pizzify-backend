@@ -100,8 +100,7 @@ class PaymentControllerTest {
         mockMvc.perform(post("/api/v1/payments")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(registerBody("PIX")))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/payment/already-exists"));
+            .andExpect(status().isConflict());
     }
 
     // ----- confirm ------------------------------------------------------------------------------
@@ -122,8 +121,7 @@ class PaymentControllerTest {
         when(paymentFacade.confirm(any())).thenReturn(Result.failure(PaymentRefusals.paymentNotFound()));
 
         mockMvc.perform(post("/api/v1/payments/{id}/confirm", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/payment/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -133,8 +131,7 @@ class PaymentControllerTest {
             PaymentRefusals.from(notificationWith(PaymentErrorCodes.PAYMENT_TRANSITION_INVALID, "Transição inválida.", null))));
 
         mockMvc.perform(post("/api/v1/payments/{id}/confirm", UUID.randomUUID()))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/payment/transition-invalid"));
+            .andExpect(status().isConflict());
     }
 
     // ----- fail / retry -------------------------------------------------------------------------
@@ -253,8 +250,7 @@ class PaymentControllerTest {
         when(paymentFacade.getById(any())).thenReturn(Result.failure(PaymentRefusals.paymentNotFound()));
 
         mockMvc.perform(get("/api/v1/payments/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/payment/not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test

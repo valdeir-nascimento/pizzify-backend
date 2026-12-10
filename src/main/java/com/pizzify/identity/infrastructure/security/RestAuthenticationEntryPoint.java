@@ -25,7 +25,7 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
         mapper.writeValue(
             response.getWriter(),
-            ProblemDetails.of(HttpStatus.UNAUTHORIZED, "authentication_required", "Autenticação necessária.")
+            ProblemDetails.of(HttpStatus.UNAUTHORIZED, "Autenticação necessária.", request.getRequestURI())
         );
     }
 }

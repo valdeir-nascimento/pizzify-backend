@@ -1,5 +1,6 @@
 package com.pizzify.product.presentation.product;
 
+import com.pizzify.product.presentation.product.openapi.ProductControllerOpenApi;
 import com.pizzify.product.application.deactivate.DeactivateProductCommand;
 import com.pizzify.product.application.facade.ProductFacade;
 import com.pizzify.product.application.retrieve.get.GetProductByIdQuery;
@@ -28,20 +29,23 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/v1/products")
 @RequiredArgsConstructor
-public class ProductController {
+public class ProductController implements ProductControllerOpenApi {
 
     private final ProductFacade productFacade;
 
+    @Override
     @PostMapping
     public ResponseEntity<Object> create(@Valid @RequestBody CreateProductRequest request) {
         return created(productFacade.create(request.from()));
     }
 
+    @Override
     @GetMapping("/{id}")
     public ResponseEntity<Object> getById(@PathVariable UUID id) {
         return ok(productFacade.getById(new GetProductByIdQuery(id)));
     }
 
+    @Override
     @GetMapping
     public ResponseEntity<Object> list(
         @RequestParam(defaultValue = "0") int page,
@@ -51,16 +55,19 @@ public class ProductController {
         return ok(productFacade.list(new ListProductsQuery(page, size, categoryId, availability)));
     }
 
+    @Override
     @PutMapping("/{id}")
     public ResponseEntity<Object> update(@PathVariable UUID id, @Valid @RequestBody UpdateProductRequest request) {
         return ok(productFacade.update(request.from(id)));
     }
 
+    @Override
     @PostMapping("/{id}/deactivate")
     public ResponseEntity<Object> deactivate(@PathVariable UUID id) {
         return ok(productFacade.deactivate(new DeactivateProductCommand(id)));
     }
 
+    @Override
     @PostMapping("/{id}/reactivate")
     public ResponseEntity<Object> reactivate(@PathVariable UUID id) {
         return ok(productFacade.reactivate(new ReactivateProductCommand(id)));

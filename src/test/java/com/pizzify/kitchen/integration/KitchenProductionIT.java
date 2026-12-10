@@ -143,8 +143,7 @@ class KitchenProductionIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/kitchen/tickets")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"orderId\":\"%s\"}".formatted(orderId)))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-already-exists"));
+            .andExpect(status().isConflict());
     }
 
     @Test
@@ -171,12 +170,10 @@ class KitchenProductionIT extends AbstractIntegrationTest {
     @DisplayName("Returns 404 for an inexistent ticket and for an order with no ticket")
     void givenMissing_whenGetting_thenReturn404() throws Exception {
         mockMvc.perform(get("/api/v1/kitchen/tickets/{id}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-not-found"));
+            .andExpect(status().isNotFound());
 
         mockMvc.perform(get("/api/v1/kitchen/tickets/by-order/{orderId}", UUID.randomUUID()))
-            .andExpect(status().isNotFound())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/ticket-not-found"));
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -281,7 +278,6 @@ class KitchenProductionIT extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/ready", readyTicket)).andExpect(status().isOk());
 
         mockMvc.perform(post("/api/v1/kitchen/tickets/{id}/cancel", readyTicket))
-            .andExpect(status().isConflict())
-            .andExpect(jsonPath("$.type").value("/problems/kitchen/cancel-not-allowed"));
+            .andExpect(status().isConflict());
     }
 }

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório de Conformidade de API REST — Pizzify Backend API</title>
+<style>:root {
+  --fg: #1a1a1a;
+  --muted: #5a6572;
+  --line: #e3e8ee;
+  --bg: #ffffff;
+  --high: #c0392b;
+  --medium: #d68910;
+  --low: #2471a3;
+  --info: #7f8c8d;
+  --pass: #1e8449;
+  --fail: #c0392b;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, &#34;Segoe UI&#34;, Roboto, Arial, sans-serif;
+  color: var(--fg); background: var(--bg); margin: 0; padding: 32px;
+  line-height: 1.5; font-size: 14px;
+}
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 32px 0 12px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+h3 { font-size: 15px; margin: 20px 0 8px; }
+.meta { color: var(--muted); margin-bottom: 8px; }
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 4px; }
+.pill { padding: 6px 12px; border-radius: 999px; color: #fff; font-weight: 600; font-size: 13px; }
+.pill.high { background: var(--high); }
+.pill.medium { background: var(--medium); }
+.pill.low { background: var(--low); }
+.pill.info { background: var(--info); }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; color: #fff; font-size: 12px; font-weight: 600; }
+.badge.high { background: var(--high); }
+.badge.medium { background: var(--medium); }
+.badge.low { background: var(--low); }
+.badge.info { background: var(--info); }
+.status-pass { color: var(--pass); font-weight: 600; }
+.status-fail { color: var(--fail); font-weight: 600; }
+.status-not_evaluated { color: var(--muted); }
+.finding { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 10px 0; }
+.finding .fhead { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.finding .title { font-weight: 600; }
+.finding .loc { font-family: ui-monospace, Consolas, monospace; color: var(--muted); font-size: 13px; }
+.finding .evidence { color: var(--muted); margin: 6px 0; }
+.finding .suggestion { background: #f5f8fb; border-left: 3px solid var(--low); padding: 8px 12px; border-radius: 4px; }
+.empty { background: #eafaf1; border: 1px solid #abebc6; padding: 14px; border-radius: 8px; }
+footer { margin-top: 36px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+@media print { body { padding: 0; } .finding { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Relatório de Conformidade de API REST</h1>
+<div class="meta">
+  <strong>API:</strong> Pizzify Backend API &nbsp;·&nbsp;
+  <strong>Gerado em:</strong> 2026-12-10 00:07 UTC<br>
+  <strong>Entradas:</strong>
+  OpenAPI: <code>C:/Users/Valdeir Nascimento/AppData/Local/Temp/claude/s/961185188930/scratchpad/pizzify_openapi_final.json</code>
+  &nbsp;·&nbsp;Código: <code>c:/projetos/ws-pizzify/pizzify-backend/src/main/java</code>
+</div>
+
+<h2>Sumário executivo</h2>
+<div class="counts">
+  <span class="pill high">Alta: 31</span>
+  <span class="pill medium">Média: 50</span>
+  <span class="pill low">Baixa: 2</span>
+  <span class="pill info">Info: 0</span>
+</div>
+
+
+<h3>Itens mais críticos</h3>
+<ol>
+  
+  <li><span class="badge high">HIGH</span>
+      <strong>Verbo no caminho do recurso</strong> — Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses/{addressId}&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</li>
+  
+  <li><span class="badge high">HIGH</span>
+      <strong>Verbo no caminho do recurso</strong> — Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses/{addressId}&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</li>
+  
+  <li><span class="badge high">HIGH</span>
+      <strong>Verbo no caminho do recurso</strong> — Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses/{addressId}&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</li>
+  
+</ol>
+
+
+<h2>Aderência por princípio</h2>
+<table>
+  <thead><tr><th>Princípio</th><th>Status</th></tr></thead>
+  <tbody>
+  
+    <tr><td>I — RESTful e boas práticas</td>
+        <td class="status-fail">✘ fail</td></tr>
+  
+    <tr><td>II — Java + Spring Boot idiomático</td>
+        <td class="status-pass">✔ pass</td></tr>
+  
+    <tr><td>III — Documentação isolada do controller</td>
+        <td class="status-fail">✘ fail</td></tr>
+  
+    <tr><td>IV — Swagger didático</td>
+        <td class="status-fail">✘ fail</td></tr>
+  
+    <tr><td>V — Idioma (inglês/português)</td>
+        <td class="status-pass">✔ pass</td></tr>
+  
+    <tr><td>VI — Relatório HTML + PDF</td>
+        <td class="status-pass">✔ pass</td></tr>
+  
+  </tbody>
+</table>
+
+<h2>Apontamentos detalhados</h2>
+
+  
+    
+    
+    <h3><span class="badge high">HIGH</span> (31)</h3>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0002 · Verbo no caminho do recurso</span>
+          <span class="loc">openapi: GET /api/v1/customers/{customerId}/addresses/{addressId}</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-001</div>
+        <div class="evidence">Segmento com verbo: &#39;addresses&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses/{addressId}&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0003 · Verbo no caminho do recurso</span>
+          <span class="loc">openapi: PUT /api/v1/customers/{customerId}/addresses/{addressId}</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-001</div>
+        <div class="evidence">Segmento com verbo: &#39;addresses&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses/{addressId}&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0004 · Verbo no caminho do recurso</span>
+          <span class="loc">openapi: DELETE /api/v1/customers/{customerId}/addresses/{addressId}</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-001</div>
+        <div class="evidence">Segmento com verbo: &#39;addresses&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses/{addressId}&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0006 · Verbo no caminho do recurso</span>
+          <span class="loc">openapi: PUT /api/v1/customers/{customerId}/addresses/{addressId}/default</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-001</div>
+        <div class="evidence">Segmento com verbo: &#39;addresses&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses/{addressId}/default&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0011 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/stock-items/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/stock-items/{id}/deactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0014 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/stock-items/{id}/activate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/stock-items/{id}/activate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0017 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/products/{id}/reactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/products/{id}/reactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0019 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/products/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/products/{id}/deactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0022 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/payments/{id}/retry</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/payments/{id}/retry&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0024 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/payments/{id}/refund</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/payments/{id}/refund&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0026 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/payments/{id}/fail</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/payments/{id}/fail&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0028 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/payments/{id}/confirm</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/payments/{id}/confirm&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0031 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/orders/{id}/cancel</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/orders/{id}/cancel&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0033 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/orders/{id}/advance</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/orders/{id}/advance&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0036 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/notifications/{id}/retry</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/notifications/{id}/retry&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0041 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/kitchen/tickets/{id}/start</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/kitchen/tickets/{id}/start&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0043 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/kitchen/tickets/{id}/ready</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/kitchen/tickets/{id}/ready&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0045 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/kitchen/tickets/{id}/cancel</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/kitchen/tickets/{id}/cancel&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0048 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/deliveries/{id}/fail</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/deliveries/{id}/fail&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0050 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/deliveries/{id}/dispatch</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/deliveries/{id}/dispatch&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0052 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/deliveries/{id}/deliver</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/deliveries/{id}/deliver&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0054 · Verbo no caminho do recurso</span>
+          <span class="loc">openapi: GET /api/v1/customers/{customerId}/addresses</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-001</div>
+        <div class="evidence">Segmento com verbo: &#39;addresses&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0056 · Verbo no caminho do recurso</span>
+          <span class="loc">openapi: POST /api/v1/customers/{customerId}/addresses</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-001</div>
+        <div class="evidence">Segmento com verbo: &#39;addresses&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Remova o verbo do caminho e use o método HTTP. Ex.: troque &#39;/api/v1/customers/{customerId}/addresses&#39; por um recurso no plural (ex.: &#39;POST /api/v1/clients&#39;).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0059 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/couriers/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/couriers/{id}/deactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0062 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/coupons/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/coupons/{id}/deactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0064 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/coupons/apply</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/coupons/apply&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0067 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/categories/{id}/reactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/categories/{id}/reactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0069 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/categories/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/categories/{id}/deactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0072 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/auth/login</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/auth/login&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0075 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/accounts/{id}/reactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/accounts/{id}/reactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0077 · Código de status inadequado</span>
+          <span class="loc">openapi: POST /api/v1/accounts/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-003</div>
+        <div class="evidence">Status de sucesso declarados: [&#39;200&#39;]</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Em &#39;/api/v1/accounts/{id}/deactivate&#39; (POST), use 201 Created em vez de 200 e inclua o cabeçalho Location quando criar.</div>
+      </div>
+      
+    
+  
+    
+    
+    <h3><span class="badge medium">MEDIUM</span> (50)</h3>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0001 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: DELETE /api/v1/customers/{id}</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/customers/{id}&#39; (DELETE).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0005 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: DELETE /api/v1/customers/{customerId}/addresses/{addressId}</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/customers/{customerId}/addresses/{addressId}&#39; (DELETE).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0007 · Recurso no singular</span>
+          <span class="loc">openapi: PUT /api/v1/customers/{customerId}/addresses/{addressId}/default</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;default&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;default&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0008 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/stock-items</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/stock-items&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0009 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/stock-items/{id}/movements</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/stock-items/{id}/movements&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0010 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/stock-items/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;deactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;deactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0012 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/stock-items/{id}/adjust</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;adjust&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;adjust&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0013 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/stock-items/{id}/activate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;activate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;activate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0015 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/products</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/products&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0016 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/products/{id}/reactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;reactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;reactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0018 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/products/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;deactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;deactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0020 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/payments</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/payments&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0021 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/payments/{id}/retry</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;retry&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;retry&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0023 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/payments/{id}/refund</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;refund&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;refund&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0025 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/payments/{id}/fail</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;fail&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;fail&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0027 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/payments/{id}/confirm</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;confirm&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;confirm&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0029 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/orders</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/orders&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0030 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/orders/{id}/cancel</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;cancel&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;cancel&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0032 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/orders/{id}/advance</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;advance&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;advance&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0034 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/notifications</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/notifications&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0035 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/notifications/{id}/retry</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;retry&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;retry&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0037 · Recurso no singular</span>
+          <span class="loc">openapi: GET /api/v1/kitchen/tickets</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;kitchen&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;kitchen&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0038 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/kitchen/tickets</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/kitchen/tickets&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0039 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/kitchen/tickets</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;kitchen&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;kitchen&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0040 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/kitchen/tickets/{id}/start</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;kitchen&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;kitchen&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0042 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/kitchen/tickets/{id}/ready</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;kitchen&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;kitchen&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0044 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/kitchen/tickets/{id}/cancel</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;kitchen&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;kitchen&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0046 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/deliveries</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/deliveries&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0047 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/deliveries/{id}/fail</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;fail&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;fail&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0049 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/deliveries/{id}/dispatch</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;dispatch&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;dispatch&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0051 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/deliveries/{id}/deliver</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;deliver&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;deliver&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0053 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/customers</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/customers&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0057 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/couriers</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/couriers&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0058 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/couriers/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;deactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;deactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0060 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/coupons</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/coupons&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0061 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/coupons/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;deactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;deactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0063 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/coupons/apply</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;apply&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;apply&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0065 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/categories</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/categories&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0066 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/categories/{id}/reactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;reactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;reactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0068 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/categories/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;deactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;deactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0070 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/auth/register</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;auth&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;auth&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0071 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/auth/login</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;auth&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;auth&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0073 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/accounts</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/accounts&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0074 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/accounts/{id}/reactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;reactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;reactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0076 · Recurso no singular</span>
+          <span class="loc">openapi: POST /api/v1/accounts/{id}/deactivate</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;deactivate&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;deactivate&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0078 · Resposta de sucesso sem exemplo</span>
+          <span class="loc">openapi: GET /api/v1/stock-items/low-stock</span>
+        </div>
+        <div>Princípio <strong>IV</strong> · regra R-DOC-002</div>
+        <div class="evidence">Resposta de sucesso sem exemplo.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Inclua um exemplo na resposta de sucesso de &#39;/api/v1/stock-items/low-stock&#39; (GET).</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0080 · Recurso no singular</span>
+          <span class="loc">openapi: GET /api/v1/kitchen/tickets/{id}</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;kitchen&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;kitchen&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0081 · Recurso no singular</span>
+          <span class="loc">openapi: GET /api/v1/kitchen/tickets/by-order/{orderId}</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;kitchen&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;kitchen&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0082 · Recurso no singular</span>
+          <span class="loc">openapi: GET /api/v1/cep/{cep}</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-002</div>
+        <div class="evidence">Recurso possivelmente no singular: &#39;cep&#39;</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Renomeie o recurso &#39;cep&#39; para o plural (ex.: &#39;clients&#39;), mantendo o padrão de coleção.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0001 · Interface OpenApi ausente</span>
+          <span class="loc">code: c:\projetos\ws-pizzify\pizzify-backend\src\main\java\com\pizzify\shared\presentation\GlobalExceptionHandler.java</span>
+        </div>
+        <div>Princípio <strong>III</strong> · regra R-DOC-SEP-002</div>
+        <div class="evidence">Controller não implementa interface *OpenApi.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Crie a interface &#39;GlobalExceptionHandlerOpenApi&#39; com as anotações OpenAPI e faça &#39;GlobalExceptionHandler.java&#39; implementá-la.</div>
+      </div>
+      
+    
+  
+    
+    
+    <h3><span class="badge low">LOW</span> (2)</h3>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0055 · Coleção sem paginação</span>
+          <span class="loc">openapi: GET /api/v1/customers/{customerId}/addresses</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-006</div>
+        <div class="evidence">Listagem sem parâmetros de paginação.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Adicione parâmetros de paginação (ex.: page, size) à listagem &#39;/api/v1/customers/{customerId}/addresses&#39;.</div>
+      </div>
+      
+      <div class="finding">
+        <div class="fhead">
+          <span class="title">F-0079 · Coleção sem paginação</span>
+          <span class="loc">openapi: GET /api/v1/reports/sales</span>
+        </div>
+        <div>Princípio <strong>I</strong> · regra R-REST-006</div>
+        <div class="evidence">Listagem sem parâmetros de paginação.</div>
+        <div class="suggestion"><strong>Sugestão:</strong> Adicione parâmetros de paginação (ex.: page, size) à listagem &#39;/api/v1/reports/sales&#39;.</div>
+      </div>
+      
+    
+  
+    
+    
+  
+
+
+<footer>
+  Catálogo de regras v1.0.0 ·
+  A skill avalia e recomenda; não altera a API por padrão.
+</footer>
+</body>
+</html>
